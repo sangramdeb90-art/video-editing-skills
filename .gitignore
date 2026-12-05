@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*_work/
+*_shorts/
+*_parts/
+*.mp4
+*.mov
+*.wav
