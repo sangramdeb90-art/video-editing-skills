@@ -25,5 +25,5 @@ GROUPS = {
     'Long-form captions, titles & typography': (79, 90),
     '3D & background-styled captions': (91, 106), '9:16 hooks & A-roll mechanics': (107, 120),
     'C-roll motion graphics & collages': (121, 138), 'Reel polish, SFX & fonts': (139, 150),
-    'Instagram carousels': (151, 161), 'Photo & image editing': (162, 172), 'Reel template looks (B&W, text behind presenter)': (173, 174),
+    'Instagram carousels': (151, 161), 'Photo & image editing': (162, 172), 'Reel template looks (B&W, text behind presenter, explainer)': (173, 175),
 }

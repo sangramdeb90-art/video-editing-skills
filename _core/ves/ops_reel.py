@@ -1884,3 +1884,61 @@ def behind_text(c, p):
         m = cv.GaussianBlur(seg.mask(fr).astype(np.float32), (k, k), 0)[..., None]
         return (fr * m + bg * (1 - m)).astype(np.uint8)
     return process_window(c.video, s, e, fx, c.out, 'behind')
+
+
+@skill('175', 'reel-greenscreen-explainer-side-swap', cat='reel', roll='layout', stage=57, words='optional',
+       purpose='Green-screen explainer without a green screen: your images/screenshots fill the frame and you are cut out (AI segmentation), '
+               'scaled down and parked at the bottom corner, swapping sides with each new image every few seconds.',
+       use='Explainers, news, reacting to a screenshot/chart/article, "here is the study" moments.',
+       skip='When you have no visuals to show (use 091 captions on the plain shot).',
+       params={'images': ('', 'images in order, separated by | (required)'), 'every': (5.0, 'seconds per image'),
+               'at': ('', 'optional start times per image, | separated (seconds or word:xyz); overrides every'),
+               'scale': (0.62, 'presenter size vs the frame 0.4-0.8'), 'side': ('right', 'first side: right or left (then alternates)'),
+               'swap': (True, 'alternate sides per image'), 'start': (0.0, 'start'), 'end': ('', 'end (default: after the last image)'),
+               'outline': (0, 'white sticker outline around you in px (0 = none)'), 'edge': (0.5, 'mask edge softness 0-1')},
+       triggers=['green screen explainer', 'side swap', 'images behind me', 'explain over screenshots'],
+       example='Apply skill 175 with images=study.png|chart.png|meme.jpg every=5')
+def side_swap(c, p):
+    from .vision import Segmenter, cv2
+    W, H = c.info['w'], c.info['h']
+    files = [f for f in as_list(p['images']) if os.path.exists(os.path.expanduser(f))]
+    if not files:
+        raise SkillError('images=a.png|b.png ... is required (files must exist)')
+    s = resolve_time(p['start'], c.words, 0.0)
+    if p['at']:
+        starts = [resolve_time(x, c.words, s) for x in as_list(p['at'])][:len(files)]
+    else:
+        starts = [s + i * float(p['every']) for i in range(len(files))]
+    e = resolve_time(p['end'], c.words, min(c.info['duration'], starts[-1] + float(p['every'])))
+    bgs = [np.asarray(ImageOps.fit(Image.open(os.path.expanduser(f)).convert('RGB'), (W, H))) for f in files]
+    seg = Segmenter(); cv = cv2()
+    k = int(3 + float(p['edge']) * 10) | 1
+    sc = clamp(float(p['scale']), 0.3, 0.9)
+    pw, ph = int(W * sc), int(H * sc)
+    first_right = str(p['side']).lower() != 'left'
+    ol = int(p['outline'])
+
+    def fx(fr, t, tl, d):
+        i = max([j for j, st in enumerate(starts) if st <= t] or [0])
+        right = first_right if not as_bool(p['swap']) else (first_right if i % 2 == 0 else not first_right)
+        m = cv.GaussianBlur(seg.mask(fr).astype(np.float32), (k, k), 0)
+        small = cv.resize(fr, (pw, ph), interpolation=cv.INTER_AREA).astype(np.float32)
+        ms = cv.resize(m, (pw, ph))[..., None]
+        out = bgs[i].astype(np.float32).copy()
+        col = ms[..., 0].sum(0)
+        cx = float((col * np.arange(pw)).sum() / col.sum()) if col.sum() > 1 else pw / 2
+        x0 = int(W * (0.74 if right else 0.26) - cx); y0 = H - ph   # park the person's centre near the side
+        q = clamp((t - starts[i]) / 0.25) if i > 0 else 1.0          # quick slide-in on each swap
+        x0 = int(x0 + (1 - ease_out_cubic(q)) * (pw if right else -pw))
+        xa, xb = max(0, x0), min(W, x0 + pw)
+        if xb <= xa:
+            return out.astype(np.uint8)
+        sx = xa - x0
+        reg = out[y0:H, xa:xb]
+        mm = ms[:, sx:sx + (xb - xa)]
+        if ol > 0:
+            ring = cv.dilate((mm[..., 0] > 0.5).astype(np.uint8), np.ones((ol, ol), np.uint8)).astype(np.float32)[..., None]
+            reg[:] = reg * (1 - ring) + 255 * ring
+        reg[:] = small[:, sx:sx + (xb - xa)] * mm + reg * (1 - mm)
+        return out.astype(np.uint8)
+    return process_window(c.video, s, e, fx, c.out, 'sideswap')

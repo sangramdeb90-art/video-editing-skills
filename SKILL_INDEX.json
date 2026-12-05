@@ -1,5 +1,5 @@
 {
- "_how": "Look up any skill by \"001\"-\"174\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
+ "_how": "Look up any skill by \"001\"-\"175\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
  "by_id": {
   "001": {
    "id": "001",
@@ -7439,6 +7439,71 @@
     "depth text"
    ],
    "summary": "Huge 3D extruded words placed BEHIND the presenter (AI person segmentation keeps you in front of the text)"
+  },
+  "175": {
+   "id": "175",
+   "slug": "reel-greenscreen-explainer-side-swap",
+   "name": "Reel Greenscreen Explainer Side Swap",
+   "category": "reel",
+   "roll_type": "layout",
+   "stage": 57,
+   "path": "03_short_form_reels/175_reel-greenscreen-explainer-side-swap",
+   "skill_md": "03_short_form_reels/175_reel-greenscreen-explainer-side-swap/SKILL.md",
+   "run": "python3 03_short_form_reels/175_reel-greenscreen-explainer-side-swap/scripts/run.py <video>",
+   "parameters": {
+    "images": {
+     "default": "",
+     "help": "images in order, separated by | (required)"
+    },
+    "every": {
+     "default": 5.0,
+     "help": "seconds per image"
+    },
+    "at": {
+     "default": "",
+     "help": "optional start times per image, | separated (seconds or word:xyz); overrides every"
+    },
+    "scale": {
+     "default": 0.62,
+     "help": "presenter size vs the frame 0.4-0.8"
+    },
+    "side": {
+     "default": "right",
+     "help": "first side: right or left (then alternates)"
+    },
+    "swap": {
+     "default": true,
+     "help": "alternate sides per image"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end (default: after the last image)"
+    },
+    "outline": {
+     "default": 0,
+     "help": "white sticker outline around you in px (0 = none)"
+    },
+    "edge": {
+     "default": 0.5,
+     "help": "mask edge softness 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "green screen explainer",
+    "side swap",
+    "images behind me",
+    "explain over screenshots"
+   ],
+   "summary": "Green-screen explainer without a green screen: your images/screenshots fill the frame and you are cut out (AI segmentation), scaled down and parked at the bottom corner, swapping sides with each new image every few seconds."
   }
  },
  "by_slug": {
@@ -7615,7 +7680,8 @@
   "image-film-grain-halation": "171",
   "image-batch-export-web": "172",
   "reel-black-white-mono-grade": "173",
-  "reel-3d-text-behind-presenter": "174"
+  "reel-3d-text-behind-presenter": "174",
+  "reel-greenscreen-explainer-side-swap": "175"
  },
  "recipes": {
   "Hinglish Fitness Myth-Busting Reel": [
