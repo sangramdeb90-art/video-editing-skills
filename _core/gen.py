@@ -119,7 +119,7 @@ Output: `<video>_{s.id}.mp4` next to the input (reports/data go in `<video>_work
 
 def main():
     reg = registry.load_all()
-    index = {'_how': 'Look up any skill by "001"-"174" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]',
+    index = {'_how': 'Look up any skill by "001"-"175" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]',
              'by_id': {}, 'by_slug': {}}
     for k in sorted(reg):
         s = reg[k]
