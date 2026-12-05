@@ -72,7 +72,7 @@ def read_frames(video, start=0.0, dur=None, size=None, fps=None, pix='rgb24'):
         cmd += ['-vf', ','.join(vf)]
     ch = 3 if pix == 'rgb24' else 1 if pix == 'gray' else 4
     cmd += ['-f', 'rawvideo', '-pix_fmt', pix, '-']
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     n, fsz = 0, w * h * ch
     try:
         while True:
@@ -82,11 +82,14 @@ def read_frames(video, start=0.0, dur=None, size=None, fps=None, pix='rgb24'):
             yield start + n / rate, np.frombuffer(buf, np.uint8).reshape(h, w, ch) if ch > 1 else np.frombuffer(buf, np.uint8).reshape(h, w)
             n += 1
     finally:
-        p.stdout.close(); p.wait()
+        p.stdout.close()
+        if p.poll() is None:
+            p.terminate()  # reader stopped early: not an error
+        p.wait(); p.stderr.close()
 
 
 def frame_at(video, t, size=None):
-    for _, f in read_frames(video, max(t, 0), 0.5, size=size):
+    for _, f in read_frames(video, max(t, 0), 0.2, size=size):
         return f
     raise SkillError(f'No frame at {t}s')
 
@@ -182,7 +185,7 @@ def composite(video, layers, out, pre_vf=None, af=None, out_size=None):
             mpath = rounded_mask(gw, gh, int(gr), tmp_path(video, f'L{i:02d}_mask{j}.png'))
             inputs.append(('-loop', '1', '-framerate', str(fps), '-t', f"{info['duration'] + 1:.3f}", '-i', mpath)); midx = len(inputs)
             fc.append(f'{cur}split[g{i}_{j}a][g{i}_{j}b]')
-            fc.append(f'[g{i}_{j}b]crop={gw}:{gh}:{gx}:{gy},boxblur={L.blur}:2,eq=brightness=0.03:saturation=1.15,format=rgba[g{i}_{j}c]')
+            fc.append(f'[g{i}_{j}b]crop={gw}:{gh}:{gx}:{gy},boxblur={max(1, min(int(L.blur), gw // 4 - 1, gh // 4 - 1))}:2,eq=brightness=0.03:saturation=1.15,format=rgba[g{i}_{j}c]')
             fc.append(f'[{midx}:v]format=gray,setpts=PTS-STARTPTS[g{i}_{j}m]')
             fc.append(f'[g{i}_{j}c][g{i}_{j}m]alphamerge[g{i}_{j}d]')
             fc.append(f"[g{i}_{j}a][g{i}_{j}d]overlay={gx}:{gy}:shortest=0:eof_action=repeat:enable='between(t,{L.start:.3f},{L.end:.3f})'[g{i}_{j}o]")

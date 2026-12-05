@@ -137,7 +137,7 @@ def ass_captions(video, words, style, opts):
     if any(has_devanagari(w['w']) for w in words[:50]):
         fnt = pick_font(fnt, 'क')
     fam = ass_font_name(fnt)
-    size = float(opts.get('size', 1.0)) * (72 if vertical else 50) * unit
+    size = float(opts.get('size', 1.0)) * (84 if vertical else 50) * unit
     hl = opts.get('hl', '#FFD23F')
     y = float(opts.get('y', 72 if vertical else 92))
     if opts.get('safe', True) and vertical:
@@ -457,7 +457,7 @@ class PilCaptions:
                     k = spring(clamp(p / 0.22), 0.16)
                     rise = (1 - ease_out_cubic(clamp(p / 0.18))) * self.size * 0.35
                     g.place(im, wi, pos[j], self.y + rise, scale=scale * max(0.01, k), alpha=clamp(p / 0.08) * out_a)
-                    if st == 'emoji' and w.get('k'):
+                    if st == 'emoji' and (w.get('k') or self._emoji(w['w']) is not None):
                         em = self._emoji(w['w'])
                         if em is not None:
                             k2 = spring(clamp((p - 0.05) / 0.3), 0.25)
@@ -519,7 +519,7 @@ class PilCaptions:
             return None
         k = ('emoji', e)
         if k not in self.cache:
-            self.cache[k] = self.g.emoji_img(e, int(self.size * 1.1))
+            self.cache[k] = self.g.emoji_img(e, int(self.size * 1.6))
         return self.cache[k]
 
 

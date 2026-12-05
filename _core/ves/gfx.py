@@ -1,7 +1,7 @@
 """Drawing primitives for overlays (PIL): text styles, 3D extrusion, glow, cards, charts, icons, placement."""
 import math
 from functools import lru_cache
-from PIL import Image, ImageDraw, ImageFilter, ImageChops
+from PIL import ImageFont, Image, ImageDraw, ImageFilter, ImageChops
 from .common import font, rgba, darker, lighter, pick_font, clamp
 
 SS = 2  # supersampling for shapes drawn once and cached
@@ -46,6 +46,7 @@ def text_img(text, fnt_name, size, fill='#FFFFFF', stroke=0, stroke_fill='#00000
 
 def shadow(img, radius=12, offset=(0, 8), color=(0, 0, 0, 150), spread=0):
     """Return a bigger image: soft drop shadow under img."""
+    radius, spread, offset = int(radius), int(spread), (int(offset[0]), int(offset[1]))
     pad = radius * 3 + abs(offset[0]) + abs(offset[1]) + spread
     W, H = img.width + 2 * pad, img.height + 2 * pad
     a = img.split()[-1]
@@ -335,9 +336,51 @@ def multiline(lines, fnt_name, size, fill='#FFFFFF', align='left', spacing=1.2, 
     return out
 
 
+EMOJI_FONTS = [  # (path, native size): bitmap/COLRv0 colour fonts Pillow can draw
+    ('/System/Library/Fonts/Apple Color Emoji.ttc', 160),
+    ('C:/Windows/Fonts/seguiemj.ttf', 109),
+    ('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109),
+    ('/usr/share/fonts/noto/NotoColorEmoji.ttf', 109),
+    ('/usr/share/fonts/google-noto-emoji/NotoColorEmoji.ttf', 109),
+]
+_EMOJI_URL = 'https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf'
+_emoji_font = []
+
+
+def _get_emoji_font():
+    if _emoji_font:
+        return _emoji_font[0]
+    import os, urllib.request
+    from .common import FONT_DIR
+    cands = list(EMOJI_FONTS) + [(os.path.join(FONT_DIR, 'NotoColorEmoji-CBDT.ttf'), 109)]
+    if not any(os.path.exists(p) for p, _ in cands):
+        try:
+            os.makedirs(FONT_DIR, exist_ok=True)
+            urllib.request.urlretrieve(_EMOJI_URL, cands[-1][0] + '.part'); os.replace(cands[-1][0] + '.part', cands[-1][0])
+        except Exception:
+            pass
+    res = None
+    for p, sz in cands:
+        if os.path.exists(p):
+            try:
+                f = ImageFont.truetype(p, sz)
+                im = Image.new('RGBA', (sz + 60, sz + 60), (0, 0, 0, 0))
+                ImageDraw.Draw(im).text((4, 4), '\U0001F525', font=f, embedded_color=True)
+                if im.getbbox():
+                    res = (f, sz); break
+            except Exception:
+                continue
+    _emoji_font.append(res)
+    return res
+
+
 def emoji_img(ch, size):
-    f = font('emoji', 109)
-    im = Image.new('RGBA', (140, 140), (0, 0, 0, 0))
+    """Colour emoji as RGBA (None if no colour emoji font is available)."""
+    fs = _get_emoji_font()
+    if fs is None:
+        return None
+    f, nat = fs
+    im = Image.new('RGBA', (nat * 2, nat + 60), (0, 0, 0, 0))
     try:
         ImageDraw.Draw(im).text((4, 4), ch, font=f, embedded_color=True)
     except Exception:

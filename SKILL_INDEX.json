@@ -3690,6 +3690,2747 @@
     "premium look"
    ],
    "summary": "Sets the typography to Playfair Display titles + Inter body (Helvetica Neue substitute) with a gold accent: premium, editorial contrast."
+  },
+  "091": {
+   "id": "091",
+   "slug": "caption-3d-extruded-pop",
+   "name": "Caption 3D Extruded Pop",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/091_caption-3d-extruded-pop",
+   "skill_md": "03_short_form_reels/091_caption-3d-extruded-pop/SKILL.md",
+   "run": "python3 03_short_form_reels/091_caption-3d-extruded-pop/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "3d captions",
+    "extruded captions",
+    "pop captions"
+   ],
+   "summary": "Chunky 3D extruded words (white face, dark side, thick outline) that spring in word-by-word on the voice; keywords flip to yellow."
+  },
+  "092": {
+   "id": "092",
+   "slug": "caption-3d-perspective-tilt-track",
+   "name": "Caption 3D Perspective Tilt Track",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/092_caption-3d-perspective-tilt-track",
+   "skill_md": "03_short_form_reels/092_caption-3d-perspective-tilt-track/SKILL.md",
+   "run": "python3 03_short_form_reels/092_caption-3d-perspective-tilt-track/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "tilted captions",
+    "perspective captions",
+    "tracking captions"
+   ],
+   "summary": "Extruded 3D captions on a tilted plane that drifts with the speaker's face, so the words feel placed in the scene."
+  },
+  "093": {
+   "id": "093",
+   "slug": "caption-3d-metallic-gold-bevel",
+   "name": "Caption 3D Metallic Gold Bevel",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/093_caption-3d-metallic-gold-bevel",
+   "skill_md": "03_short_form_reels/093_caption-3d-metallic-gold-bevel/SKILL.md",
+   "run": "python3 03_short_form_reels/093_caption-3d-metallic-gold-bevel/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "gold captions",
+    "metallic text",
+    "luxury captions"
+   ],
+   "summary": "Big 1-2 word metallic gold captions with bevel, sheen sweep and depth: premium \"money\" look."
+  },
+  "094": {
+   "id": "094",
+   "slug": "caption-bg-jumping-pill-highlight",
+   "name": "Caption Bg Jumping Pill Highlight",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/094_caption-bg-jumping-pill-highlight",
+   "skill_md": "03_short_form_reels/094_caption-bg-jumping-pill-highlight/SKILL.md",
+   "run": "python3 03_short_form_reels/094_caption-bg-jumping-pill-highlight/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "pill captions",
+    "highlight box",
+    "active word box"
+   ],
+   "summary": "White words with a coloured rounded pill that jumps to whichever word is being spoken."
+  },
+  "095": {
+   "id": "095",
+   "slug": "caption-bg-frosted-glass-capsule",
+   "name": "Caption Bg Frosted Glass Capsule",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/095_caption-bg-frosted-glass-capsule",
+   "skill_md": "03_short_form_reels/095_caption-bg-frosted-glass-capsule/SKILL.md",
+   "run": "python3 03_short_form_reels/095_caption-bg-frosted-glass-capsule/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "glass captions",
+    "frosted captions",
+    "blur box captions"
+   ],
+   "summary": "Each line sits on a frosted-glass capsule that blurs the video behind it, active word in the accent colour."
+  },
+  "096": {
+   "id": "096",
+   "slug": "caption-bg-neon-glow-aura",
+   "name": "Caption Bg Neon Glow Aura",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/096_caption-bg-neon-glow-aura",
+   "skill_md": "03_short_form_reels/096_caption-bg-neon-glow-aura/SKILL.md",
+   "run": "python3 03_short_form_reels/096_caption-bg-neon-glow-aura/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "neon captions",
+    "glow captions"
+   ],
+   "summary": "Uppercase words with a neon glow aura in the accent colour on the active word."
+  },
+  "097": {
+   "id": "097",
+   "slug": "caption-bg-brush-stroke-paint",
+   "name": "Caption Bg Brush Stroke Paint",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/097_caption-bg-brush-stroke-paint",
+   "skill_md": "03_short_form_reels/097_caption-bg-brush-stroke-paint/SKILL.md",
+   "run": "python3 03_short_form_reels/097_caption-bg-brush-stroke-paint/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "brush captions",
+    "paint stroke",
+    "marker highlight"
+   ],
+   "summary": "Keywords get a hand-painted brush stroke swiped behind them as they are spoken."
+  },
+  "098": {
+   "id": "098",
+   "slug": "caption-bg-tape-strip-label",
+   "name": "Caption Bg Tape Strip Label",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/098_caption-bg-tape-strip-label",
+   "skill_md": "03_short_form_reels/098_caption-bg-tape-strip-label/SKILL.md",
+   "run": "python3 03_short_form_reels/098_caption-bg-tape-strip-label/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "tape captions",
+    "label captions",
+    "sticker captions"
+   ],
+   "summary": "Keywords printed on a slightly rotated strip of yellow tape (label-maker look); other words plain uppercase."
+  },
+  "099": {
+   "id": "099",
+   "slug": "caption-hormozi-high-contrast-punch",
+   "name": "Caption Hormozi High Contrast Punch",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/099_caption-hormozi-high-contrast-punch",
+   "skill_md": "03_short_form_reels/099_caption-hormozi-high-contrast-punch/SKILL.md",
+   "run": "python3 03_short_form_reels/099_caption-hormozi-high-contrast-punch/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow",
+    "libass"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "hormozi captions",
+    "alex hormozi",
+    "bold captions"
+   ],
+   "summary": "Hormozi-style: heavy uppercase, 1-3 words at a time, thick black outline, keywords in yellow/green, slight pop on each line."
+  },
+  "100": {
+   "id": "100",
+   "slug": "caption-karaoke-smooth-color-wipe",
+   "name": "Caption Karaoke Smooth Color Wipe",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/100_caption-karaoke-smooth-color-wipe",
+   "skill_md": "03_short_form_reels/100_caption-karaoke-smooth-color-wipe/SKILL.md",
+   "run": "python3 03_short_form_reels/100_caption-karaoke-smooth-color-wipe/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow",
+    "libass"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "karaoke captions",
+    "color fill captions",
+    "wipe captions"
+   ],
+   "summary": "Karaoke wipe: each word fills from white to the accent colour exactly as it is spoken (libass \\kf)."
+  },
+  "101": {
+   "id": "101",
+   "slug": "caption-elastic-overshoot-bounce",
+   "name": "Caption Elastic Overshoot Bounce",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/101_caption-elastic-overshoot-bounce",
+   "skill_md": "03_short_form_reels/101_caption-elastic-overshoot-bounce/SKILL.md",
+   "run": "python3 03_short_form_reels/101_caption-elastic-overshoot-bounce/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow",
+    "libass"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "bounce captions",
+    "elastic captions",
+    "springy text"
+   ],
+   "summary": "Each word scales in with an elastic overshoot (120% -> 95% -> 100%) as it is spoken."
+  },
+  "102": {
+   "id": "102",
+   "slug": "caption-typewriter-snap-reveal",
+   "name": "Caption Typewriter Snap Reveal",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/102_caption-typewriter-snap-reveal",
+   "skill_md": "03_short_form_reels/102_caption-typewriter-snap-reveal/SKILL.md",
+   "run": "python3 03_short_form_reels/102_caption-typewriter-snap-reveal/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow",
+    "libass"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "typewriter captions",
+    "typing text"
+   ],
+   "summary": "Letters snap on one by one with a block cursor, timed to each word."
+  },
+  "103": {
+   "id": "103",
+   "slug": "caption-dual-font-serif-emphasis",
+   "name": "Caption Dual Font Serif Emphasis",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/103_caption-dual-font-serif-emphasis",
+   "skill_md": "03_short_form_reels/103_caption-dual-font-serif-emphasis/SKILL.md",
+   "run": "python3 03_short_form_reels/103_caption-dual-font-serif-emphasis/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow",
+    "libass"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "serif emphasis",
+    "two font captions",
+    "editorial captions"
+   ],
+   "summary": "Clean sans words with keywords swapped to an italic serif (Instrument Serif) for an editorial emphasis."
+  },
+  "104": {
+   "id": "104",
+   "slug": "caption-3d-emoji-pop-injector",
+   "name": "Caption 3D Emoji Pop Injector",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/104_caption-3d-emoji-pop-injector",
+   "skill_md": "03_short_form_reels/104_caption-3d-emoji-pop-injector/SKILL.md",
+   "run": "python3 03_short_form_reels/104_caption-3d-emoji-pop-injector/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "emoji captions",
+    "captions with emoji"
+   ],
+   "summary": "3D extruded captions that pop a matching emoji above keywords (fire, money, protein, gym, sleep...)."
+  },
+  "105": {
+   "id": "105",
+   "slug": "caption-instagram-safe-zone-guard",
+   "name": "Caption Instagram Safe Zone Guard",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 2,
+   "path": "03_short_form_reels/105_caption-instagram-safe-zone-guard",
+   "skill_md": "03_short_form_reels/105_caption-instagram-safe-zone-guard/SKILL.md",
+   "run": "python3 03_short_form_reels/105_caption-instagram-safe-zone-guard/scripts/run.py <video>",
+   "parameters": {
+    "band": {
+     "default": "auto",
+     "help": "auto, upper, middle or lower"
+    },
+    "at": {
+     "default": "",
+     "help": "frame time for the guide image (default middle)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "file",
+   "trigger_keywords": [
+    "safe zone",
+    "instagram safe area",
+    "caption position",
+    "ui overlap"
+   ],
+   "summary": "Finds the best caption height for this reel: inside Instagram/TikTok safe zones (top bar, bottom caption/handle, right-side buttons) and away from the face"
+  },
+  "106": {
+   "id": "106",
+   "slug": "caption-whisper-minimal-lowercase",
+   "name": "Caption Whisper Minimal Lowercase",
+   "category": "reel",
+   "roll_type": "captions",
+   "stage": 86,
+   "path": "03_short_form_reels/106_caption-whisper-minimal-lowercase",
+   "skill_md": "03_short_form_reels/106_caption-whisper-minimal-lowercase/SKILL.md",
+   "run": "python3 03_short_form_reels/106_caption-whisper-minimal-lowercase/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default per style; theme caption_font if set by 147-149)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": "",
+     "help": "vertical position, % from the top (default: theme caption_y from 105, else ~73%)"
+    },
+    "hl": {
+     "default": "",
+     "help": "highlight colour (default per style)"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra words to highlight, comma separated"
+    },
+    "max_words": {
+     "default": "",
+     "help": "words per line (default 2-4)"
+    },
+    "upper": {
+     "default": "",
+     "help": "force UPPERCASE (true/false)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "Pillow",
+    "libass"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "minimal captions",
+    "lowercase captions",
+    "aesthetic captions"
+   ],
+   "summary": "Small, soft, lowercase captions with gentle fades: the quiet aesthetic look."
+  },
+  "107": {
+   "id": "107",
+   "slug": "reel-3sec-whip-zoom-hook",
+   "name": "Reel 3Sec Whip Zoom Hook",
+   "category": "reel",
+   "roll_type": "hook",
+   "stage": 62,
+   "path": "03_short_form_reels/107_reel-3sec-whip-zoom-hook",
+   "skill_md": "03_short_form_reels/107_reel-3sec-whip-zoom-hook/SKILL.md",
+   "run": "python3 03_short_form_reels/107_reel-3sec-whip-zoom-hook/scripts/run.py <video>",
+   "parameters": {
+    "peak": {
+     "default": 1.3,
+     "help": "peak zoom"
+    },
+    "settle": {
+     "default": 1.05,
+     "help": "zoom it settles to"
+    },
+    "hit": {
+     "default": 0.25,
+     "help": "time of the zoom peak (s)"
+    },
+    "end": {
+     "default": 2.5,
+     "help": "when the hook ends (s)"
+    },
+    "sfx": {
+     "default": true,
+     "help": "whoosh + bass drop"
+    },
+    "sfx_db": {
+     "default": -18.0,
+     "help": "SFX level dB"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "hook zoom",
+    "whip zoom",
+    "opening zoom",
+    "first 3 seconds"
+   ],
+   "summary": "Opening hook: a fast whip zoom 100% -> 130% on the face, easing back to 105% by 2.5 s, with a whoosh and a bass drop on the hit."
+  },
+  "108": {
+   "id": "108",
+   "slug": "reel-pattern-interrupt-4sec-engine",
+   "name": "Reel Pattern Interrupt 4Sec Engine",
+   "category": "reel",
+   "roll_type": "hook",
+   "stage": 63,
+   "path": "03_short_form_reels/108_reel-pattern-interrupt-4sec-engine",
+   "skill_md": "03_short_form_reels/108_reel-pattern-interrupt-4sec-engine/SKILL.md",
+   "run": "python3 03_short_form_reels/108_reel-pattern-interrupt-4sec-engine/scripts/run.py <video>",
+   "parameters": {
+    "every": {
+     "default": 4.0,
+     "help": "seconds between interrupts"
+    },
+    "zooms": {
+     "default": "1.0|1.15|1.07|1.22",
+     "help": "zoom levels cycled"
+    },
+    "sfx": {
+     "default": true,
+     "help": "pop on each change"
+    },
+    "sfx_db": {
+     "default": -26.0,
+     "help": "SFX level"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "pattern interrupt",
+    "keep attention",
+    "reset attention",
+    "every 4 seconds"
+   ],
+   "summary": "Changes the frame every ~4 s (hard punch-in / punch-out cuts between 100-122%, snapped to sentence starts) with a soft pop, so the viewer's attention resets."
+  },
+  "109": {
+   "id": "109",
+   "slug": "reel-seamless-infinite-loop",
+   "name": "Reel Seamless Infinite Loop",
+   "category": "reel",
+   "roll_type": "structure",
+   "stage": 97,
+   "path": "03_short_form_reels/109_reel-seamless-infinite-loop",
+   "skill_md": "03_short_form_reels/109_reel-seamless-infinite-loop/SKILL.md",
+   "run": "python3 03_short_form_reels/109_reel-seamless-infinite-loop/scripts/run.py <video>",
+   "parameters": {
+    "blend": {
+     "default": 0.5,
+     "help": "cross-fade length (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "loop",
+    "seamless loop",
+    "infinite loop"
+   ],
+   "summary": "Makes the reel loop invisibly: the last moments cross-fade (picture and sound) into the opening frames, so the replay has no visible jump and watch time counts loops."
+  },
+  "110": {
+   "id": "110",
+   "slug": "reel-split-screen-top-bottom-50-50",
+   "name": "Reel Split Screen Top Bottom 50 50",
+   "category": "reel",
+   "roll_type": "layout",
+   "stage": 63,
+   "path": "03_short_form_reels/110_reel-split-screen-top-bottom-50-50",
+   "skill_md": "03_short_form_reels/110_reel-split-screen-top-bottom-50-50/SKILL.md",
+   "run": "python3 03_short_form_reels/110_reel-split-screen-top-bottom-50-50/scripts/run.py <video>",
+   "parameters": {
+    "with": {
+     "default": "",
+     "help": "other clip or image (required)"
+    },
+    "me": {
+     "default": "bottom",
+     "help": "where you sit: bottom or top"
+    },
+    "gap": {
+     "default": 6,
+     "help": "divider px"
+    },
+    "divider": {
+     "default": "#000000",
+     "help": "divider colour"
+    },
+    "audio": {
+     "default": "first",
+     "help": "first, second or mix"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "top bottom split",
+    "vertical split",
+    "split screen reel"
+   ],
+   "summary": "Vertical split: the other clip on top, you (face-centred) on the bottom, 50/50, thin divider."
+  },
+  "111": {
+   "id": "111",
+   "slug": "reel-split-screen-70-30-reaction",
+   "name": "Reel Split Screen 70 30 Reaction",
+   "category": "reel",
+   "roll_type": "layout",
+   "stage": 63,
+   "path": "03_short_form_reels/111_reel-split-screen-70-30-reaction",
+   "skill_md": "03_short_form_reels/111_reel-split-screen-70-30-reaction/SKILL.md",
+   "run": "python3 03_short_form_reels/111_reel-split-screen-70-30-reaction/scripts/run.py <video>",
+   "parameters": {
+    "with": {
+     "default": "",
+     "help": "content clip/image (required)"
+    },
+    "gap": {
+     "default": 6,
+     "help": "divider px"
+    },
+    "divider": {
+     "default": "#000000",
+     "help": "divider colour"
+    },
+    "audio": {
+     "default": "mix",
+     "help": "first (you), second (content) or mix"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "reaction layout",
+    "70 30",
+    "react to clip"
+   ],
+   "summary": "Reaction layout: the content clip fills the top 70%, your face-tracked reaction sits in the bottom 30%."
+  },
+  "112": {
+   "id": "112",
+   "slug": "reel-green-screen-subject-cutout",
+   "name": "Reel Green Screen Subject Cutout",
+   "category": "reel",
+   "roll_type": "layout",
+   "stage": 57,
+   "path": "03_short_form_reels/112_reel-green-screen-subject-cutout",
+   "skill_md": "03_short_form_reels/112_reel-green-screen-subject-cutout/SKILL.md",
+   "run": "python3 03_short_form_reels/112_reel-green-screen-subject-cutout/scripts/run.py <video>",
+   "parameters": {
+    "bg": {
+     "default": "blur",
+     "help": "background: image/video path, #colour, gradient or blur"
+    },
+    "mode": {
+     "default": "ai",
+     "help": "ai or chroma"
+    },
+    "key": {
+     "default": "#00FF00",
+     "help": "chroma colour (mode=chroma)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end (default whole video)"
+    },
+    "edge": {
+     "default": 0.6,
+     "help": "edge softness 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "green screen",
+    "remove background",
+    "cutout",
+    "background replace"
+   ],
+   "summary": "Cuts you out of the background (AI person segmentation, no green screen needed; or a real chroma key) and places you over a new background: image, video, colour, gradient or a dark blur."
+  },
+  "113": {
+   "id": "113",
+   "slug": "reel-freeze-frame-white-outline-pop",
+   "name": "Reel Freeze Frame White Outline Pop",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 74,
+   "path": "03_short_form_reels/113_reel-freeze-frame-white-outline-pop",
+   "skill_md": "03_short_form_reels/113_reel-freeze-frame-white-outline-pop/SKILL.md",
+   "run": "python3 03_short_form_reels/113_reel-freeze-frame-white-outline-pop/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "time or word (required)"
+    },
+    "dur": {
+     "default": 1.2,
+     "help": "freeze length (s)"
+    },
+    "outline": {
+     "default": 14,
+     "help": "outline px"
+    },
+    "label": {
+     "default": "",
+     "help": "optional text above"
+    },
+    "sfx": {
+     "default": true,
+     "help": "shutter sound"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "freeze frame",
+    "sticker pop",
+    "white outline"
+   ],
+   "summary": "Freeze-frame moment: the picture freezes, the background darkens and blurs, and you pop forward as a white-outlined sticker (with a shutter sound), while your voice keeps going."
+  },
+  "114": {
+   "id": "114",
+   "slug": "reel-beat-drop-flash-frame",
+   "name": "Reel Beat Drop Flash Frame",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 76,
+   "path": "03_short_form_reels/114_reel-beat-drop-flash-frame",
+   "skill_md": "03_short_form_reels/114_reel-beat-drop-flash-frame/SKILL.md",
+   "run": "python3 03_short_form_reels/114_reel-beat-drop-flash-frame/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "times joined with | (default: beats of music= or of this video's audio)"
+    },
+    "music": {
+     "default": "",
+     "help": "track to detect beats from"
+    },
+    "every": {
+     "default": 4,
+     "help": "flash every Nth beat"
+    },
+    "strength": {
+     "default": 0.7,
+     "help": "flash brightness 0-1"
+    },
+    "decay": {
+     "default": 0.12,
+     "help": "fade-out time (s)"
+    },
+    "max": {
+     "default": 40,
+     "help": "max flashes"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "flash on beat",
+    "beat drop flash",
+    "white flash"
+   ],
+   "summary": "White flash frames (1-3 frames, fast decay) with a micro zoom bump on beats or on the drop."
+  },
+  "115": {
+   "id": "115",
+   "slug": "reel-impact-camera-shake",
+   "name": "Reel Impact Camera Shake",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 76,
+   "path": "03_short_form_reels/115_reel-impact-camera-shake",
+   "skill_md": "03_short_form_reels/115_reel-impact-camera-shake/SKILL.md",
+   "run": "python3 03_short_form_reels/115_reel-impact-camera-shake/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "times/words joined with | (required)"
+    },
+    "amount": {
+     "default": 18,
+     "help": "shake in px at 1080p"
+    },
+    "dur": {
+     "default": 0.35,
+     "help": "shake length (s)"
+    },
+    "freq": {
+     "default": 38,
+     "help": "shake speed"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "camera shake",
+    "impact shake",
+    "screen shake"
+   ],
+   "summary": "Short decaying camera shake (and a 4% zoom) on impacts: a slammed plate, a punchline, a bass hit."
+  },
+  "116": {
+   "id": "116",
+   "slug": "reel-velocity-beat-sync-warp",
+   "name": "Reel Velocity Beat Sync Warp",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 65,
+   "path": "03_short_form_reels/116_reel-velocity-beat-sync-warp",
+   "skill_md": "03_short_form_reels/116_reel-velocity-beat-sync-warp/SKILL.md",
+   "run": "python3 03_short_form_reels/116_reel-velocity-beat-sync-warp/scripts/run.py <video>",
+   "parameters": {
+    "music": {
+     "default": "",
+     "help": "music track (required)"
+    },
+    "fast": {
+     "default": 2.2,
+     "help": "speed between beats"
+    },
+    "slow": {
+     "default": 0.45,
+     "help": "speed on the beat"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "where to start in the music"
+    },
+    "dur": {
+     "default": "",
+     "help": "output length (default: as long as the footage lasts)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "velocity edit",
+    "beat sync speed",
+    "speed ramp to beat"
+   ],
+   "summary": "Velocity edit: the clip speeds up between beats and slows right on each beat (smooth eased ramps), locked to the music, with the music as the soundtrack."
+  },
+  "117": {
+   "id": "117",
+   "slug": "reel-zoom-through-portal-transition",
+   "name": "Reel Zoom Through Portal Transition",
+   "category": "reel",
+   "roll_type": "transition",
+   "stage": 68,
+   "path": "03_short_form_reels/117_reel-zoom-through-portal-transition",
+   "skill_md": "03_short_form_reels/117_reel-zoom-through-portal-transition/SKILL.md",
+   "run": "python3 03_short_form_reels/117_reel-zoom-through-portal-transition/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "cut times joined with | (default: detected cuts)"
+    },
+    "clips": {
+     "default": "",
+     "help": "or: clips to join with this transition (a.mp4|b.mp4)"
+    },
+    "x": {
+     "default": 0.5,
+     "help": "portal point x (0-1)"
+    },
+    "y": {
+     "default": 0.45,
+     "help": "portal point y (0-1)"
+    },
+    "dur": {
+     "default": 0.5,
+     "help": "transition length"
+    },
+    "sfx": {
+     "default": true,
+     "help": "whoosh"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "zoom transition",
+    "portal transition",
+    "zoom through"
+   ],
+   "summary": "Zoom-through transition: the outgoing shot rushes into a point (a door, a dark area, the lens) with radial blur and the next shot bursts out of it."
+  },
+  "118": {
+   "id": "118",
+   "slug": "reel-face-lock-center-stabilizer",
+   "name": "Reel Face Lock Center Stabilizer",
+   "category": "reel",
+   "roll_type": "A-roll",
+   "stage": 60,
+   "path": "03_short_form_reels/118_reel-face-lock-center-stabilizer",
+   "skill_md": "03_short_form_reels/118_reel-face-lock-center-stabilizer/SKILL.md",
+   "run": "python3 03_short_form_reels/118_reel-face-lock-center-stabilizer/scripts/run.py <video>",
+   "parameters": {
+    "zoom": {
+     "default": 1.15,
+     "help": "crop zoom (room to move)"
+    },
+    "y": {
+     "default": 0.4,
+     "help": "where the face sits vertically (0-1)"
+    },
+    "smooth": {
+     "default": 0.35,
+     "help": "smoothing 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "face lock",
+    "center my face",
+    "stabilize face",
+    "face tracking stabilizer"
+   ],
+   "summary": "Locks your face to the centre of the frame (tracks it every 0.1 s and crops around it with a small zoom), so walk-and-talk and handheld selfie shots feel steady."
+  },
+  "119": {
+   "id": "119",
+   "slug": "reel-broll-overlay-15-percent-opacity-texture",
+   "name": "Reel Broll Overlay 15 Percent Opacity Texture",
+   "category": "reel",
+   "roll_type": "B-roll",
+   "stage": 58,
+   "path": "03_short_form_reels/119_reel-broll-overlay-15-percent-opacity-texture",
+   "skill_md": "03_short_form_reels/119_reel-broll-overlay-15-percent-opacity-texture/SKILL.md",
+   "run": "python3 03_short_form_reels/119_reel-broll-overlay-15-percent-opacity-texture/scripts/run.py <video>",
+   "parameters": {
+    "texture": {
+     "default": "",
+     "help": "texture/B-roll video or image (default: generated dust)"
+    },
+    "opacity": {
+     "default": 0.15,
+     "help": "opacity 0-1"
+    },
+    "mode": {
+     "default": "screen",
+     "help": "screen, overlay, softlight or multiply"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "texture overlay",
+    "overlay broll",
+    "film dust",
+    "low opacity overlay"
+   ],
+   "summary": "Lays a texture or B-roll clip over the whole reel at ~15% opacity (screen/overlay blend): film dust, paper, light, or your own footage for a layered, premium feel"
+  },
+  "120": {
+   "id": "120",
+   "slug": "reel-red-rec-border-urgency-frame",
+   "name": "Reel Red Rec Border Urgency Frame",
+   "category": "reel",
+   "roll_type": "graphics",
+   "stage": 80,
+   "path": "03_short_form_reels/120_reel-red-rec-border-urgency-frame",
+   "skill_md": "03_short_form_reels/120_reel-red-rec-border-urgency-frame/SKILL.md",
+   "run": "python3 03_short_form_reels/120_reel-red-rec-border-urgency-frame/scripts/run.py <video>",
+   "parameters": {
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end (default whole video)"
+    },
+    "tag": {
+     "default": "REC",
+     "help": "tag text"
+    },
+    "color": {
+     "default": "#FF2D2D",
+     "help": "border colour"
+    },
+    "width": {
+     "default": 14,
+     "help": "border px"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "red border",
+    "rec frame",
+    "urgency",
+    "breaking"
+   ],
+   "summary": "Urgency frame: a pulsing red border, a blinking REC dot, a running timecode and an optional \"LIVE\"/\"BREAKING\" tag."
+  },
+  "121": {
+   "id": "121",
+   "slug": "motion-kinetic-typography-wall",
+   "name": "Motion Kinetic Typography Wall",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 78,
+   "path": "03_short_form_reels/121_motion-kinetic-typography-wall",
+   "skill_md": "03_short_form_reels/121_motion-kinetic-typography-wall/SKILL.md",
+   "run": "python3 03_short_form_reels/121_motion-kinetic-typography-wall/scripts/run.py <video>",
+   "parameters": {
+    "text": {
+     "default": "",
+     "help": "text (default: the spoken words in the window)"
+    },
+    "start": {
+     "default": "",
+     "help": "start (s/word, required)"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    },
+    "dur": {
+     "default": 3.5,
+     "help": "length if no end"
+    },
+    "dim": {
+     "default": 0.75,
+     "help": "background darkness 0-1"
+    },
+    "accent": {
+     "default": "",
+     "help": "accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "kinetic typography",
+    "text wall",
+    "word wall"
+   ],
+   "summary": "A wall of big stacked words filling the screen (mixed sizes, alternate weights/colours) that builds line by line in sync with the voice, over a dimmed background."
+  },
+  "122": {
+   "id": "122",
+   "slug": "motion-2-5d-photo-parallax-collage",
+   "name": "Motion 2 5D Photo Parallax Collage",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 72,
+   "path": "03_short_form_reels/122_motion-2-5d-photo-parallax-collage",
+   "skill_md": "03_short_form_reels/122_motion-2-5d-photo-parallax-collage/SKILL.md",
+   "run": "python3 03_short_form_reels/122_motion-2-5d-photo-parallax-collage/scripts/run.py <video>",
+   "parameters": {
+    "images": {
+     "default": "",
+     "help": "photos joined with | (required)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "each": {
+     "default": 2.0,
+     "help": "seconds per photo"
+    },
+    "depth": {
+     "default": 0.06,
+     "help": "parallax amount"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "parallax",
+    "2.5d photo",
+    "photo animation",
+    "ken burns photos"
+   ],
+   "summary": "Turns still photos into 2.5D parallax shots: the person/subject is cut out and drifts forward while the background moves slower and zooms, one photo after another (full screen), like a documentary."
+  },
+  "123": {
+   "id": "123",
+   "slug": "motion-1990-vs-2026-split-collage",
+   "name": "Motion 1990 Vs 2026 Split Collage",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 72,
+   "path": "03_short_form_reels/123_motion-1990-vs-2026-split-collage",
+   "skill_md": "03_short_form_reels/123_motion-1990-vs-2026-split-collage/SKILL.md",
+   "run": "python3 03_short_form_reels/123_motion-1990-vs-2026-split-collage/scripts/run.py <video>",
+   "parameters": {
+    "then": {
+     "default": "",
+     "help": "old image/clip (required)"
+    },
+    "now": {
+     "default": "",
+     "help": "new image/clip (default: this video)"
+    },
+    "then_label": {
+     "default": "1990",
+     "help": "top label"
+    },
+    "now_label": {
+     "default": "2026",
+     "help": "bottom label"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "then vs now",
+    "1990 vs 2026",
+    "old vs new",
+    "evolution"
+   ],
+   "summary": "Then-vs-now split: the \"then\" photo/clip on top with a faded sepia film look and the \"now\" on the bottom in full colour, big year labels counting up, divider wipes in."
+  },
+  "124": {
+   "id": "124",
+   "slug": "motion-3d-card-flip-myth-fact",
+   "name": "Motion 3D Card Flip Myth Fact",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 78,
+   "path": "03_short_form_reels/124_motion-3d-card-flip-myth-fact",
+   "skill_md": "03_short_form_reels/124_motion-3d-card-flip-myth-fact/SKILL.md",
+   "run": "python3 03_short_form_reels/124_motion-3d-card-flip-myth-fact/scripts/run.py <video>",
+   "parameters": {
+    "myth": {
+     "default": "Eating fat makes you fat",
+     "help": "myth text"
+    },
+    "fact": {
+     "default": "Excess calories make you fat",
+     "help": "fact text"
+    },
+    "start": {
+     "default": "",
+     "help": "start (s/word)"
+    },
+    "flip": {
+     "default": "",
+     "help": "flip time (s/word; default start+2)"
+    },
+    "dur": {
+     "default": 4.5,
+     "help": "total length"
+    },
+    "y": {
+     "default": 0.3,
+     "help": "card centre height 0-1"
+    },
+    "sfx": {
+     "default": true,
+     "help": "whoosh on flip"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "myth vs fact",
+    "card flip",
+    "myth busting"
+   ],
+   "summary": "A card shows \"MYTH\" with the claim, then flips in 3D to \"FACT\" with the truth (red side -> green side), with a whoosh."
+  },
+  "125": {
+   "id": "125",
+   "slug": "motion-red-cross-green-check-slam",
+   "name": "Motion Red Cross Green Check Slam",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 78,
+   "path": "03_short_form_reels/125_motion-red-cross-green-check-slam",
+   "skill_md": "03_short_form_reels/125_motion-red-cross-green-check-slam/SKILL.md",
+   "run": "python3 03_short_form_reels/125_motion-red-cross-green-check-slam/scripts/run.py <video>",
+   "parameters": {
+    "items": {
+     "default": "",
+     "help": "marks as time:kind joined with |, kind = cross or check (e.g. 2.1:cross|6.4:check or word:wrong:cross)"
+    },
+    "dur": {
+     "default": 1.1,
+     "help": "seconds on screen"
+    },
+    "size": {
+     "default": 0.42,
+     "help": "mark size (fraction of width)"
+    },
+    "x": {
+     "default": 0.5,
+     "help": "centre x"
+    },
+    "y": {
+     "default": 0.35,
+     "help": "centre y"
+    },
+    "sfx": {
+     "default": true,
+     "help": "stamp sound"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "red cross",
+    "green tick",
+    "check mark",
+    "wrong right"
+   ],
+   "summary": "A big red ✗ or green ✓ slams onto the screen (scale-down impact, tiny shake, stamp sound) to judge what you just said."
+  },
+  "126": {
+   "id": "126",
+   "slug": "motion-ios-notification-dm-popup",
+   "name": "Motion Ios Notification Dm Popup",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/126_motion-ios-notification-dm-popup",
+   "skill_md": "03_short_form_reels/126_motion-ios-notification-dm-popup/SKILL.md",
+   "run": "python3 03_short_form_reels/126_motion-ios-notification-dm-popup/scripts/run.py <video>",
+   "parameters": {
+    "app": {
+     "default": "MESSAGES",
+     "help": "app name"
+    },
+    "sender": {
+     "default": "Coach",
+     "help": "sender / title"
+    },
+    "text": {
+     "default": "Bro you skipped leg day again 👀",
+     "help": "message"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 3.0,
+     "help": "length"
+    },
+    "icon_color": {
+     "default": "#34C759",
+     "help": "app icon colour"
+    },
+    "sfx": {
+     "default": true,
+     "help": "ding"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "notification",
+    "imessage popup",
+    "dm popup",
+    "ios banner"
+   ],
+   "summary": "An iOS-style notification banner (frosted glass, app icon, sender, message) drops in from the top with a ding, then slides away."
+  },
+  "127": {
+   "id": "127",
+   "slug": "motion-comment-reply-sticker-pop",
+   "name": "Motion Comment Reply Sticker Pop",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/127_motion-comment-reply-sticker-pop",
+   "skill_md": "03_short_form_reels/127_motion-comment-reply-sticker-pop/SKILL.md",
+   "run": "python3 03_short_form_reels/127_motion-comment-reply-sticker-pop/scripts/run.py <video>",
+   "parameters": {
+    "user": {
+     "default": "fitfan_21",
+     "help": "commenter handle (no @)"
+    },
+    "comment": {
+     "default": "Bhai protein powder safe hai kya?",
+     "help": "comment text"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length (0 = whole video)"
+    },
+    "y": {
+     "default": 0.2,
+     "help": "centre height 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "reply to comment",
+    "comment sticker",
+    "answering comment"
+   ],
+   "summary": "Instagram-style \"Replying to @user's comment\" sticker (white bubble, avatar, comment text) that pops in with a spring and stays."
+  },
+  "128": {
+   "id": "128",
+   "slug": "motion-odometer-stat-counter",
+   "name": "Motion Odometer Stat Counter",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/128_motion-odometer-stat-counter",
+   "skill_md": "03_short_form_reels/128_motion-odometer-stat-counter/SKILL.md",
+   "run": "python3 03_short_form_reels/128_motion-odometer-stat-counter/scripts/run.py <video>",
+   "parameters": {
+    "value": {
+     "default": "1,00,000",
+     "help": "final number (commas/₹/% kept)"
+    },
+    "label": {
+     "default": "FOLLOWERS IN 30 DAYS",
+     "help": "label under it"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 3.0,
+     "help": "length"
+    },
+    "roll": {
+     "default": 1.4,
+     "help": "roll time"
+    },
+    "y": {
+     "default": 0.3,
+     "help": "centre height"
+    },
+    "color": {
+     "default": "",
+     "help": "number colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "counter",
+    "odometer",
+    "number count up",
+    "stat counter"
+   ],
+   "summary": "A big number rolls up like an odometer (each digit scrolls vertically, eases into place) with a label: 0 -> 1,00,000."
+  },
+  "129": {
+   "id": "129",
+   "slug": "motion-apple-watch-macro-rings",
+   "name": "Motion Apple Watch Macro Rings",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/129_motion-apple-watch-macro-rings",
+   "skill_md": "03_short_form_reels/129_motion-apple-watch-macro-rings/SKILL.md",
+   "run": "python3 03_short_form_reels/129_motion-apple-watch-macro-rings/scripts/run.py <video>",
+   "parameters": {
+    "rings": {
+     "default": "Protein::82::#FA114F|Carbs::64::#A6FF00|Fats::45::#00F0FF",
+     "help": "label::percent::colour joined with |"
+    },
+    "title": {
+     "default": "TODAY",
+     "help": "title"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length"
+    },
+    "y": {
+     "default": 0.3,
+     "help": "centre height"
+    },
+    "x": {
+     "default": 0.5,
+     "help": "centre x"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "activity rings",
+    "macro rings",
+    "apple watch rings",
+    "progress rings"
+   ],
+   "summary": "Activity-ring style card: three concentric rings (e.g"
+  },
+  "130": {
+   "id": "130",
+   "slug": "motion-paper-rip-collage-transition",
+   "name": "Motion Paper Rip Collage Transition",
+   "category": "reel",
+   "roll_type": "transition",
+   "stage": 68,
+   "path": "03_short_form_reels/130_motion-paper-rip-collage-transition",
+   "skill_md": "03_short_form_reels/130_motion-paper-rip-collage-transition/SKILL.md",
+   "run": "python3 03_short_form_reels/130_motion-paper-rip-collage-transition/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "cut times joined with | (default: detected cuts)"
+    },
+    "dur": {
+     "default": 0.55,
+     "help": "transition length"
+    },
+    "sfx": {
+     "default": true,
+     "help": "rip sound (noise burst)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "paper rip",
+    "tear transition",
+    "ripped paper"
+   ],
+   "summary": "Paper-rip transition: the outgoing frame tears down the middle along a jagged white paper edge and the halves fly apart, revealing the next shot."
+  },
+  "131": {
+   "id": "131",
+   "slug": "motion-spotlight-vignette-callout",
+   "name": "Motion Spotlight Vignette Callout",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 77,
+   "path": "03_short_form_reels/131_motion-spotlight-vignette-callout",
+   "skill_md": "03_short_form_reels/131_motion-spotlight-vignette-callout/SKILL.md",
+   "run": "python3 03_short_form_reels/131_motion-spotlight-vignette-callout/scripts/run.py <video>",
+   "parameters": {
+    "start": {
+     "default": "",
+     "help": "start (s/word, required)"
+    },
+    "dur": {
+     "default": 2.5,
+     "help": "length"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    },
+    "dim": {
+     "default": 0.65,
+     "help": "darkness 0-1"
+    },
+    "target": {
+     "default": "face",
+     "help": "face or x,y (0-1)"
+    },
+    "radius": {
+     "default": 0.28,
+     "help": "circle radius (fraction of width)"
+    },
+    "label": {
+     "default": "",
+     "help": "optional label"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "spotlight",
+    "dim background",
+    "focus circle",
+    "callout"
+   ],
+   "summary": "Dims everything by ~65% except a soft circle that follows your face (or a fixed point), with an optional label: \"look here\"."
+  },
+  "132": {
+   "id": "132",
+   "slug": "motion-rgb-glitch-chromatic-hit",
+   "name": "Motion Rgb Glitch Chromatic Hit",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 76,
+   "path": "03_short_form_reels/132_motion-rgb-glitch-chromatic-hit",
+   "skill_md": "03_short_form_reels/132_motion-rgb-glitch-chromatic-hit/SKILL.md",
+   "run": "python3 03_short_form_reels/132_motion-rgb-glitch-chromatic-hit/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "times/words joined with | (required)"
+    },
+    "dur": {
+     "default": 0.12,
+     "help": "hit length (s)"
+    },
+    "amount": {
+     "default": 24,
+     "help": "channel offset px at 1080p"
+    },
+    "sfx": {
+     "default": true,
+     "help": "glitch sound"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "glitch",
+    "rgb split",
+    "chromatic aberration",
+    "digital glitch"
+   ],
+   "summary": "A 120 ms digital glitch hit: RGB channels split, horizontal slices jump, scanlines flash, with a glitch sound."
+  },
+  "133": {
+   "id": "133",
+   "slug": "motion-floating-3d-product-card",
+   "name": "Motion Floating 3D Product Card",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/133_motion-floating-3d-product-card",
+   "skill_md": "03_short_form_reels/133_motion-floating-3d-product-card/SKILL.md",
+   "run": "python3 03_short_form_reels/133_motion-floating-3d-product-card/scripts/run.py <video>",
+   "parameters": {
+    "image": {
+     "default": "",
+     "help": "product photo (required; PNG with transparency looks best)"
+    },
+    "name": {
+     "default": "Whey Isolate",
+     "help": "product name"
+    },
+    "price": {
+     "default": "₹2,499",
+     "help": "price/subtitle"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length"
+    },
+    "x": {
+     "default": 0.5,
+     "help": "centre x"
+    },
+    "y": {
+     "default": 0.32,
+     "help": "centre y"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "product card",
+    "floating product",
+    "show product"
+   ],
+   "summary": "Your product photo on a floating card that bobs and tilts gently in 3D, with a soft shadow, name and price."
+  },
+  "134": {
+   "id": "134",
+   "slug": "motion-animated-arrow-tracker",
+   "name": "Motion Animated Arrow Tracker",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 77,
+   "path": "03_short_form_reels/134_motion-animated-arrow-tracker",
+   "skill_md": "03_short_form_reels/134_motion-animated-arrow-tracker/SKILL.md",
+   "run": "python3 03_short_form_reels/134_motion-animated-arrow-tracker/scripts/run.py <video>",
+   "parameters": {
+    "target": {
+     "default": "face",
+     "help": "face or x,y (0-1)"
+    },
+    "label": {
+     "default": "ME",
+     "help": "label at the arrow tail"
+    },
+    "start": {
+     "default": "",
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 3.0,
+     "help": "length"
+    },
+    "from_side": {
+     "default": "right",
+     "help": "arrow comes from left or right"
+    },
+    "color": {
+     "default": "",
+     "help": "colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "arrow",
+    "pointing arrow",
+    "arrow tracker"
+   ],
+   "summary": "A hand-drawn arrow that draws itself and keeps pointing at your face (tracked) or a fixed point, bobbing, with a label."
+  },
+  "135": {
+   "id": "135",
+   "slug": "motion-headline-newspaper-cutout",
+   "name": "Motion Headline Newspaper Cutout",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/135_motion-headline-newspaper-cutout",
+   "skill_md": "03_short_form_reels/135_motion-headline-newspaper-cutout/SKILL.md",
+   "run": "python3 03_short_form_reels/135_motion-headline-newspaper-cutout/scripts/run.py <video>",
+   "parameters": {
+    "headline": {
+     "default": "Indians Eat Half The Protein They Need",
+     "help": "headline"
+    },
+    "paper": {
+     "default": "THE DAILY GAINS",
+     "help": "masthead name (keep it fictional)"
+    },
+    "date": {
+     "default": "",
+     "help": "date line"
+    },
+    "start": {
+     "default": 0.5,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 3.5,
+     "help": "length"
+    },
+    "y": {
+     "default": 0.3,
+     "help": "centre height"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "newspaper",
+    "headline",
+    "news clipping"
+   ],
+   "summary": "A newspaper clipping (masthead, date, bold serif headline, column text, torn edges) slaps onto the screen slightly rotated."
+  },
+  "136": {
+   "id": "136",
+   "slug": "motion-progress-bar-hook-timer",
+   "name": "Motion Progress Bar Hook Timer",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 81,
+   "path": "03_short_form_reels/136_motion-progress-bar-hook-timer",
+   "skill_md": "03_short_form_reels/136_motion-progress-bar-hook-timer/SKILL.md",
+   "run": "python3 03_short_form_reels/136_motion-progress-bar-hook-timer/scripts/run.py <video>",
+   "parameters": {
+    "position": {
+     "default": "top",
+     "help": "top or bottom"
+    },
+    "color": {
+     "default": "",
+     "help": "bar colour"
+    },
+    "label": {
+     "default": "",
+     "help": "small label at the start, e.g. \"WAIT FOR #1\""
+    },
+    "end": {
+     "default": "",
+     "help": "when the bar is full (default end of video)"
+    },
+    "height": {
+     "default": 12,
+     "help": "bar thickness px"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "progress bar",
+    "timer bar",
+    "watch till end"
+   ],
+   "summary": "A slim progress bar that fills across the reel (top or bottom, inside the safe zone), optionally with a \"wait for it\" label: viewers see how close the payoff is and stay."
+  },
+  "137": {
+   "id": "137",
+   "slug": "motion-fire-flame-streak-overlay",
+   "name": "Motion Fire Flame Streak Overlay",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 77,
+   "path": "03_short_form_reels/137_motion-fire-flame-streak-overlay",
+   "skill_md": "03_short_form_reels/137_motion-fire-flame-streak-overlay/SKILL.md",
+   "run": "python3 03_short_form_reels/137_motion-fire-flame-streak-overlay/scripts/run.py <video>",
+   "parameters": {
+    "start": {
+     "default": "",
+     "help": "start (s/word, required)"
+    },
+    "dur": {
+     "default": 2.0,
+     "help": "length"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    },
+    "height": {
+     "default": 0.35,
+     "help": "flame height (fraction of frame)"
+    },
+    "streak": {
+     "default": true,
+     "help": "add the flame streak swipe"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "fire effect",
+    "flames",
+    "on fire",
+    "fire overlay"
+   ],
+   "summary": "Procedural flames rise from the bottom of the frame (additive glow) for a \"this is fire / on fire\" moment, plus a flame streak swipe across."
+  },
+  "138": {
+   "id": "138",
+   "slug": "motion-glassmorphism-stat-pills",
+   "name": "Motion Glassmorphism Stat Pills",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/138_motion-glassmorphism-stat-pills",
+   "skill_md": "03_short_form_reels/138_motion-glassmorphism-stat-pills/SKILL.md",
+   "run": "python3 03_short_form_reels/138_motion-glassmorphism-stat-pills/scripts/run.py <video>",
+   "parameters": {
+    "items": {
+     "default": "Protein::32 g|Calories::410|Carbs::38 g|Fats::9 g",
+     "help": "label::value joined with |"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 5.0,
+     "help": "length"
+    },
+    "side": {
+     "default": "left",
+     "help": "left or right"
+    },
+    "y": {
+     "default": 0.24,
+     "help": "top of the stack (0-1)"
+    },
+    "stagger": {
+     "default": 0.25,
+     "help": "delay between pills"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "stat pills",
+    "glass pills",
+    "macros overlay",
+    "stats list"
+   ],
+   "summary": "Stacked frosted-glass pills (\"Protein 32 g\", \"Calories 410\"...) that slide in one after another with counting numbers."
+  },
+  "139": {
+   "id": "139",
+   "slug": "reel-sfx-whoosh-pop-riser-auto",
+   "name": "Reel Sfx Whoosh Pop Riser Auto",
+   "category": "reel",
+   "roll_type": "sound",
+   "stage": 91,
+   "path": "03_short_form_reels/139_reel-sfx-whoosh-pop-riser-auto",
+   "skill_md": "03_short_form_reels/139_reel-sfx-whoosh-pop-riser-auto/SKILL.md",
+   "run": "python3 03_short_form_reels/139_reel-sfx-whoosh-pop-riser-auto/scripts/run.py <video>",
+   "parameters": {
+    "cuts": {
+     "default": "auto",
+     "help": "auto (detect), none, or times joined with |"
+    },
+    "pops": {
+     "default": true,
+     "help": "pop on keywords"
+    },
+    "max_pops": {
+     "default": 8,
+     "help": "max pops"
+    },
+    "riser_to": {
+     "default": "",
+     "help": "time/word the riser builds into (e.g. the reveal)"
+    },
+    "level_db": {
+     "default": -24.0,
+     "help": "SFX level dB"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "sound effects",
+    "auto sfx",
+    "whoosh",
+    "add sfx"
+   ],
+   "summary": "Auto sound design: whooshes on every cut/transition, soft pops on emphasised keywords, and a riser into the hook payoff, all at a quiet level under your voice (your own sfx/<name>.wav files are used if present)."
+  },
+  "140": {
+   "id": "140",
+   "slug": "reel-sfx-bass-boom-sub-drop",
+   "name": "Reel Sfx Bass Boom Sub Drop",
+   "category": "reel",
+   "roll_type": "sound",
+   "stage": 91,
+   "path": "03_short_form_reels/140_reel-sfx-bass-boom-sub-drop",
+   "skill_md": "03_short_form_reels/140_reel-sfx-bass-boom-sub-drop/SKILL.md",
+   "run": "python3 03_short_form_reels/140_reel-sfx-bass-boom-sub-drop/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "0.25",
+     "help": "times/words joined with |"
+    },
+    "level_db": {
+     "default": -14.0,
+     "help": "boom level dB"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "bass boom",
+    "sub drop",
+    "boom sound",
+    "impact sound"
+   ],
+   "summary": "A deep cinematic sub-bass boom (felt on phones with good speakers/headphones) on the hook, a reveal or the beat drop."
+  },
+  "141": {
+   "id": "141",
+   "slug": "reel-sfx-camera-shutter-flash",
+   "name": "Reel Sfx Camera Shutter Flash",
+   "category": "reel",
+   "roll_type": "sound",
+   "stage": 76,
+   "path": "03_short_form_reels/141_reel-sfx-camera-shutter-flash",
+   "skill_md": "03_short_form_reels/141_reel-sfx-camera-shutter-flash/SKILL.md",
+   "run": "python3 03_short_form_reels/141_reel-sfx-camera-shutter-flash/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "times/words joined with | (required)"
+    },
+    "flash": {
+     "default": 0.85,
+     "help": "flash strength 0-1"
+    },
+    "level_db": {
+     "default": -16.0,
+     "help": "shutter level"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "camera shutter",
+    "photo flash",
+    "snapshot"
+   ],
+   "summary": "Photo moment: a camera shutter click with a quick white flash (2-3 frames), like a picture being taken."
+  },
+  "142": {
+   "id": "142",
+   "slug": "reel-music-tight-50ms-ducking",
+   "name": "Reel Music Tight 50Ms Ducking",
+   "category": "reel",
+   "roll_type": "sound",
+   "stage": 90,
+   "path": "03_short_form_reels/142_reel-music-tight-50ms-ducking",
+   "skill_md": "03_short_form_reels/142_reel-music-tight-50ms-ducking/SKILL.md",
+   "run": "python3 03_short_form_reels/142_reel-music-tight-50ms-ducking/scripts/run.py <video>",
+   "parameters": {
+    "music": {
+     "default": "",
+     "help": "music track (required)"
+    },
+    "music_db": {
+     "default": -14.0,
+     "help": "music level in the gaps"
+    },
+    "duck_db": {
+     "default": -12.0,
+     "help": "extra dip under speech"
+    },
+    "ramp_ms": {
+     "default": 50,
+     "help": "ramp length"
+    },
+    "hold_ms": {
+     "default": 180,
+     "help": "stay ducked across gaps shorter than this"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start point in the music (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "music ducking",
+    "duck music",
+    "lower music when talking",
+    "background music"
+   ],
+   "summary": "Word-accurate music ducking: the music dips under every spoken phrase with 50 ms ramps (from the word timestamps) and swells back in the gaps, so music stays loud but never fights the voice."
+  },
+  "143": {
+   "id": "143",
+   "slug": "reel-optical-flow-motion-blur",
+   "name": "Reel Optical Flow Motion Blur",
+   "category": "reel",
+   "roll_type": "grade",
+   "stage": 59,
+   "path": "03_short_form_reels/143_reel-optical-flow-motion-blur",
+   "skill_md": "03_short_form_reels/143_reel-optical-flow-motion-blur/SKILL.md",
+   "run": "python3 03_short_form_reels/143_reel-optical-flow-motion-blur/scripts/run.py <video>",
+   "parameters": {
+    "mode": {
+     "default": "fast",
+     "help": "fast or flow"
+    },
+    "strength": {
+     "default": 0.6,
+     "help": "0-1 blur amount"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "motion blur",
+    "optical flow blur",
+    "shutter blur"
+   ],
+   "summary": "Adds natural motion blur to fast movement (whip pans, sped-up clips, fast cuts): fast mode blends neighbouring frames; flow mode smears each pixel along its own motion (OpenCV optical flow) for a cinematic 180° shutter look."
+  },
+  "144": {
+   "id": "144",
+   "slug": "reel-halation-cinematic-glow",
+   "name": "Reel Halation Cinematic Glow",
+   "category": "reel",
+   "roll_type": "grade",
+   "stage": 57,
+   "path": "03_short_form_reels/144_reel-halation-cinematic-glow",
+   "skill_md": "03_short_form_reels/144_reel-halation-cinematic-glow/SKILL.md",
+   "run": "python3 03_short_form_reels/144_reel-halation-cinematic-glow/scripts/run.py <video>",
+   "parameters": {
+    "strength": {
+     "default": 0.45,
+     "help": "glow amount 0-1"
+    },
+    "threshold": {
+     "default": 0.72,
+     "help": "highlight threshold 0-1"
+    },
+    "bloom": {
+     "default": 0.25,
+     "help": "white bloom 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "halation",
+    "glow",
+    "bloom",
+    "film glow"
+   ],
+   "summary": "Film halation: bright highlights bleed a warm red-orange glow plus a soft bloom, for a cinematic, filmic reel."
+  },
+  "145": {
+   "id": "145",
+   "slug": "reel-high-contrast-crush-grade",
+   "name": "Reel High Contrast Crush Grade",
+   "category": "reel",
+   "roll_type": "grade",
+   "stage": 52,
+   "path": "03_short_form_reels/145_reel-high-contrast-crush-grade",
+   "skill_md": "03_short_form_reels/145_reel-high-contrast-crush-grade/SKILL.md",
+   "run": "python3 03_short_form_reels/145_reel-high-contrast-crush-grade/scripts/run.py <video>",
+   "parameters": {
+    "amount": {
+     "default": 1.0,
+     "help": "grade strength 0-1"
+    },
+    "sharpen": {
+     "default": 0.6,
+     "help": "sharpening 0-1.5"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "contrast grade",
+    "crushed blacks",
+    "gritty grade",
+    "viral look"
+   ],
+   "summary": "Punchy high-contrast grade: crushed blacks, bright skin-safe mids, slightly desaturated colours, a touch of sharpening: the gritty \"viral edit\" look."
+  },
+  "146": {
+   "id": "146",
+   "slug": "reel-light-leak-film-burn",
+   "name": "Reel Light Leak Film Burn",
+   "category": "reel",
+   "roll_type": "grade",
+   "stage": 58,
+   "path": "03_short_form_reels/146_reel-light-leak-film-burn",
+   "skill_md": "03_short_form_reels/146_reel-light-leak-film-burn/SKILL.md",
+   "run": "python3 03_short_form_reels/146_reel-light-leak-film-burn/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "times for burn transitions joined with | (default: whole video, subtle)"
+    },
+    "dur": {
+     "default": 0.8,
+     "help": "burn length"
+    },
+    "strength": {
+     "default": 0.55,
+     "help": "strength 0-1 (ambient mode uses a third of it)"
+    },
+    "warm": {
+     "default": true,
+     "help": "warm (orange) or cool (blue)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "light leak",
+    "film burn",
+    "lens flare transition"
+   ],
+   "summary": "Warm light leaks and film burns that drift across the frame (screen blend), as a transition flash or a subtle ambient layer."
+  },
+  "147": {
+   "id": "147",
+   "slug": "reel-font-bold-viral-impact",
+   "name": "Reel Font Bold Viral Impact",
+   "category": "reel",
+   "roll_type": "graphics",
+   "stage": 1,
+   "path": "03_short_form_reels/147_reel-font-bold-viral-impact",
+   "skill_md": "03_short_form_reels/147_reel-font-bold-viral-impact/SKILL.md",
+   "run": "python3 03_short_form_reels/147_reel-font-bold-viral-impact/scripts/run.py <video>",
+   "parameters": {
+    "accent": {
+     "default": "",
+     "help": "override the accent colour"
+    },
+    "font_file": {
+     "default": "",
+     "help": "your own licensed .ttf/.otf for titles (e.g. ClashDisplay-Bold.otf)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "bold fonts",
+    "viral font",
+    "impact font"
+   ],
+   "summary": "Sets the reel typography to the bold viral look: Anton/Montserrat Black titles and captions, yellow accent (Clash Display if you pass your own font_file)"
+  },
+  "148": {
+   "id": "148",
+   "slug": "reel-font-clean-tech-modern",
+   "name": "Reel Font Clean Tech Modern",
+   "category": "reel",
+   "roll_type": "graphics",
+   "stage": 1,
+   "path": "03_short_form_reels/148_reel-font-clean-tech-modern",
+   "skill_md": "03_short_form_reels/148_reel-font-clean-tech-modern/SKILL.md",
+   "run": "python3 03_short_form_reels/148_reel-font-clean-tech-modern/scripts/run.py <video>",
+   "parameters": {
+    "accent": {
+     "default": "",
+     "help": "override the accent colour"
+    },
+    "font_file": {
+     "default": "",
+     "help": "your own licensed .ttf/.otf for titles (e.g. ClashDisplay-Bold.otf)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "clean font",
+    "tech font",
+    "modern font"
+   ],
+   "summary": "Sets the reel typography to clean tech: Plus Jakarta Sans titles + Inter ExtraBold captions, blue accent."
+  },
+  "149": {
+   "id": "149",
+   "slug": "reel-font-aesthetic-editorial",
+   "name": "Reel Font Aesthetic Editorial",
+   "category": "reel",
+   "roll_type": "graphics",
+   "stage": 1,
+   "path": "03_short_form_reels/149_reel-font-aesthetic-editorial",
+   "skill_md": "03_short_form_reels/149_reel-font-aesthetic-editorial/SKILL.md",
+   "run": "python3 03_short_form_reels/149_reel-font-aesthetic-editorial/scripts/run.py <video>",
+   "parameters": {
+    "accent": {
+     "default": "",
+     "help": "override the accent colour"
+    },
+    "font_file": {
+     "default": "",
+     "help": "your own licensed .ttf/.otf for titles (e.g. ClashDisplay-Bold.otf)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "aesthetic font",
+    "serif font",
+    "editorial font"
+   ],
+   "summary": "Sets the reel typography to aesthetic editorial: Instrument Serif titles + Geist captions, warm beige accent."
+  },
+  "150": {
+   "id": "150",
+   "slug": "reel-best-frame-thumbnail-cover",
+   "name": "Reel Best Frame Thumbnail Cover",
+   "category": "reel",
+   "roll_type": "export",
+   "stage": 100,
+   "path": "03_short_form_reels/150_reel-best-frame-thumbnail-cover",
+   "skill_md": "03_short_form_reels/150_reel-best-frame-thumbnail-cover/SKILL.md",
+   "run": "python3 03_short_form_reels/150_reel-best-frame-thumbnail-cover/scripts/run.py <video>",
+   "parameters": {
+    "title": {
+     "default": "",
+     "help": "cover title (default: none)"
+    },
+    "at": {
+     "default": "",
+     "help": "force a time instead of auto"
+    },
+    "samples": {
+     "default": 40,
+     "help": "frames to score"
+    },
+    "color": {
+     "default": "",
+     "help": "title accent colour"
+    },
+    "font": {
+     "default": "",
+     "help": "title font (default theme / Anton)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "file",
+   "trigger_keywords": [
+    "thumbnail",
+    "cover",
+    "reel cover",
+    "best frame"
+   ],
+   "summary": "Picks the best cover frame (sharp, face big and centred, eyes-height in the upper third, bright) and makes a 1080x1920 cover with a bold title inside the grid-safe centre (also exports the 4:5 profile-grid crop)."
   }
  },
  "by_slug": {
@@ -3782,7 +6523,67 @@
   "title-chapter-corner-tag": "087",
   "font-system-modern-editorial": "088",
   "font-system-automotive-tech": "089",
-  "font-system-luxury-serif-contrast": "090"
+  "font-system-luxury-serif-contrast": "090",
+  "caption-3d-extruded-pop": "091",
+  "caption-3d-perspective-tilt-track": "092",
+  "caption-3d-metallic-gold-bevel": "093",
+  "caption-bg-jumping-pill-highlight": "094",
+  "caption-bg-frosted-glass-capsule": "095",
+  "caption-bg-neon-glow-aura": "096",
+  "caption-bg-brush-stroke-paint": "097",
+  "caption-bg-tape-strip-label": "098",
+  "caption-hormozi-high-contrast-punch": "099",
+  "caption-karaoke-smooth-color-wipe": "100",
+  "caption-elastic-overshoot-bounce": "101",
+  "caption-typewriter-snap-reveal": "102",
+  "caption-dual-font-serif-emphasis": "103",
+  "caption-3d-emoji-pop-injector": "104",
+  "caption-instagram-safe-zone-guard": "105",
+  "caption-whisper-minimal-lowercase": "106",
+  "reel-3sec-whip-zoom-hook": "107",
+  "reel-pattern-interrupt-4sec-engine": "108",
+  "reel-seamless-infinite-loop": "109",
+  "reel-split-screen-top-bottom-50-50": "110",
+  "reel-split-screen-70-30-reaction": "111",
+  "reel-green-screen-subject-cutout": "112",
+  "reel-freeze-frame-white-outline-pop": "113",
+  "reel-beat-drop-flash-frame": "114",
+  "reel-impact-camera-shake": "115",
+  "reel-velocity-beat-sync-warp": "116",
+  "reel-zoom-through-portal-transition": "117",
+  "reel-face-lock-center-stabilizer": "118",
+  "reel-broll-overlay-15-percent-opacity-texture": "119",
+  "reel-red-rec-border-urgency-frame": "120",
+  "motion-kinetic-typography-wall": "121",
+  "motion-2-5d-photo-parallax-collage": "122",
+  "motion-1990-vs-2026-split-collage": "123",
+  "motion-3d-card-flip-myth-fact": "124",
+  "motion-red-cross-green-check-slam": "125",
+  "motion-ios-notification-dm-popup": "126",
+  "motion-comment-reply-sticker-pop": "127",
+  "motion-odometer-stat-counter": "128",
+  "motion-apple-watch-macro-rings": "129",
+  "motion-paper-rip-collage-transition": "130",
+  "motion-spotlight-vignette-callout": "131",
+  "motion-rgb-glitch-chromatic-hit": "132",
+  "motion-floating-3d-product-card": "133",
+  "motion-animated-arrow-tracker": "134",
+  "motion-headline-newspaper-cutout": "135",
+  "motion-progress-bar-hook-timer": "136",
+  "motion-fire-flame-streak-overlay": "137",
+  "motion-glassmorphism-stat-pills": "138",
+  "reel-sfx-whoosh-pop-riser-auto": "139",
+  "reel-sfx-bass-boom-sub-drop": "140",
+  "reel-sfx-camera-shutter-flash": "141",
+  "reel-music-tight-50ms-ducking": "142",
+  "reel-optical-flow-motion-blur": "143",
+  "reel-halation-cinematic-glow": "144",
+  "reel-high-contrast-crush-grade": "145",
+  "reel-light-leak-film-burn": "146",
+  "reel-font-bold-viral-impact": "147",
+  "reel-font-clean-tech-modern": "148",
+  "reel-font-aesthetic-editorial": "149",
+  "reel-best-frame-thumbnail-cover": "150"
  },
  "recipes": {
   "Hinglish Fitness Myth-Busting Reel": [

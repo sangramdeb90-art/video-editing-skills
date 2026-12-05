@@ -1,4 +1,4 @@
-# Video editing skills · 90 numbered skills
+# Video editing skills · 150 numbered skills
 
 Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, and 9:16 Hinglish reels). Every skill has a 3-digit number, so a whole edit is one line:
 
@@ -141,6 +141,70 @@ Requirements: `ffmpeg`/`ffprobe` (with libass), Python 3.10+, `numpy`, `Pillow`.
 | `088` | [font-system-modern-editorial](02_long_form_youtube/088_font-system-modern-editorial/SKILL.md) | long-form · graphics | "Apply skill 088 with accent=" |
 | `089` | [font-system-automotive-tech](02_long_form_youtube/089_font-system-automotive-tech/SKILL.md) | long-form · graphics | "Apply skill 089 with accent=" |
 | `090` | [font-system-luxury-serif-contrast](02_long_form_youtube/090_font-system-luxury-serif-contrast/SKILL.md) | long-form · graphics | "Apply skill 090 with accent=" |
+| | **3D & background-styled captions** | | |
+| `091` | [caption-3d-extruded-pop](03_short_form_reels/091_caption-3d-extruded-pop/SKILL.md) | reel · captions | "Apply skill 091 with font=" |
+| `092` | [caption-3d-perspective-tilt-track](03_short_form_reels/092_caption-3d-perspective-tilt-track/SKILL.md) | reel · captions | "Apply skill 092 with font=" |
+| `093` | [caption-3d-metallic-gold-bevel](03_short_form_reels/093_caption-3d-metallic-gold-bevel/SKILL.md) | reel · captions | "Apply skill 093 with font=" |
+| `094` | [caption-bg-jumping-pill-highlight](03_short_form_reels/094_caption-bg-jumping-pill-highlight/SKILL.md) | reel · captions | "Apply skill 094 with font=" |
+| `095` | [caption-bg-frosted-glass-capsule](03_short_form_reels/095_caption-bg-frosted-glass-capsule/SKILL.md) | reel · captions | "Apply skill 095 with font=" |
+| `096` | [caption-bg-neon-glow-aura](03_short_form_reels/096_caption-bg-neon-glow-aura/SKILL.md) | reel · captions | "Apply skill 096 with font=" |
+| `097` | [caption-bg-brush-stroke-paint](03_short_form_reels/097_caption-bg-brush-stroke-paint/SKILL.md) | reel · captions | "Apply skill 097 with font=" |
+| `098` | [caption-bg-tape-strip-label](03_short_form_reels/098_caption-bg-tape-strip-label/SKILL.md) | reel · captions | "Apply skill 098 with font=" |
+| `099` | [caption-hormozi-high-contrast-punch](03_short_form_reels/099_caption-hormozi-high-contrast-punch/SKILL.md) | reel · captions | "Apply skill 099 with font=" |
+| `100` | [caption-karaoke-smooth-color-wipe](03_short_form_reels/100_caption-karaoke-smooth-color-wipe/SKILL.md) | reel · captions | "Apply skill 100 with font=" |
+| `101` | [caption-elastic-overshoot-bounce](03_short_form_reels/101_caption-elastic-overshoot-bounce/SKILL.md) | reel · captions | "Apply skill 101 with font=" |
+| `102` | [caption-typewriter-snap-reveal](03_short_form_reels/102_caption-typewriter-snap-reveal/SKILL.md) | reel · captions | "Apply skill 102 with font=" |
+| `103` | [caption-dual-font-serif-emphasis](03_short_form_reels/103_caption-dual-font-serif-emphasis/SKILL.md) | reel · captions | "Apply skill 103 with font=" |
+| `104` | [caption-3d-emoji-pop-injector](03_short_form_reels/104_caption-3d-emoji-pop-injector/SKILL.md) | reel · captions | "Apply skill 104 with font=" |
+| `105` | [caption-instagram-safe-zone-guard](03_short_form_reels/105_caption-instagram-safe-zone-guard/SKILL.md) | reel · captions | "Apply skill 105 with band=auto" |
+| `106` | [caption-whisper-minimal-lowercase](03_short_form_reels/106_caption-whisper-minimal-lowercase/SKILL.md) | reel · captions | "Apply skill 106 with font=" |
+| | **9:16 hooks & A-roll mechanics** | | |
+| `107` | [reel-3sec-whip-zoom-hook](03_short_form_reels/107_reel-3sec-whip-zoom-hook/SKILL.md) | reel · hook | "Apply skill 107 with peak=1.3" |
+| `108` | [reel-pattern-interrupt-4sec-engine](03_short_form_reels/108_reel-pattern-interrupt-4sec-engine/SKILL.md) | reel · hook | "Apply skill 108 with every=4.0" |
+| `109` | [reel-seamless-infinite-loop](03_short_form_reels/109_reel-seamless-infinite-loop/SKILL.md) | reel · structure | "Apply skill 109 with blend=0.5" |
+| `110` | [reel-split-screen-top-bottom-50-50](03_short_form_reels/110_reel-split-screen-top-bottom-50-50/SKILL.md) | reel · layout | "Apply skill 110 with with=" |
+| `111` | [reel-split-screen-70-30-reaction](03_short_form_reels/111_reel-split-screen-70-30-reaction/SKILL.md) | reel · layout | "Apply skill 111 with with=" |
+| `112` | [reel-green-screen-subject-cutout](03_short_form_reels/112_reel-green-screen-subject-cutout/SKILL.md) | reel · layout | "Apply skill 112 with bg=blur" |
+| `113` | [reel-freeze-frame-white-outline-pop](03_short_form_reels/113_reel-freeze-frame-white-outline-pop/SKILL.md) | reel · motion | "Apply skill 113 with at=" |
+| `114` | [reel-beat-drop-flash-frame](03_short_form_reels/114_reel-beat-drop-flash-frame/SKILL.md) | reel · motion | "Apply skill 114 with at=" |
+| `115` | [reel-impact-camera-shake](03_short_form_reels/115_reel-impact-camera-shake/SKILL.md) | reel · motion | "Apply skill 115 with at=" |
+| `116` | [reel-velocity-beat-sync-warp](03_short_form_reels/116_reel-velocity-beat-sync-warp/SKILL.md) | reel · motion | "Apply skill 116 with music=" |
+| `117` | [reel-zoom-through-portal-transition](03_short_form_reels/117_reel-zoom-through-portal-transition/SKILL.md) | reel · transition | "Apply skill 117 with at=" |
+| `118` | [reel-face-lock-center-stabilizer](03_short_form_reels/118_reel-face-lock-center-stabilizer/SKILL.md) | reel · A-roll | "Apply skill 118 with zoom=1.15" |
+| `119` | [reel-broll-overlay-15-percent-opacity-texture](03_short_form_reels/119_reel-broll-overlay-15-percent-opacity-texture/SKILL.md) | reel · B-roll | "Apply skill 119 with texture=" |
+| `120` | [reel-red-rec-border-urgency-frame](03_short_form_reels/120_reel-red-rec-border-urgency-frame/SKILL.md) | reel · graphics | "Apply skill 120 with start=0.0" |
+| | **C-roll motion graphics & collages** | | |
+| `121` | [motion-kinetic-typography-wall](03_short_form_reels/121_motion-kinetic-typography-wall/SKILL.md) | reel · motion | "Apply skill 121 with text=" |
+| `122` | [motion-2-5d-photo-parallax-collage](03_short_form_reels/122_motion-2-5d-photo-parallax-collage/SKILL.md) | reel · motion | "Apply skill 122 with images=" |
+| `123` | [motion-1990-vs-2026-split-collage](03_short_form_reels/123_motion-1990-vs-2026-split-collage/SKILL.md) | reel · motion | "Apply skill 123 with then=" |
+| `124` | [motion-3d-card-flip-myth-fact](03_short_form_reels/124_motion-3d-card-flip-myth-fact/SKILL.md) | reel · motion | "Apply skill 124 with myth=Eating fat makes you fat" |
+| `125` | [motion-red-cross-green-check-slam](03_short_form_reels/125_motion-red-cross-green-check-slam/SKILL.md) | reel · motion | "Apply skill 125 with items=" |
+| `126` | [motion-ios-notification-dm-popup](03_short_form_reels/126_motion-ios-notification-dm-popup/SKILL.md) | reel · motion | "Apply skill 126 with app=MESSAGES" |
+| `127` | [motion-comment-reply-sticker-pop](03_short_form_reels/127_motion-comment-reply-sticker-pop/SKILL.md) | reel · motion | "Apply skill 127 with user=fitfan_21" |
+| `128` | [motion-odometer-stat-counter](03_short_form_reels/128_motion-odometer-stat-counter/SKILL.md) | reel · motion | "Apply skill 128 with value=1,00,000" |
+| `129` | [motion-apple-watch-macro-rings](03_short_form_reels/129_motion-apple-watch-macro-rings/SKILL.md) | reel · motion | "Apply skill 129 with rings=Protein::82::#FA114F|Carbs::64::#A6FF00|Fats::45::#00F0FF" |
+| `130` | [motion-paper-rip-collage-transition](03_short_form_reels/130_motion-paper-rip-collage-transition/SKILL.md) | reel · transition | "Apply skill 130 with at=" |
+| `131` | [motion-spotlight-vignette-callout](03_short_form_reels/131_motion-spotlight-vignette-callout/SKILL.md) | reel · motion | "Apply skill 131 with start=" |
+| `132` | [motion-rgb-glitch-chromatic-hit](03_short_form_reels/132_motion-rgb-glitch-chromatic-hit/SKILL.md) | reel · motion | "Apply skill 132 with at=" |
+| `133` | [motion-floating-3d-product-card](03_short_form_reels/133_motion-floating-3d-product-card/SKILL.md) | reel · motion | "Apply skill 133 with image=" |
+| `134` | [motion-animated-arrow-tracker](03_short_form_reels/134_motion-animated-arrow-tracker/SKILL.md) | reel · motion | "Apply skill 134 with target=face" |
+| `135` | [motion-headline-newspaper-cutout](03_short_form_reels/135_motion-headline-newspaper-cutout/SKILL.md) | reel · motion | "Apply skill 135 with headline=Indians Eat Half The Protein They Need" |
+| `136` | [motion-progress-bar-hook-timer](03_short_form_reels/136_motion-progress-bar-hook-timer/SKILL.md) | reel · motion | "Apply skill 136 with position=top" |
+| `137` | [motion-fire-flame-streak-overlay](03_short_form_reels/137_motion-fire-flame-streak-overlay/SKILL.md) | reel · motion | "Apply skill 137 with start=" |
+| `138` | [motion-glassmorphism-stat-pills](03_short_form_reels/138_motion-glassmorphism-stat-pills/SKILL.md) | reel · motion | "Apply skill 138 with items=Protein::32 g|Calories::410|Carbs::38 g|Fats::9 g" |
+| | **Reel polish, SFX & fonts** | | |
+| `139` | [reel-sfx-whoosh-pop-riser-auto](03_short_form_reels/139_reel-sfx-whoosh-pop-riser-auto/SKILL.md) | reel · sound | "Apply skill 139 with cuts=auto" |
+| `140` | [reel-sfx-bass-boom-sub-drop](03_short_form_reels/140_reel-sfx-bass-boom-sub-drop/SKILL.md) | reel · sound | "Apply skill 140 with at=0.25" |
+| `141` | [reel-sfx-camera-shutter-flash](03_short_form_reels/141_reel-sfx-camera-shutter-flash/SKILL.md) | reel · sound | "Apply skill 141 with at=" |
+| `142` | [reel-music-tight-50ms-ducking](03_short_form_reels/142_reel-music-tight-50ms-ducking/SKILL.md) | reel · sound | "Apply skill 142 with music=" |
+| `143` | [reel-optical-flow-motion-blur](03_short_form_reels/143_reel-optical-flow-motion-blur/SKILL.md) | reel · grade | "Apply skill 143 with mode=fast" |
+| `144` | [reel-halation-cinematic-glow](03_short_form_reels/144_reel-halation-cinematic-glow/SKILL.md) | reel · grade | "Apply skill 144 with strength=0.45" |
+| `145` | [reel-high-contrast-crush-grade](03_short_form_reels/145_reel-high-contrast-crush-grade/SKILL.md) | reel · grade | "Apply skill 145 with amount=1.0" |
+| `146` | [reel-light-leak-film-burn](03_short_form_reels/146_reel-light-leak-film-burn/SKILL.md) | reel · grade | "Apply skill 146 with at=" |
+| `147` | [reel-font-bold-viral-impact](03_short_form_reels/147_reel-font-bold-viral-impact/SKILL.md) | reel · graphics | "Apply skill 147 with accent=" |
+| `148` | [reel-font-clean-tech-modern](03_short_form_reels/148_reel-font-clean-tech-modern/SKILL.md) | reel · graphics | "Apply skill 148 with accent=" |
+| `149` | [reel-font-aesthetic-editorial](03_short_form_reels/149_reel-font-aesthetic-editorial/SKILL.md) | reel · graphics | "Apply skill 149 with accent=" |
+| `150` | [reel-best-frame-thumbnail-cover](03_short_form_reels/150_reel-best-frame-thumbnail-cover/SKILL.md) | reel · export | "Apply skill 150 with title=" |
 
 ## Notes and limits
 - Sound effects are generated in code (no sample packs); drop your own `whoosh.wav`, `pop.wav`, etc. into a folder and pass `sfx_dir=` to use them instead.
