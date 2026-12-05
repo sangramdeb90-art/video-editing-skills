@@ -1,0 +1,2105 @@
+{
+ "_how": "Look up any skill by \"001\"-\"150\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
+ "by_id": {
+  "001": {
+   "id": "001",
+   "slug": "proxy-generator-prores",
+   "name": "Proxy Generator Prores",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 10,
+   "path": "01_shared_foundations/001_proxy-generator-prores",
+   "skill_md": "01_shared_foundations/001_proxy-generator-prores/SKILL.md",
+   "run": "python3 01_shared_foundations/001_proxy-generator-prores/scripts/run.py <video>",
+   "parameters": {
+    "height": {
+     "default": 720,
+     "help": "proxy height in px (540, 720, 1080)"
+    },
+    "codec": {
+     "default": "prores",
+     "help": "prores (ProRes 422 Proxy .mov) or h264 (.mp4)"
+    },
+    "relink": {
+     "default": "",
+     "help": "path to a cuts.json (keep segments) made on the proxy -> render it from the master"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "proxy",
+    "make proxies",
+    "too slow to edit",
+    "relink to 4k"
+   ],
+   "summary": "Makes a light ProRes Proxy (or H.264) edit copy of a heavy 4K/10-bit file, with the same timeline, plus a proxies.json map back to the master"
+  },
+  "002": {
+   "id": "002",
+   "slug": "frame-rate-normalizer",
+   "name": "Frame Rate Normalizer",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 10,
+   "path": "01_shared_foundations/002_frame-rate-normalizer",
+   "skill_md": "01_shared_foundations/002_frame-rate-normalizer/SKILL.md",
+   "run": "python3 01_shared_foundations/002_frame-rate-normalizer/scripts/run.py <video>",
+   "parameters": {
+    "fps": {
+     "default": 30,
+     "help": "target frame rate: 24, 25, 30, 50 or 60"
+    },
+    "method": {
+     "default": "dup",
+     "help": "dup (drop/duplicate frames, clean), blend (frame blending), mci (motion-interpolated, slow)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "vfr",
+    "variable frame rate",
+    "audio drifting",
+    "convert to 30fps",
+    "normalize frame rate"
+   ],
+   "summary": "Converts variable-frame-rate phone footage to a constant 24/25/30/60 fps so audio stays in sync and cuts land on frames."
+  },
+  "003": {
+   "id": "003",
+   "slug": "multicam-audio-timecode-sync",
+   "name": "Multicam Audio Timecode Sync",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 10,
+   "path": "01_shared_foundations/003_multicam-audio-timecode-sync",
+   "skill_md": "01_shared_foundations/003_multicam-audio-timecode-sync/SKILL.md",
+   "run": "python3 01_shared_foundations/003_multicam-audio-timecode-sync/scripts/run.py <video>",
+   "parameters": {
+    "clips": {
+     "default": "",
+     "help": "other camera files, joined with |"
+    },
+    "max_offset": {
+     "default": 120.0,
+     "help": "search window in seconds"
+    },
+    "render": {
+     "default": true,
+     "help": "write synced copies (otherwise only sync.json)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "sync cameras",
+    "multicam",
+    "align audio",
+    "sync clips"
+   ],
+   "summary": "Lines up clips from several cameras (e.g"
+  },
+  "004": {
+   "id": "004",
+   "slug": "breath-and-silence-trimmer",
+   "name": "Breath And Silence Trimmer",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 30,
+   "path": "01_shared_foundations/004_breath-and-silence-trimmer",
+   "skill_md": "01_shared_foundations/004_breath-and-silence-trimmer/SKILL.md",
+   "run": "python3 01_shared_foundations/004_breath-and-silence-trimmer/scripts/run.py <video>",
+   "parameters": {
+    "min_gap": {
+     "default": 0.5,
+     "help": "only pauses longer than this (s) are touched"
+    },
+    "pad_ms": {
+     "default": 150,
+     "help": "silence kept on each side of a cut (ms)"
+    },
+    "noise_db": {
+     "default": -35.0,
+     "help": "silence threshold in dB; raise to -30 in noisy gyms"
+    },
+    "dry_run": {
+     "default": false,
+     "help": "only write the cut plan"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "remove silence",
+    "cut pauses",
+    "tighten",
+    "dead air",
+    "jump cut"
+   ],
+   "summary": "Cuts dead air and long breaths, leaving a set amount of breathing room (padding) at every cut; never cuts inside a word"
+  },
+  "005": {
+   "id": "005",
+   "slug": "filler-word-remover",
+   "name": "Filler Word Remover",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 31,
+   "path": "01_shared_foundations/005_filler-word-remover",
+   "skill_md": "01_shared_foundations/005_filler-word-remover/SKILL.md",
+   "run": "python3 01_shared_foundations/005_filler-word-remover/scripts/run.py <video>",
+   "parameters": {
+    "extra": {
+     "default": "",
+     "help": "more filler words to remove, joined with |"
+    },
+    "soft": {
+     "default": false,
+     "help": "also remove soft Hinglish fillers (matlab, basically, toh) when followed by a pause"
+    },
+    "pad_ms": {
+     "default": 30,
+     "help": "extra margin around each cut (ms)"
+    },
+    "dry_run": {
+     "default": false,
+     "help": "only list what would be cut"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "remove ums",
+    "filler words",
+    "stutters",
+    "false starts"
+   ],
+   "summary": "Finds \"um\", \"uh\", \"erm\", stutters (\"I I think\") and false starts in the transcript and cuts them out with tiny crossfades."
+  },
+  "006": {
+   "id": "006",
+   "slug": "retake-duplicate-line-detector",
+   "name": "Retake Duplicate Line Detector",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 32,
+   "path": "01_shared_foundations/006_retake-duplicate-line-detector",
+   "skill_md": "01_shared_foundations/006_retake-duplicate-line-detector/SKILL.md",
+   "run": "python3 01_shared_foundations/006_retake-duplicate-line-detector/scripts/run.py <video>",
+   "parameters": {
+    "similarity": {
+     "default": 0.6,
+     "help": "how alike the starts must be (0-1)"
+    },
+    "min_words": {
+     "default": 3,
+     "help": "shortest repeated start that counts"
+    },
+    "dry_run": {
+     "default": false,
+     "help": "only write retakes.json"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "retakes",
+    "remove mistakes",
+    "keep best take",
+    "repeated lines"
+   ],
+   "summary": "Spots sentences you started, stopped and said again, and keeps only the LAST (usually cleanest) take"
+  },
+  "007": {
+   "id": "007",
+   "slug": "scene-cut-detector",
+   "name": "Scene Cut Detector",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 11,
+   "path": "01_shared_foundations/007_scene-cut-detector",
+   "skill_md": "01_shared_foundations/007_scene-cut-detector/SKILL.md",
+   "run": "python3 01_shared_foundations/007_scene-cut-detector/scripts/run.py <video>",
+   "parameters": {
+    "threshold": {
+     "default": 0.32,
+     "help": "scene-change sensitivity (0.2 = more cuts, 0.5 = fewer)"
+    },
+    "min_len": {
+     "default": 0.8,
+     "help": "shortest shot (s)"
+    },
+    "split": {
+     "default": true,
+     "help": "write one file per shot"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "split scenes",
+    "detect cuts",
+    "shot list"
+   ],
+   "summary": "Finds hard camera cuts in raw footage (scene-change score) and splits it into one file per shot, or writes scenes.json."
+  },
+  "008": {
+   "id": "008",
+   "slug": "dead-frame-blur-filter",
+   "name": "Dead Frame Blur Filter",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 12,
+   "path": "01_shared_foundations/008_dead-frame-blur-filter",
+   "skill_md": "01_shared_foundations/008_dead-frame-blur-filter/SKILL.md",
+   "run": "python3 01_shared_foundations/008_dead-frame-blur-filter/scripts/run.py <video>",
+   "parameters": {
+    "blur": {
+     "default": 0.18,
+     "help": "cut where sharpness < this x the clip median"
+    },
+    "dark": {
+     "default": 18.0,
+     "help": "cut where mean brightness (0-255) is below this"
+    },
+    "min_len": {
+     "default": 0.5,
+     "help": "only cut bad stretches longer than this (s)"
+    },
+    "dry_run": {
+     "default": false,
+     "help": "only list bad ranges"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "opencv-python"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "remove blurry",
+    "pocket shots",
+    "out of focus",
+    "dead frames"
+   ],
+   "summary": "Removes accidental pocket/floor shots, lens-cap black, and badly out-of-focus stretches by scoring sharpness and brightness every 0.25 s."
+  },
+  "009": {
+   "id": "009",
+   "slug": "whisperx-word-timestamps",
+   "name": "Whisperx Word Timestamps",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 20,
+   "path": "01_shared_foundations/009_whisperx-word-timestamps",
+   "skill_md": "01_shared_foundations/009_whisperx-word-timestamps/SKILL.md",
+   "run": "python3 01_shared_foundations/009_whisperx-word-timestamps/scripts/run.py <video>",
+   "parameters": {
+    "lang": {
+     "default": "auto",
+     "help": "hi (Hindi/Hinglish), en, or auto"
+    },
+    "model": {
+     "default": "small",
+     "help": "tiny/base/small/medium/large-v3 (medium+ for Hinglish)"
+    },
+    "engine": {
+     "default": "auto",
+     "help": "auto, whisperx (installs PyTorch, ~2 GB), faster, mlx"
+    }
+   },
+   "dependencies": [
+    "faster-whisper",
+    "whisperx (optional)"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "transcribe",
+    "word timestamps",
+    "transcript",
+    "subtitles timing"
+   ],
+   "summary": "Word-level transcript with millisecond timings (words.json, segments.json, transcript.txt) for every other skill"
+  },
+  "010": {
+   "id": "010",
+   "slug": "hinglish-transliterator-sync",
+   "name": "Hinglish Transliterator Sync",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 21,
+   "path": "01_shared_foundations/010_hinglish-transliterator-sync",
+   "skill_md": "01_shared_foundations/010_hinglish-transliterator-sync/SKILL.md",
+   "run": "python3 01_shared_foundations/010_hinglish-transliterator-sync/scripts/run.py <video>",
+   "parameters": {
+    "model": {
+     "default": "medium",
+     "help": "whisper model if a transcript is still needed"
+    },
+    "terms": {
+     "default": "",
+     "help": "extra spellings word=Replacement joined with |"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "file",
+   "trigger_keywords": [
+    "hinglish captions",
+    "roman hindi",
+    "transliterate"
+   ],
+   "summary": "Turns Hindi/Hinglish word timings into clean Roman-script Hinglish (\"ye exercise aapke lats ko hit karti hai\"), keeping English fitness/tech terms in proper English and every timing unchanged."
+  },
+  "011": {
+   "id": "011",
+   "slug": "hindi-devanagari-caption-sync",
+   "name": "Hindi Devanagari Caption Sync",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 21,
+   "path": "01_shared_foundations/011_hindi-devanagari-caption-sync",
+   "skill_md": "01_shared_foundations/011_hindi-devanagari-caption-sync/SKILL.md",
+   "run": "python3 01_shared_foundations/011_hindi-devanagari-caption-sync/scripts/run.py <video>",
+   "parameters": {
+    "model": {
+     "default": "medium",
+     "help": "whisper model if a transcript is still needed"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "file",
+   "trigger_keywords": [
+    "devanagari",
+    "hindi captions",
+    "hindi script"
+   ],
+   "summary": "Native Devanagari word timings: Hindi words in Devanagari, English words in English (\"ये exercise आपके lats को hit करती है\")."
+  },
+  "012": {
+   "id": "012",
+   "slug": "speaker-diarization-splitter",
+   "name": "Speaker Diarization Splitter",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 22,
+   "path": "01_shared_foundations/012_speaker-diarization-splitter",
+   "skill_md": "01_shared_foundations/012_speaker-diarization-splitter/SKILL.md",
+   "run": "python3 01_shared_foundations/012_speaker-diarization-splitter/scripts/run.py <video>",
+   "parameters": {
+    "speakers": {
+     "default": 2,
+     "help": "number of people"
+    },
+    "names": {
+     "default": "Host|Guest",
+     "help": "names in order of who speaks first, joined with |"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "file",
+   "trigger_keywords": [
+    "who is speaking",
+    "diarization",
+    "host and guest",
+    "label speakers"
+   ],
+   "summary": "Labels who speaks when (Host vs Guest) on every word (\"spk\": 1/2) and writes speakers.json with each person's talk time and segments"
+  },
+  "013": {
+   "id": "013",
+   "slug": "transcript-profanity-censor-bleep",
+   "name": "Transcript Profanity Censor Bleep",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 33,
+   "path": "01_shared_foundations/013_transcript-profanity-censor-bleep",
+   "skill_md": "01_shared_foundations/013_transcript-profanity-censor-bleep/SKILL.md",
+   "run": "python3 01_shared_foundations/013_transcript-profanity-censor-bleep/scripts/run.py <video>",
+   "parameters": {
+    "mode": {
+     "default": "bleep",
+     "help": "bleep or mute"
+    },
+    "extra": {
+     "default": "",
+     "help": "more words joined with |"
+    },
+    "blur_mouth": {
+     "default": false,
+     "help": "blur the lower face during each word"
+    },
+    "pad_ms": {
+     "default": 40,
+     "help": "margin around each word (ms)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "bleep",
+    "censor",
+    "beep swear words",
+    "family friendly"
+   ],
+   "summary": "Finds swear words (English + common Hindi/Hinglish) in the transcript and bleeps or mutes them; optionally blurs the mouth while the word is said."
+  },
+  "014": {
+   "id": "014",
+   "slug": "audio-stem-vocal-isolator",
+   "name": "Audio Stem Vocal Isolator",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 40,
+   "path": "01_shared_foundations/014_audio-stem-vocal-isolator",
+   "skill_md": "01_shared_foundations/014_audio-stem-vocal-isolator/SKILL.md",
+   "run": "python3 01_shared_foundations/014_audio-stem-vocal-isolator/scripts/run.py <video>",
+   "parameters": {
+    "mode": {
+     "default": "ffmpeg",
+     "help": "ffmpeg (fast, filters) or demucs (AI stem separation, slow first run)"
+    },
+    "strength": {
+     "default": 12.0,
+     "help": "noise reduction in dB for ffmpeg mode (6 = gentle, 20 = strong)"
+    },
+    "hum_hz": {
+     "default": 50,
+     "help": "mains hum: 50 (India/EU) or 60 (US); 0 = off"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "demucs (optional)"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "remove background noise",
+    "ac hum",
+    "isolate voice",
+    "gym noise"
+   ],
+   "summary": "Cleans the voice: removes AC/mains hum (50 Hz + harmonics), rumble and steady gym/street noise"
+  },
+  "015": {
+   "id": "015",
+   "slug": "loudness-normalizer-lufs",
+   "name": "Loudness Normalizer Lufs",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 95,
+   "path": "01_shared_foundations/015_loudness-normalizer-lufs",
+   "skill_md": "01_shared_foundations/015_loudness-normalizer-lufs/SKILL.md",
+   "run": "python3 01_shared_foundations/015_loudness-normalizer-lufs/scripts/run.py <video>",
+   "parameters": {
+    "target": {
+     "default": 0.0,
+     "help": "LUFS target; 0 = auto (-14 horizontal, -11 vertical)"
+    },
+    "mode": {
+     "default": "natural",
+     "help": "natural or even"
+    },
+    "tp": {
+     "default": -1.0,
+     "help": "true-peak ceiling (dBTP)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "loudness",
+    "too quiet",
+    "normalize audio",
+    "lufs"
+   ],
+   "summary": "Brings the mix to platform loudness (-14 LUFS YouTube, -11 LUFS reels) with a true-peak limiter at -1 dBTP"
+  },
+  "016": {
+   "id": "016",
+   "slug": "voice-eq-warmth-presence",
+   "name": "Voice Eq Warmth Presence",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 41,
+   "path": "01_shared_foundations/016_voice-eq-warmth-presence",
+   "skill_md": "01_shared_foundations/016_voice-eq-warmth-presence/SKILL.md",
+   "run": "python3 01_shared_foundations/016_voice-eq-warmth-presence/scripts/run.py <video>",
+   "parameters": {
+    "warmth_db": {
+     "default": 2.0,
+     "help": "boost at 200 Hz"
+    },
+    "mud_db": {
+     "default": -2.0,
+     "help": "cut at 400 Hz"
+    },
+    "presence_db": {
+     "default": 3.0,
+     "help": "boost at 4 kHz"
+    },
+    "deess": {
+     "default": true,
+     "help": "tame harsh s/sh"
+    },
+    "compress": {
+     "default": false,
+     "help": "add a gentle 2:1 compressor"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "voice eq",
+    "make voice warmer",
+    "clear voice",
+    "broadcast voice"
+   ],
+   "summary": "Broadcast vocal EQ: high-pass at 80 Hz, +warmth around 200 Hz, -mud at 400 Hz, +clarity at 4 kHz, gentle de-ess"
+  },
+  "017": {
+   "id": "017",
+   "slug": "audio-ducking-auto-sidechain",
+   "name": "Audio Ducking Auto Sidechain",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 90,
+   "path": "01_shared_foundations/017_audio-ducking-auto-sidechain",
+   "skill_md": "01_shared_foundations/017_audio-ducking-auto-sidechain/SKILL.md",
+   "run": "python3 01_shared_foundations/017_audio-ducking-auto-sidechain/scripts/run.py <video>",
+   "parameters": {
+    "music": {
+     "default": "",
+     "help": "music file (required)"
+    },
+    "music_db": {
+     "default": -16.0,
+     "help": "music level when nobody talks"
+    },
+    "duck_db": {
+     "default": 10.0,
+     "help": "how far the music dips under speech"
+    },
+    "attack_ms": {
+     "default": 60,
+     "help": "dip speed"
+    },
+    "release_ms": {
+     "default": 400,
+     "help": "swell-back speed"
+    },
+    "fade": {
+     "default": 1.5,
+     "help": "music fade in/out (s)"
+    },
+    "loop": {
+     "default": true,
+     "help": "loop the music if shorter than the video"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "add music",
+    "duck music",
+    "sidechain",
+    "background music"
+   ],
+   "summary": "Adds a music bed that automatically dips under your voice (sidechain) and swells back in the gaps."
+  },
+  "018": {
+   "id": "018",
+   "slug": "j-cut-audio-lead-builder",
+   "name": "J Cut Audio Lead Builder",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 35,
+   "path": "01_shared_foundations/018_j-cut-audio-lead-builder",
+   "skill_md": "01_shared_foundations/018_j-cut-audio-lead-builder/SKILL.md",
+   "run": "python3 01_shared_foundations/018_j-cut-audio-lead-builder/scripts/run.py <video>",
+   "parameters": {
+    "lead": {
+     "default": 0.4,
+     "help": "how early the next audio comes in (s)"
+    },
+    "clips": {
+     "default": "",
+     "help": "files to join with |"
+    },
+    "edl": {
+     "default": "",
+     "help": "edit list JSON [{file,in,out}]"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "j cut",
+    "audio lead",
+    "pre-lap"
+   ],
+   "summary": "J-cuts: at every edit the NEXT clip's audio starts earlier (default 0.4 s) while the previous picture is still on screen, so cuts feel motivated and smooth."
+  },
+  "019": {
+   "id": "019",
+   "slug": "l-cut-audio-trail-builder",
+   "name": "L Cut Audio Trail Builder",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 35,
+   "path": "01_shared_foundations/019_l-cut-audio-trail-builder",
+   "skill_md": "01_shared_foundations/019_l-cut-audio-trail-builder/SKILL.md",
+   "run": "python3 01_shared_foundations/019_l-cut-audio-trail-builder/scripts/run.py <video>",
+   "parameters": {
+    "trail": {
+     "default": 0.6,
+     "help": "how long the previous audio continues over the new picture (s)"
+    },
+    "clips": {
+     "default": "",
+     "help": "files with |"
+    },
+    "edl": {
+     "default": "",
+     "help": "edit list JSON [{file,in,out}]"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "l cut",
+    "audio trail",
+    "voice over broll"
+   ],
+   "summary": "L-cuts: the picture changes first while the previous clip's voice carries on (default 0.6 s) over the incoming shot/B-roll."
+  },
+  "020": {
+   "id": "020",
+   "slug": "room-reverb-remover",
+   "name": "Room Reverb Remover",
+   "category": "shared",
+   "roll_type": "audio",
+   "stage": 40,
+   "path": "01_shared_foundations/020_room-reverb-remover",
+   "skill_md": "01_shared_foundations/020_room-reverb-remover/SKILL.md",
+   "run": "python3 01_shared_foundations/020_room-reverb-remover/scripts/run.py <video>",
+   "parameters": {
+    "amount": {
+     "default": 0.6,
+     "help": "0-1 strength"
+    },
+    "room_hz": {
+     "default": 300,
+     "help": "boomy room frequency to cut"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "remove echo",
+    "de-reverb",
+    "room echo",
+    "sounds echoey"
+   ],
+   "summary": "Reduces the echo tail of bare indoor rooms: downward expander shortens reverb between words, plus de-boom and noise floor cleanup"
+  },
+  "021": {
+   "id": "021",
+   "slug": "log-to-rec709-converter",
+   "name": "Log To Rec709 Converter",
+   "category": "shared",
+   "roll_type": "color",
+   "stage": 50,
+   "path": "01_shared_foundations/021_log-to-rec709-converter",
+   "skill_md": "01_shared_foundations/021_log-to-rec709-converter/SKILL.md",
+   "run": "python3 01_shared_foundations/021_log-to-rec709-converter/scripts/run.py <video>",
+   "parameters": {
+    "profile": {
+     "default": "slog3",
+     "help": "slog3 or dlogm"
+    },
+    "lut": {
+     "default": "",
+     "help": "official conversion .cube (recommended when you have it)"
+    },
+    "exposure": {
+     "default": 0.0,
+     "help": "exposure fix in stops (+0.5 for underexposed log)"
+    },
+    "saturation": {
+     "default": 1.0,
+     "help": "colour amount"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "slog3",
+    "dlog",
+    "log footage",
+    "rec709",
+    "flat footage"
+   ],
+   "summary": "Converts flat log footage (Sony S-Log3, DJI D-Log M) to natural Rec.709 contrast and colour"
+  },
+  "022": {
+   "id": "022",
+   "slug": "cinematic-teal-orange-lut",
+   "name": "Cinematic Teal Orange Lut",
+   "category": "shared",
+   "roll_type": "color",
+   "stage": 52,
+   "path": "01_shared_foundations/022_cinematic-teal-orange-lut",
+   "skill_md": "01_shared_foundations/022_cinematic-teal-orange-lut/SKILL.md",
+   "run": "python3 01_shared_foundations/022_cinematic-teal-orange-lut/scripts/run.py <video>",
+   "parameters": {
+    "amount": {
+     "default": 0.8,
+     "help": "0-1 intensity"
+    },
+    "protect_skin": {
+     "default": true,
+     "help": "keep faces natural"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "teal orange",
+    "cinematic grade",
+    "film look"
+   ],
+   "summary": "Cinematic teal shadows + warm orange highlights with gentle S-curve contrast, while skin stays natural."
+  },
+  "023": {
+   "id": "023",
+   "slug": "moody-dark-gym-contrast-grade",
+   "name": "Moody Dark Gym Contrast Grade",
+   "category": "shared",
+   "roll_type": "color",
+   "stage": 52,
+   "path": "01_shared_foundations/023_moody-dark-gym-contrast-grade",
+   "skill_md": "01_shared_foundations/023_moody-dark-gym-contrast-grade/SKILL.md",
+   "run": "python3 01_shared_foundations/023_moody-dark-gym-contrast-grade/scripts/run.py <video>",
+   "parameters": {
+    "amount": {
+     "default": 0.85,
+     "help": "0-1 intensity"
+    },
+    "vignette": {
+     "default": 0.25,
+     "help": "0 = none, 0.5 = strong"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "moody",
+    "dark gym look",
+    "gritty grade"
+   ],
+   "summary": "Moody gym grade: deep blacks, crisp highlights, desaturated background while skin keeps its colour; optional vignette."
+  },
+  "024": {
+   "id": "024",
+   "slug": "skin-tone-protector-qualifier",
+   "name": "Skin Tone Protector Qualifier",
+   "category": "shared",
+   "roll_type": "color",
+   "stage": 53,
+   "path": "01_shared_foundations/024_skin-tone-protector-qualifier",
+   "skill_md": "01_shared_foundations/024_skin-tone-protector-qualifier/SKILL.md",
+   "run": "python3 01_shared_foundations/024_skin-tone-protector-qualifier/scripts/run.py <video>",
+   "parameters": {
+    "lut": {
+     "default": "teal-orange",
+     "help": "a .cube file, or a built-in: teal-orange, moody, crush, warm-film"
+    },
+    "strength": {
+     "default": 0.8,
+     "help": "how much skin is protected (0-1)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "protect skin",
+    "skin tones",
+    "faces look weird after lut"
+   ],
+   "summary": "Applies any heavy LUT/grade but keeps skin tones natural by blending the original colour back wherever pixels are skin-hued."
+  },
+  "025": {
+   "id": "025",
+   "slug": "film-grain-35mm-halation",
+   "name": "Film Grain 35Mm Halation",
+   "category": "shared",
+   "roll_type": "color",
+   "stage": 58,
+   "path": "01_shared_foundations/025_film-grain-35mm-halation",
+   "skill_md": "01_shared_foundations/025_film-grain-35mm-halation/SKILL.md",
+   "run": "python3 01_shared_foundations/025_film-grain-35mm-halation/scripts/run.py <video>",
+   "parameters": {
+    "grain": {
+     "default": 7,
+     "help": "grain strength (0-20)"
+    },
+    "halation": {
+     "default": 0.35,
+     "help": "0-1 bloom strength"
+    },
+    "threshold": {
+     "default": 0.78,
+     "help": "how bright a pixel must be to bloom"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "film grain",
+    "35mm",
+    "halation",
+    "filmic"
+   ],
+   "summary": "Organic 35 mm look: fine moving grain plus warm red-orange halation bloom around bright highlights."
+  },
+  "026": {
+   "id": "026",
+   "slug": "auto-white-balance-matcher",
+   "name": "Auto White Balance Matcher",
+   "category": "shared",
+   "roll_type": "color",
+   "stage": 51,
+   "path": "01_shared_foundations/026_auto-white-balance-matcher",
+   "skill_md": "01_shared_foundations/026_auto-white-balance-matcher/SKILL.md",
+   "run": "python3 01_shared_foundations/026_auto-white-balance-matcher/scripts/run.py <video>",
+   "parameters": {
+    "ref": {
+     "default": "",
+     "help": "reference clip to match (empty = neutralise)"
+    },
+    "amount": {
+     "default": 0.8,
+     "help": "0-1 how far to correct"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "match colors",
+    "white balance",
+    "too yellow",
+    "too blue",
+    "match cameras"
+   ],
+   "summary": "Matches colour temperature/tint between cameras (Sony vs DJI vs phone): measures the average colour of a reference clip and shifts this clip to match"
+  },
+  "027": {
+   "id": "027",
+   "slug": "face-tracking-smart-reframe",
+   "name": "Face Tracking Smart Reframe",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 60,
+   "path": "01_shared_foundations/027_face-tracking-smart-reframe",
+   "skill_md": "01_shared_foundations/027_face-tracking-smart-reframe/SKILL.md",
+   "run": "python3 01_shared_foundations/027_face-tracking-smart-reframe/scripts/run.py <video>",
+   "parameters": {
+    "aspect": {
+     "default": "9:16",
+     "help": "9:16, 1:1, 4:5, 16:9"
+    },
+    "width": {
+     "default": 1080,
+     "help": "output width"
+    },
+    "smooth": {
+     "default": 0.12,
+     "help": "follow speed (0.05 = lazy, 0.3 = snappy)"
+    },
+    "x": {
+     "default": -1.0,
+     "help": "fixed horizontal position 0-1 instead of tracking (-1 = track)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg",
+    "opencv-python"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "reframe",
+    "vertical crop",
+    "make it 9:16",
+    "follow my face"
+   ],
+   "summary": "Reframes 16:9 to 9:16 / 1:1 / 4:5 with a smooth, gimbal-like crop that follows the speaker's face (dead zone so it never jitters, eyes kept on the upper third)."
+  },
+  "028": {
+   "id": "028",
+   "slug": "horizon-leveler-stabilizer",
+   "name": "Horizon Leveler Stabilizer",
+   "category": "shared",
+   "roll_type": "B-roll",
+   "stage": 59,
+   "path": "01_shared_foundations/028_horizon-leveler-stabilizer",
+   "skill_md": "01_shared_foundations/028_horizon-leveler-stabilizer/SKILL.md",
+   "run": "python3 01_shared_foundations/028_horizon-leveler-stabilizer/scripts/run.py <video>",
+   "parameters": {
+    "stabilize": {
+     "default": true,
+     "help": "remove shake"
+    },
+    "level": {
+     "default": true,
+     "help": "auto-straighten horizon"
+    },
+    "angle": {
+     "default": 0.0,
+     "help": "manual rotation in degrees (overrides auto)"
+    },
+    "smooth": {
+     "default": 15,
+     "help": "stabiliser smoothing in frames (higher = floatier)"
+    },
+    "zoom": {
+     "default": 3,
+     "help": "extra zoom % to hide moving borders"
+    }
+   },
+   "dependencies": [
+    "ffmpeg (vidstab)",
+    "opencv-python"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "stabilize",
+    "shaky",
+    "straighten horizon",
+    "tilted"
+   ],
+   "summary": "Stabilises shaky walking/handheld footage (two-pass vid.stab, or deshake) and straightens a tilted horizon by detecting the dominant near-horizontal lines."
+  },
+  "029": {
+   "id": "029",
+   "slug": "youtube-4k-master-export",
+   "name": "Youtube 4K Master Export",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 99,
+   "path": "01_shared_foundations/029_youtube-4k-master-export",
+   "skill_md": "01_shared_foundations/029_youtube-4k-master-export/SKILL.md",
+   "run": "python3 01_shared_foundations/029_youtube-4k-master-export/scripts/run.py <video>",
+   "parameters": {
+    "codec": {
+     "default": "hevc",
+     "help": "hevc (10-bit, smaller) or h264"
+    },
+    "quality": {
+     "default": 18,
+     "help": "CRF (lower = bigger/better)"
+    },
+    "upscale": {
+     "default": true,
+     "help": "upscale 1080p to 4K"
+    },
+    "sdr": {
+     "default": true,
+     "help": "tone-map HDR to SDR"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "export 4k",
+    "youtube master",
+    "final export"
+   ],
+   "summary": "Final YouTube master: 3840x2160, HEVC 10-bit (or H.264 high bitrate), AAC 320k, faststart, Rec.709 tags; tone-maps HDR to SDR."
+  },
+  "030": {
+   "id": "030",
+   "slug": "social-1080p-60fps-export",
+   "name": "Social 1080P 60Fps Export",
+   "category": "shared",
+   "roll_type": "A-roll",
+   "stage": 99,
+   "path": "01_shared_foundations/030_social-1080p-60fps-export",
+   "skill_md": "01_shared_foundations/030_social-1080p-60fps-export/SKILL.md",
+   "run": "python3 01_shared_foundations/030_social-1080p-60fps-export/scripts/run.py <video>",
+   "parameters": {
+    "fps": {
+     "default": 60,
+     "help": "60 or 30"
+    },
+    "bitrate": {
+     "default": "19M",
+     "help": "video bitrate"
+    },
+    "sharpen": {
+     "default": 0.4,
+     "help": "unsharp amount (0 = off)"
+    },
+    "sdr": {
+     "default": true,
+     "help": "tone-map HDR"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "export reel",
+    "instagram export",
+    "shorts export",
+    "60fps"
+   ],
+   "summary": "Instagram/Shorts delivery: 1080x1920 (or 1920x1080) 60 fps, H.264 ~19 Mbps capped, light sharpening and AAC 320k so the app's re-compression keeps it crisp (a 30 s reel lands around 70 MB)."
+  },
+  "031": {
+   "id": "031",
+   "slug": "aroll-jump-cut-punch-in",
+   "name": "Aroll Jump Cut Punch In",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 61,
+   "path": "02_long_form_youtube/031_aroll-jump-cut-punch-in",
+   "skill_md": "02_long_form_youtube/031_aroll-jump-cut-punch-in/SKILL.md",
+   "run": "python3 02_long_form_youtube/031_aroll-jump-cut-punch-in/scripts/run.py <video>",
+   "parameters": {
+    "zoom": {
+     "default": 1.12,
+     "help": "punch-in scale (1.08-1.15)"
+    },
+    "every": {
+     "default": 2,
+     "help": "punch every Nth sentence"
+    },
+    "at": {
+     "default": "",
+     "help": "explicit times/words joined with | (overrides every)"
+    },
+    "hold": {
+     "default": 0.0,
+     "help": "with at=: seconds to hold each punch (0 = to the end of the sentence)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "punch in",
+    "jump cut zoom",
+    "zoom on key lines"
+   ],
+   "summary": "Hard punch-ins (108-115%) on key sentences, centred on the face, cutting back to the wide on the next sentence"
+  },
+  "032": {
+   "id": "032",
+   "slug": "aroll-slow-ken-burns-push",
+   "name": "Aroll Slow Ken Burns Push",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 61,
+   "path": "02_long_form_youtube/032_aroll-slow-ken-burns-push",
+   "skill_md": "02_long_form_youtube/032_aroll-slow-ken-burns-push/SKILL.md",
+   "run": "python3 02_long_form_youtube/032_aroll-slow-ken-burns-push/scripts/run.py <video>",
+   "parameters": {
+    "zoom": {
+     "default": 1.07,
+     "help": "end scale"
+    },
+    "min_len": {
+     "default": 6.0,
+     "help": "only sentences/takes longer than this (s)"
+    },
+    "start": {
+     "default": "",
+     "help": "explicit start (s or word:xyz)"
+    },
+    "end": {
+     "default": "",
+     "help": "explicit end"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "slow push",
+    "ken burns",
+    "slow zoom in"
+   ],
+   "summary": "A slow, smooth push from 100% to ~107% during deep explanations, so long takes never feel static."
+  },
+  "033": {
+   "id": "033",
+   "slug": "aroll-slow-ken-burns-pull",
+   "name": "Aroll Slow Ken Burns Pull",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 61,
+   "path": "02_long_form_youtube/033_aroll-slow-ken-burns-pull",
+   "skill_md": "02_long_form_youtube/033_aroll-slow-ken-burns-pull/SKILL.md",
+   "run": "python3 02_long_form_youtube/033_aroll-slow-ken-burns-pull/scripts/run.py <video>",
+   "parameters": {
+    "zoom": {
+     "default": 1.07,
+     "help": "start scale"
+    },
+    "start": {
+     "default": "",
+     "help": "start time/word (default: last 8 s)"
+    },
+    "end": {
+     "default": "",
+     "help": "end time/word"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "pull out",
+    "zoom out slowly",
+    "conclusion zoom"
+   ],
+   "summary": "A slow pull-out from ~107% back to 100% on conclusions and wrap-ups: signals \"zooming out to the big picture\"."
+  },
+  "034": {
+   "id": "034",
+   "slug": "aroll-multicam-wide-tight-switcher",
+   "name": "Aroll Multicam Wide Tight Switcher",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 62,
+   "path": "02_long_form_youtube/034_aroll-multicam-wide-tight-switcher",
+   "skill_md": "02_long_form_youtube/034_aroll-multicam-wide-tight-switcher/SKILL.md",
+   "run": "python3 02_long_form_youtube/034_aroll-multicam-wide-tight-switcher/scripts/run.py <video>",
+   "parameters": {
+    "tight": {
+     "default": "",
+     "help": "synced close-up camera file (optional)"
+    },
+    "crop": {
+     "default": 1.35,
+     "help": "virtual tight scale if no tight camera"
+    },
+    "min_shot": {
+     "default": 2.5,
+     "help": "shortest shot (s)"
+    },
+    "by_speaker": {
+     "default": false,
+     "help": "switch on speaker changes (needs 012)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "multicam",
+    "wide and tight",
+    "switch angles",
+    "two camera edit"
+   ],
+   "summary": "Alternates between a wide and a tight shot per sentence (or per speaker)"
+  },
+  "035": {
+   "id": "035",
+   "slug": "aroll-split-screen-50-50",
+   "name": "Aroll Split Screen 50 50",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 63,
+   "path": "02_long_form_youtube/035_aroll-split-screen-50-50",
+   "skill_md": "02_long_form_youtube/035_aroll-split-screen-50-50/SKILL.md",
+   "run": "python3 02_long_form_youtube/035_aroll-split-screen-50-50/scripts/run.py <video>",
+   "parameters": {
+    "with": {
+     "default": "",
+     "help": "second video (required)"
+    },
+    "gap": {
+     "default": 8,
+     "help": "divider width px"
+    },
+    "divider": {
+     "default": "#FFFFFF",
+     "help": "divider colour"
+    },
+    "audio": {
+     "default": "first",
+     "help": "first, second or mix"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "split screen",
+    "side by side",
+    "compare two clips"
+   ],
+   "summary": "Two clips side by side, each half face-centred, with a thin divider: comparisons, reactions, two cameras."
+  },
+  "036": {
+   "id": "036",
+   "slug": "aroll-split-screen-60-40-asymmetric",
+   "name": "Aroll Split Screen 60 40 Asymmetric",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 63,
+   "path": "02_long_form_youtube/036_aroll-split-screen-60-40-asymmetric",
+   "skill_md": "02_long_form_youtube/036_aroll-split-screen-60-40-asymmetric/SKILL.md",
+   "run": "python3 02_long_form_youtube/036_aroll-split-screen-60-40-asymmetric/scripts/run.py <video>",
+   "parameters": {
+    "with": {
+     "default": "",
+     "help": "reference video/image (required)"
+    },
+    "side": {
+     "default": "left",
+     "help": "which side the reference sits on"
+    },
+    "gap": {
+     "default": 8,
+     "help": "divider px"
+    },
+    "divider": {
+     "default": "#111111",
+     "help": "divider colour"
+    },
+    "audio": {
+     "default": "first",
+     "help": "first, second or mix"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "60 40 split",
+    "reaction layout",
+    "explainer split"
+   ],
+   "summary": "Reference video/chart on the larger 60% side, you (face-centred) on the 40% side: explainer layout."
+  },
+  "037": {
+   "id": "037",
+   "slug": "aroll-talking-head-vignette-focus",
+   "name": "Aroll Talking Head Vignette Focus",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 56,
+   "path": "02_long_form_youtube/037_aroll-talking-head-vignette-focus",
+   "skill_md": "02_long_form_youtube/037_aroll-talking-head-vignette-focus/SKILL.md",
+   "run": "python3 02_long_form_youtube/037_aroll-talking-head-vignette-focus/scripts/run.py <video>",
+   "parameters": {
+    "strength": {
+     "default": 0.35,
+     "help": "0-1 darkness at the edges"
+    },
+    "follow": {
+     "default": true,
+     "help": "centre on the face"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "vignette",
+    "focus on me",
+    "darken edges"
+   ],
+   "summary": "Subtle edge darkening centred on the speaker's face (not the frame centre) to pull the eye to them."
+  },
+  "038": {
+   "id": "038",
+   "slug": "aroll-background-depth-blur",
+   "name": "Aroll Background Depth Blur",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 57,
+   "path": "02_long_form_youtube/038_aroll-background-depth-blur",
+   "skill_md": "02_long_form_youtube/038_aroll-background-depth-blur/SKILL.md",
+   "run": "python3 02_long_form_youtube/038_aroll-background-depth-blur/scripts/run.py <video>",
+   "parameters": {
+    "blur": {
+     "default": 14,
+     "help": "background blur radius"
+    },
+    "start": {
+     "default": "",
+     "help": "start (s/word); default whole video"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    },
+    "feather": {
+     "default": 6,
+     "help": "mask edge softness px"
+    }
+   },
+   "dependencies": [
+    "mediapipe",
+    "opencv-python"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "blur background",
+    "bokeh",
+    "portrait mode",
+    "depth of field"
+   ],
+   "summary": "Synthetic shallow depth of field: the background behind the speaker goes soft (bokeh-like) while they stay sharp, using an AI person mask (MediaPipe)."
+  },
+  "039": {
+   "id": "039",
+   "slug": "aroll-anamorphic-cinematic-bars",
+   "name": "Aroll Anamorphic Cinematic Bars",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 64,
+   "path": "02_long_form_youtube/039_aroll-anamorphic-cinematic-bars",
+   "skill_md": "02_long_form_youtube/039_aroll-anamorphic-cinematic-bars/SKILL.md",
+   "run": "python3 02_long_form_youtube/039_aroll-anamorphic-cinematic-bars/scripts/run.py <video>",
+   "parameters": {
+    "start": {
+     "default": 0.0,
+     "help": "bars slide in at (s/word)"
+    },
+    "end": {
+     "default": "",
+     "help": "bars slide out at (default start+8)"
+    },
+    "ratio": {
+     "default": 2.39,
+     "help": "target aspect"
+    },
+    "slide": {
+     "default": 0.6,
+     "help": "slide time (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "cinematic bars",
+    "letterbox",
+    "black bars",
+    "2.39"
+   ],
+   "summary": "Animated 2.39:1 letterbox bars that slide in for cinematic intros/outros or story moments and slide out after."
+  },
+  "040": {
+   "id": "040",
+   "slug": "aroll-chapter-intro-bumper",
+   "name": "Aroll Chapter Intro Bumper",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/040_aroll-chapter-intro-bumper",
+   "skill_md": "02_long_form_youtube/040_aroll-chapter-intro-bumper/SKILL.md",
+   "run": "python3 02_long_form_youtube/040_aroll-chapter-intro-bumper/scripts/run.py <video>",
+   "parameters": {
+    "chapters": {
+     "default": "",
+     "help": "chapters.json path or \"0:Intro|74:Grip width|...\" (default <work>/chapters.json)"
+    },
+    "dur": {
+     "default": 2.6,
+     "help": "card length (s)"
+    },
+    "font": {
+     "default": "",
+     "help": "title font (default theme/Montserrat)"
+    },
+    "accent": {
+     "default": "",
+     "help": "accent colour"
+    },
+    "skip_first": {
+     "default": true,
+     "help": "no card for chapter 1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "chapter cards",
+    "section intro",
+    "chapter title"
+   ],
+   "summary": "Full-screen chapter card at each chapter start: the live video blurs behind a big chapter number and title that slide in, while your audio keeps playing."
+  },
+  "041": {
+   "id": "041",
+   "slug": "aroll-recap-flashback-monochrome",
+   "name": "Aroll Recap Flashback Monochrome",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 56,
+   "path": "02_long_form_youtube/041_aroll-recap-flashback-monochrome",
+   "skill_md": "02_long_form_youtube/041_aroll-recap-flashback-monochrome/SKILL.md",
+   "run": "python3 02_long_form_youtube/041_aroll-recap-flashback-monochrome/scripts/run.py <video>",
+   "parameters": {
+    "start": {
+     "default": "",
+     "help": "start (s/word, required)"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    },
+    "dur": {
+     "default": 5.0,
+     "help": "length if no end"
+    },
+    "label": {
+     "default": "REWIND",
+     "help": "tag text (\"\" = none)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "flashback",
+    "black and white",
+    "recap",
+    "throwback"
+   ],
+   "summary": "Black-and-white + vignette + light grain (and an optional \"REWIND\" tag) while you reference an earlier moment or video."
+  },
+  "042": {
+   "id": "042",
+   "slug": "aroll-picture-in-picture-circle",
+   "name": "Aroll Picture In Picture Circle",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 63,
+   "path": "02_long_form_youtube/042_aroll-picture-in-picture-circle",
+   "skill_md": "02_long_form_youtube/042_aroll-picture-in-picture-circle/SKILL.md",
+   "run": "python3 02_long_form_youtube/042_aroll-picture-in-picture-circle/scripts/run.py <video>",
+   "parameters": {
+    "host": {
+     "default": "",
+     "help": "webcam/host clip shown in the bubble (required)"
+    },
+    "size": {
+     "default": 0.28,
+     "help": "bubble height as a fraction of the frame"
+    },
+    "corner": {
+     "default": "bottom-right",
+     "help": "bottom-right, bottom-left, top-right, top-left"
+    },
+    "border": {
+     "default": "#FFFFFF",
+     "help": "ring colour"
+    },
+    "audio": {
+     "default": "host",
+     "help": "host, main or mix"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "picture in picture",
+    "webcam bubble",
+    "face cam circle"
+   ],
+   "summary": "Your webcam in a circular bubble with a ring and soft shadow in a corner, over a screen recording or B-roll."
+  },
+  "043": {
+   "id": "043",
+   "slug": "aroll-picture-in-picture-rounded-rect",
+   "name": "Aroll Picture In Picture Rounded Rect",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 63,
+   "path": "02_long_form_youtube/043_aroll-picture-in-picture-rounded-rect",
+   "skill_md": "02_long_form_youtube/043_aroll-picture-in-picture-rounded-rect/SKILL.md",
+   "run": "python3 02_long_form_youtube/043_aroll-picture-in-picture-rounded-rect/scripts/run.py <video>",
+   "parameters": {
+    "host": {
+     "default": "",
+     "help": "webcam/host clip shown in the bubble (required)"
+    },
+    "size": {
+     "default": 0.28,
+     "help": "bubble height as a fraction of the frame"
+    },
+    "corner": {
+     "default": "bottom-right",
+     "help": "bottom-right, bottom-left, top-right, top-left"
+    },
+    "border": {
+     "default": "#FFFFFF",
+     "help": "ring colour"
+    },
+    "audio": {
+     "default": "host",
+     "help": "host, main or mix"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "pip",
+    "rounded pip",
+    "picture in picture box"
+   ],
+   "summary": "Your camera in a 16:9 rounded-corner frame with a drop shadow in a corner, over the main video."
+  },
+  "044": {
+   "id": "044",
+   "slug": "aroll-emphasis-freeze-zoom",
+   "name": "Aroll Emphasis Freeze Zoom",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 65,
+   "path": "02_long_form_youtube/044_aroll-emphasis-freeze-zoom",
+   "skill_md": "02_long_form_youtube/044_aroll-emphasis-freeze-zoom/SKILL.md",
+   "run": "python3 02_long_form_youtube/044_aroll-emphasis-freeze-zoom/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "times or word:xyz joined with | (required)"
+    },
+    "dur": {
+     "default": 0.8,
+     "help": "freeze length (s)"
+    },
+    "zoom": {
+     "default": 1.3,
+     "help": "zoom reached"
+    },
+    "flash": {
+     "default": true,
+     "help": "quick white flash at the start"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "freeze frame",
+    "reaction zoom",
+    "comedic zoom"
+   ],
+   "summary": "A 0.8 s freeze on a reaction with a quick zoom toward the face (and a white flash tick), for comedic or shocking beats"
+  },
+  "045": {
+   "id": "045",
+   "slug": "aroll-smooth-cross-dissolve-pacing",
+   "name": "Aroll Smooth Cross Dissolve Pacing",
+   "category": "long-form",
+   "roll_type": "A-roll",
+   "stage": 36,
+   "path": "02_long_form_youtube/045_aroll-smooth-cross-dissolve-pacing",
+   "skill_md": "02_long_form_youtube/045_aroll-smooth-cross-dissolve-pacing/SKILL.md",
+   "run": "python3 02_long_form_youtube/045_aroll-smooth-cross-dissolve-pacing/scripts/run.py <video>",
+   "parameters": {
+    "frames": {
+     "default": 6,
+     "help": "dissolve length in frames"
+    },
+    "source": {
+     "default": "",
+     "help": "original video the cuts.json refers to (default: from cuts.json)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "dissolve",
+    "soft cuts",
+    "crossfade cuts"
+   ],
+   "summary": "Replaces hard jump cuts with soft 6-frame dissolves (cuts from 004/005/006 cuts.json, or scene cuts), for calm storytelling."
+  },
+  "046": {
+   "id": "046",
+   "slug": "broll-semantic-keyword-matcher",
+   "name": "Broll Semantic Keyword Matcher",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 70,
+   "path": "02_long_form_youtube/046_broll-semantic-keyword-matcher",
+   "skill_md": "02_long_form_youtube/046_broll-semantic-keyword-matcher/SKILL.md",
+   "run": "python3 02_long_form_youtube/046_broll-semantic-keyword-matcher/scripts/run.py <video>",
+   "parameters": {
+    "folder": {
+     "default": "",
+     "help": "B-roll folder (required)"
+    },
+    "dur": {
+     "default": 2.5,
+     "help": "cutaway length (s)"
+    },
+    "gap": {
+     "default": 6.0,
+     "help": "minimum seconds between cutaways"
+    },
+    "max": {
+     "default": 40,
+     "help": "maximum cutaways"
+    },
+    "fade": {
+     "default": 0.15,
+     "help": "fade in/out (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "add broll",
+    "cover with broll",
+    "b-roll on keywords"
+   ],
+   "summary": "Reads the transcript and drops matching B-roll from your folder over the spoken nouns (\"deadlift\", \"protein\", \"battery\"): files are matched by name tags (or broll.json), each cutaway lasts ~2.5 s, never overlapping, while your voice continues."
+  },
+  "047": {
+   "id": "047",
+   "slug": "broll-speed-ramp-optical-flow",
+   "name": "Broll Speed Ramp Optical Flow",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 66,
+   "path": "02_long_form_youtube/047_broll-speed-ramp-optical-flow",
+   "skill_md": "02_long_form_youtube/047_broll-speed-ramp-optical-flow/SKILL.md",
+   "run": "python3 02_long_form_youtube/047_broll-speed-ramp-optical-flow/scripts/run.py <video>",
+   "parameters": {
+    "low": {
+     "default": 0.4,
+     "help": "slowest speed (0.4 = 40%)"
+    },
+    "at": {
+     "default": 0.35,
+     "help": "where the slow part centres (0-1 of the clip)"
+    },
+    "width": {
+     "default": 0.35,
+     "help": "how long the slow part lasts (0-1)"
+    },
+    "quality": {
+     "default": "blend",
+     "help": "blend (fast) or flow (motion-interpolated)"
+    },
+    "mute": {
+     "default": true,
+     "help": "drop the clip's own audio"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "speed ramp",
+    "slow motion",
+    "slowmo",
+    "velocity"
+   ],
+   "summary": "Speed ramp on a B-roll clip: 100% -> 40% slow motion -> 100%, with smooth eased transitions"
+  },
+  "048": {
+   "id": "048",
+   "slug": "broll-3-clip-rhythm-montage",
+   "name": "Broll 3 Clip Rhythm Montage",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 70,
+   "path": "02_long_form_youtube/048_broll-3-clip-rhythm-montage",
+   "skill_md": "02_long_form_youtube/048_broll-3-clip-rhythm-montage/SKILL.md",
+   "run": "python3 02_long_form_youtube/048_broll-3-clip-rhythm-montage/scripts/run.py <video>",
+   "parameters": {
+    "clips": {
+     "default": "",
+     "help": "B-roll files joined with | (3 or more)"
+    },
+    "music": {
+     "default": "",
+     "help": "music track (required)"
+    },
+    "beats": {
+     "default": 2,
+     "help": "beats per shot"
+    },
+    "dur": {
+     "default": 8.0,
+     "help": "montage length (s)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "where to start in the music (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "beat montage",
+    "cut to the beat",
+    "broll montage"
+   ],
+   "summary": "Builds a punchy montage from 3+ B-roll clips cut exactly on the music's beats (beat grid detected from the track)."
+  },
+  "049": {
+   "id": "049",
+   "slug": "broll-before-after-wipe-slider",
+   "name": "Broll Before After Wipe Slider",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 67,
+   "path": "02_long_form_youtube/049_broll-before-after-wipe-slider",
+   "skill_md": "02_long_form_youtube/049_broll-before-after-wipe-slider/SKILL.md",
+   "run": "python3 02_long_form_youtube/049_broll-before-after-wipe-slider/scripts/run.py <video>",
+   "parameters": {
+    "after": {
+     "default": "",
+     "help": "after clip/photo (required; this video is BEFORE)"
+    },
+    "start": {
+     "default": 0.5,
+     "help": "start (s)"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length (s)"
+    },
+    "labels": {
+     "default": "BEFORE|AFTER",
+     "help": "labels with |"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "help": "line colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "before after",
+    "wipe comparison",
+    "slider reveal"
+   ],
+   "summary": "Animated before/after comparison: a vertical wipe line with a handle sweeps across, revealing the AFTER clip/photo over the BEFORE, with labels."
+  }
+ },
+ "by_slug": {
+  "proxy-generator-prores": "001",
+  "frame-rate-normalizer": "002",
+  "multicam-audio-timecode-sync": "003",
+  "breath-and-silence-trimmer": "004",
+  "filler-word-remover": "005",
+  "retake-duplicate-line-detector": "006",
+  "scene-cut-detector": "007",
+  "dead-frame-blur-filter": "008",
+  "whisperx-word-timestamps": "009",
+  "hinglish-transliterator-sync": "010",
+  "hindi-devanagari-caption-sync": "011",
+  "speaker-diarization-splitter": "012",
+  "transcript-profanity-censor-bleep": "013",
+  "audio-stem-vocal-isolator": "014",
+  "loudness-normalizer-lufs": "015",
+  "voice-eq-warmth-presence": "016",
+  "audio-ducking-auto-sidechain": "017",
+  "j-cut-audio-lead-builder": "018",
+  "l-cut-audio-trail-builder": "019",
+  "room-reverb-remover": "020",
+  "log-to-rec709-converter": "021",
+  "cinematic-teal-orange-lut": "022",
+  "moody-dark-gym-contrast-grade": "023",
+  "skin-tone-protector-qualifier": "024",
+  "film-grain-35mm-halation": "025",
+  "auto-white-balance-matcher": "026",
+  "face-tracking-smart-reframe": "027",
+  "horizon-leveler-stabilizer": "028",
+  "youtube-4k-master-export": "029",
+  "social-1080p-60fps-export": "030",
+  "aroll-jump-cut-punch-in": "031",
+  "aroll-slow-ken-burns-push": "032",
+  "aroll-slow-ken-burns-pull": "033",
+  "aroll-multicam-wide-tight-switcher": "034",
+  "aroll-split-screen-50-50": "035",
+  "aroll-split-screen-60-40-asymmetric": "036",
+  "aroll-talking-head-vignette-focus": "037",
+  "aroll-background-depth-blur": "038",
+  "aroll-anamorphic-cinematic-bars": "039",
+  "aroll-chapter-intro-bumper": "040",
+  "aroll-recap-flashback-monochrome": "041",
+  "aroll-picture-in-picture-circle": "042",
+  "aroll-picture-in-picture-rounded-rect": "043",
+  "aroll-emphasis-freeze-zoom": "044",
+  "aroll-smooth-cross-dissolve-pacing": "045",
+  "broll-semantic-keyword-matcher": "046",
+  "broll-speed-ramp-optical-flow": "047",
+  "broll-3-clip-rhythm-montage": "048",
+  "broll-before-after-wipe-slider": "049"
+ },
+ "recipes": {
+  "Hinglish Fitness Myth-Busting Reel": [
+   "004",
+   "006",
+   "010",
+   "015",
+   "091",
+   "094",
+   "105",
+   "107",
+   "108",
+   "124",
+   "125",
+   "139",
+   "150"
+  ],
+  "High-Retention Instagram Reel": [
+   "004",
+   "006",
+   "010",
+   "015",
+   "091",
+   "094",
+   "105",
+   "107",
+   "108",
+   "122",
+   "139",
+   "150"
+  ],
+  "My Hinglish Fitness Reel (clean, voice untouched)": [
+   "004",
+   "006",
+   "010",
+   "091",
+   "105",
+   "108",
+   "139",
+   "030"
+  ],
+  "Car Review & Telemetry Reel": [
+   "004",
+   "006",
+   "010",
+   "021",
+   "022",
+   "027",
+   "099",
+   "115",
+   "128",
+   "139",
+   "140",
+   "015",
+   "030"
+  ],
+  "Transformation / Photo Comparison Reel": [
+   "123",
+   "049",
+   "113",
+   "114",
+   "101",
+   "139",
+   "015",
+   "030"
+  ],
+  "YouTube Fitness / Car Deep-Dive (16:9)": [
+   "003",
+   "004",
+   "006",
+   "015",
+   "021",
+   "031",
+   "032",
+   "046",
+   "051",
+   "063",
+   "070",
+   "080",
+   "084"
+  ],
+  "Long-Form Science-Backed YouTube": [
+   "004",
+   "005",
+   "006",
+   "009",
+   "016",
+   "031",
+   "032",
+   "063",
+   "065",
+   "069",
+   "070",
+   "071",
+   "079",
+   "084",
+   "015",
+   "029"
+  ],
+  "Long-Form Travel & Automotive Vlog": [
+   "002",
+   "008",
+   "026",
+   "022",
+   "025",
+   "028",
+   "047",
+   "052",
+   "055",
+   "086",
+   "054",
+   "017",
+   "015",
+   "029"
+  ],
+  "Podcast / Interview (2 people)": [
+   "003",
+   "009",
+   "012",
+   "004",
+   "034",
+   "082",
+   "061",
+   "015",
+   "029"
+  ],
+  "Long Video -> Shorts": [
+   "004",
+   "006",
+   "010",
+   "027",
+   "099",
+   "107",
+   "105",
+   "015",
+   "030"
+  ]
+ }
+}
