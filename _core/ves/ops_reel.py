@@ -1851,9 +1851,10 @@ def behind_text(c, p):
         for li, ln in enumerate(lines):
             txt = ln.upper() if as_bool(p['upper']) else ln
             im = gfx.extrude(txt, font, int(260 * u), face=cols[li % len(cols)], depth=int(float(p['depth']) * u), outline=int(4 * u))
-            sc = W * float(p['width']) / im.width
+            im = im.crop(im.getbbox())
+            sc = min(W * float(p['width']) / im.width, H * 0.17 / im.height)
             imgs.append(im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS))
-        total = sum(i.height * 0.86 for i in imgs)
+        total = sum(i.height * 1.04 for i in imgs)
         if total > H * 0.55:
             k = H * 0.55 / total
             imgs = [i.resize((max(1, int(i.width * k)), max(1, int(i.height * k))), Image.LANCZOS) for i in imgs]
@@ -1877,8 +1878,8 @@ def behind_text(c, p):
             layer.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * dim * a))))
         y = cy0 - total / 2
         for im in imgs:
-            gfx.place(layer, im, W / 2, y + im.height * 0.43, scale=0.75 + 0.25 * pop, alpha=a)
-            y += im.height * 0.86
+            gfx.place(layer, im, W / 2, y + im.height * 0.52, scale=0.75 + 0.25 * pop, alpha=a)
+            y += im.height * 1.04
         bg = np.asarray(layer.convert('RGB')).astype(np.float32)
         m = cv.GaussianBlur(seg.mask(fr).astype(np.float32), (k, k), 0)[..., None]
         return (fr * m + bg * (1 - m)).astype(np.uint8)
