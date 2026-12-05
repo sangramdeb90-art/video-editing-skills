@@ -1,5 +1,5 @@
 {
- "_how": "Look up any skill by \"001\"-\"172\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
+ "_how": "Look up any skill by \"001\"-\"174\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
  "by_id": {
   "001": {
    "id": "001",
@@ -7311,6 +7311,134 @@
     "strip exif"
    ],
    "summary": "Exports photos at the right size for each platform (Instagram 1080x1350, story, LinkedIn, X, YouTube, web), sRGB JPEG with EXIF/location stripped, under a size limit."
+  },
+  "173": {
+   "id": "173",
+   "slug": "reel-black-white-mono-grade",
+   "name": "Reel Black White Mono Grade",
+   "category": "reel",
+   "roll_type": "grade",
+   "stage": 52,
+   "path": "03_short_form_reels/173_reel-black-white-mono-grade",
+   "skill_md": "03_short_form_reels/173_reel-black-white-mono-grade/SKILL.md",
+   "run": "python3 03_short_form_reels/173_reel-black-white-mono-grade/scripts/run.py <video>",
+   "parameters": {
+    "contrast": {
+     "default": 1.25,
+     "help": "contrast 0.8-1.8"
+    },
+    "brightness": {
+     "default": 0.0,
+     "help": "brightness -0.2..0.2"
+    },
+    "tone": {
+     "default": "neutral",
+     "help": "neutral, warm (sepia hint) or cool (blue hint)"
+    },
+    "grain": {
+     "default": 0.12,
+     "help": "film grain 0-0.5"
+    },
+    "vignette": {
+     "default": 0.2,
+     "help": "edge darkening 0-0.6"
+    },
+    "sharpen": {
+     "default": 0.4,
+     "help": "sharpening 0-1.5"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "black and white",
+    "b&w",
+    "monochrome",
+    "mono grade",
+    "grayscale"
+   ],
+   "summary": "Full black-and-white grade for the whole reel: luminance-weighted mono, adjustable contrast and crushed blacks, optional warm/cool tint, film grain and vignette"
+  },
+  "174": {
+   "id": "174",
+   "slug": "reel-3d-text-behind-presenter",
+   "name": "Reel 3D Text Behind Presenter",
+   "category": "reel",
+   "roll_type": "motion",
+   "stage": 79,
+   "path": "03_short_form_reels/174_reel-3d-text-behind-presenter",
+   "skill_md": "03_short_form_reels/174_reel-3d-text-behind-presenter/SKILL.md",
+   "run": "python3 03_short_form_reels/174_reel-3d-text-behind-presenter/scripts/run.py <video>",
+   "parameters": {
+    "text": {
+     "default": "",
+     "help": "fixed words: \"NO EXCUSES@0|DISCIP/LINE@word:discipline\" (| = next card, / = line break, @ = start time). Empty = auto from the spoken words"
+    },
+    "keywords": {
+     "default": "",
+     "help": "only these spoken words become background text (comma separated)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end (default whole video)"
+    },
+    "hold": {
+     "default": 1.2,
+     "help": "auto mode: min seconds per word"
+    },
+    "colors": {
+     "default": "#FFD23F,#FFFFFF",
+     "help": "face colours, alternating per line"
+    },
+    "font": {
+     "default": "",
+     "help": "font (default theme title font / anton)"
+    },
+    "y": {
+     "default": 34,
+     "help": "text centre, % from the top"
+    },
+    "width": {
+     "default": 0.94,
+     "help": "text width as a share of the frame"
+    },
+    "depth": {
+     "default": 14,
+     "help": "3D depth in px at 1080 wide"
+    },
+    "dim": {
+     "default": 0.15,
+     "help": "darken the background behind the text 0-0.6"
+    },
+    "upper": {
+     "default": true,
+     "help": "UPPERCASE"
+    },
+    "edge": {
+     "default": 0.5,
+     "help": "mask edge softness 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "text behind me",
+    "text behind presenter",
+    "words behind subject",
+    "3d text background",
+    "depth text"
+   ],
+   "summary": "Huge 3D extruded words placed BEHIND the presenter (AI person segmentation keeps you in front of the text)"
   }
  },
  "by_slug": {
@@ -7485,7 +7613,9 @@
   "image-batch-watermark": "169",
   "image-collage-grid": "170",
   "image-film-grain-halation": "171",
-  "image-batch-export-web": "172"
+  "image-batch-export-web": "172",
+  "reel-black-white-mono-grade": "173",
+  "reel-3d-text-behind-presenter": "174"
  },
  "recipes": {
   "Hinglish Fitness Myth-Busting Reel": [
@@ -7633,6 +7763,18 @@
    "162",
    "163",
    "168"
+  ],
+  "Format 1 · Mono Gold Depth (B&W + 3D text behind you)": [
+   "004",
+   "006",
+   "010",
+   "147",
+   "173",
+   "174",
+   "091",
+   "105",
+   "139",
+   "030"
   ],
   "Long Video -> Shorts": [
    "004",
