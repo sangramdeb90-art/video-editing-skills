@@ -1,4 +1,4 @@
-# Video editing skills · 172 numbered skills
+# Video editing skills · 174 numbered skills
 
 Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, 9:16 Hinglish reels), plus Instagram carousels and photo editing. Every skill has a 3-digit number, so a whole edit is one line:
 
@@ -9,7 +9,7 @@ Claude runs the skills in pipeline order (cuts -> audio -> colour -> camera -> B
 ## How it works
 - `_core/` is one shared engine (Python + ffmpeg): compositor, captions (libass + animated PIL layers), face/person tracking (OpenCV YuNet, MediaPipe), audio analysis, generated SFX, maths-built LUTs, Hinglish transliteration.
 - Each skill folder `NNN_slug/` has a `SKILL.md` (what it does, when to use/skip, parameters) and `scripts/run.py`, which calls the engine with that skill's number.
-- `SKILL_INDEX.json` maps `"001"`-`"172"` and every slug to its path, parameters, dependencies and triggers.
+- `SKILL_INDEX.json` maps `"001"`-`"174"` and every slug to its path, parameters, dependencies and triggers.
 - Everything is non-destructive: outputs are written next to the input as `<video>_<id>.mp4`; analysis files go to `<video>_work/`.
 - Carousel & image skills (151-172) take a photo, a folder of photos, a script `.txt`, or a video, and write slides/images next to it (`<name>_<id>_slides/`, `<folder>_<id>/`).
   Example: `python3 _core/ves.py run 151 tips.txt --set style=light` or `python3 _core/ves.py recipe 162,163,165,166,172 photo.jpg`.
@@ -43,6 +43,7 @@ Requirements: `ffmpeg`/`ffprobe` (with libass), Python 3.10+, `numpy`, `Pillow`.
 - **Tips Carousel from a Script**: `151, 169, 161`
 - **Photo Post (enhance, grade, crop, export)**: `162, 163, 165, 166, 172`
 - **YouTube Thumbnail from a Frame**: `162, 163, 168`
+- **Format 1 · Mono Gold Depth (B&W + 3D text behind you)**: `004, 006, 010, 147, 173, 174, 091, 105, 139, 030`
 - **Long Video -> Shorts**: `004, 006, 010, 027, 099, 107, 105, 015, 030`
 
 ## All skills
@@ -235,6 +236,9 @@ Requirements: `ffmpeg`/`ffprobe` (with libass), Python 3.10+, `numpy`, `Pillow`.
 | `170` | [image-collage-grid](04_carousels_images/170_image-collage-grid/SKILL.md) | carousel · image | "Apply skill 170 with layout=auto" |
 | `171` | [image-film-grain-halation](04_carousels_images/171_image-film-grain-halation/SKILL.md) | carousel · image | "Apply skill 171 with grain=14" |
 | `172` | [image-batch-export-web](04_carousels_images/172_image-batch-export-web/SKILL.md) | carousel · export | "Apply skill 172 with platform=instagram" |
+| | **Reel template looks (B&W, text behind presenter)** | | |
+| `173` | [reel-black-white-mono-grade](03_short_form_reels/173_reel-black-white-mono-grade/SKILL.md) | reel · grade | "Apply skill 173 with contrast=1.25" |
+| `174` | [reel-3d-text-behind-presenter](03_short_form_reels/174_reel-3d-text-behind-presenter/SKILL.md) | reel · motion | "Apply skill 174 with text=" |
 
 ## Notes and limits
 - Sound effects are generated in code (no sample packs); drop your own `whoosh.wav`, `pop.wav`, etc. into a folder and pass `sfx_dir=` to use them instead.

@@ -14,6 +14,7 @@ RECIPES = {
     'Tips Carousel from a Script': ['151', '169', '161'],
     'Photo Post (enhance, grade, crop, export)': ['162', '163', '165', '166', '172'],
     'YouTube Thumbnail from a Frame': ['162', '163', '168'],
+    'Format 1 · Mono Gold Depth (B&W + 3D text behind you)': ['004', '006', '010', '147', '173', '174', '091', '105', '139', '030'],
     'Long Video -> Shorts': ['004', '006', '010', '027', '099', '107', '105', '015', '030'],
 }
 
@@ -24,5 +25,5 @@ GROUPS = {
     'Long-form captions, titles & typography': (79, 90),
     '3D & background-styled captions': (91, 106), '9:16 hooks & A-roll mechanics': (107, 120),
     'C-roll motion graphics & collages': (121, 138), 'Reel polish, SFX & fonts': (139, 150),
-    'Instagram carousels': (151, 161), 'Photo & image editing': (162, 172),
+    'Instagram carousels': (151, 161), 'Photo & image editing': (162, 172), 'Reel template looks (B&W, text behind presenter)': (173, 174),
 }

@@ -1753,3 +1753,133 @@ def cover(c, p):
     fr.convert('RGB').crop((0, y0, W, y0 + gh)).save(base + '_cover_grid_4x5.jpg', quality=95)
     c.log(f'best frame at {best_t:.2f}s -> {out} (+ _cover_grid_4x5.jpg)')
     return out
+
+
+# ============================================================ Template looks (173-176): used by the reel-templates formats
+
+@skill('173', 'reel-black-white-mono-grade', cat='reel', roll='grade', stage=52,
+       purpose='Full black-and-white grade for the whole reel: luminance-weighted mono, adjustable contrast and crushed blacks, '
+               'optional warm/cool tint, film grain and vignette. Captions and graphics added later stay in colour.',
+       use='Moody, motivational, gym and storytelling reels; the base of "B&W footage + yellow/white text" formats.',
+       skip='Food, travel and product reels where colour sells the shot.',
+       params={'contrast': (1.25, 'contrast 0.8-1.8'), 'brightness': (0.0, 'brightness -0.2..0.2'),
+               'tone': ('neutral', 'neutral, warm (sepia hint) or cool (blue hint)'), 'grain': (0.12, 'film grain 0-0.5'),
+               'vignette': (0.2, 'edge darkening 0-0.6'), 'sharpen': (0.4, 'sharpening 0-1.5')},
+       triggers=['black and white', 'b&w', 'monochrome', 'mono grade', 'grayscale'], example='Apply skill 173 with contrast=1.4 grain=0.2')
+def mono(c, p):
+    con = float(p['contrast']); br = float(p['brightness']); g = float(p['grain']); v = float(p['vignette'])
+    tint = {'warm': 'colorbalance=rs=0.06:gs=0.02:bs=-0.06:rm=0.05:bm=-0.05',
+            'cool': 'colorbalance=rs=-0.05:bs=0.07:rm=-0.04:bm=0.06'}.get(str(p['tone']).lower(), '')
+    vf = ['colorchannelmixer=.299:.587:.114:0:.299:.587:.114:0:.299:.587:.114', f'eq=contrast={con:.3f}:brightness={br:.3f}']
+    if tint:
+        vf.append(tint)
+    if float(p['sharpen']) > 0:
+        vf.append(f"unsharp=5:5:{float(p['sharpen']):.2f}")
+    if v > 0:
+        vf.append(f'vignette=angle={0.25 + v:.3f}')
+    if g > 0:
+        vf.append(f'noise=alls={int(g * 40)}:allf=t')
+    vf.append('format=yuv420p')
+    return ffmpeg_filter(c.video, c.out, vf=','.join(vf))
+
+
+def _behind_plan(c, p, s, e):
+    """[(t_start, t_end, [lines])] for the background words."""
+    out = []
+    if p['text']:
+        parts = [x.strip() for x in str(p['text']).split('|') if x.strip()]
+        timed = []
+        for i, part in enumerate(parts):
+            if '@' in part:
+                txt, t = part.rsplit('@', 1); t0 = resolve_time(t.strip(), c.words, s)
+            else:
+                txt, t0 = part, s + i * (e - s) / len(parts)
+            timed.append((t0, txt.strip()))
+        timed.sort()
+        for i, (t0, txt) in enumerate(timed):
+            t1 = timed[i + 1][0] if i + 1 < len(timed) else e
+            out.append((max(s, t0), min(e, t1), [x for x in txt.split('/') if x]))
+        return out
+    ws = words_between(c.words, s, e)
+    if not ws:
+        raise SkillError('No transcript words in that window: run 009/010 first, or pass text="NO EXCUSES@0|DISCIPLINE@2.5"')
+    keys = set(k.strip().lower() for k in as_list(p['keywords'], ','))
+    hold = float(p['hold'])
+    picks, last = [], -99
+    for w in ws:
+        tok = re.sub(r"[^\w']", '', w['w'])
+        if not tok:
+            continue
+        if keys and tok.lower() not in keys:
+            continue
+        if not keys and (len(tok) < 4 or w['s'] - last < hold):
+            continue
+        picks.append((w['s'], tok)); last = w['s']
+    for i, (t0, tok) in enumerate(picks):
+        t1 = min(picks[i + 1][0] if i + 1 < len(picks) else e, t0 + max(hold, 2.5))
+        out.append((t0, t1, [tok]))
+    return out
+
+
+@skill('174', 'reel-3d-text-behind-presenter', cat='reel', roll='motion', stage=79, words='optional',
+       purpose='Huge 3D extruded words placed BEHIND the presenter (AI person segmentation keeps you in front of the text). Lines alternate '
+               'colours (default yellow / white), pop in on the voice and hold until the next word.',
+       use='Hooks and key words in motivational, gym and talking reels; the signature look of the reel-templates formats.',
+       skip='Shots where the presenter fills the whole frame (nothing left to show the text) or busy hair-flip motion.',
+       params={'text': ('', 'fixed words: "NO EXCUSES@0|DISCIP/LINE@word:discipline" (| = next card, / = line break, @ = start time). '
+                            'Empty = auto from the spoken words'),
+               'keywords': ('', 'only these spoken words become background text (comma separated)'),
+               'start': (0.0, 'start'), 'end': ('', 'end (default whole video)'), 'hold': (1.2, 'auto mode: min seconds per word'),
+               'colors': ('#FFD23F,#FFFFFF', 'face colours, alternating per line'), 'font': ('', 'font (default theme title font / anton)'),
+               'y': (34, 'text centre, % from the top'), 'width': (0.94, 'text width as a share of the frame'),
+               'depth': (14, '3D depth in px at 1080 wide'), 'dim': (0.15, 'darken the background behind the text 0-0.6'),
+               'upper': (True, 'UPPERCASE'), 'edge': (0.5, 'mask edge softness 0-1')},
+       triggers=['text behind me', 'text behind presenter', 'words behind subject', '3d text background', 'depth text'],
+       example='Apply skill 174 with text="STOP/SKIPPING@0|LEG DAY@word:leg"')
+def behind_text(c, p):
+    from .vision import Segmenter, cv2
+    W, H, u = c.info['w'], c.info['h'], U(c)
+    s = resolve_time(p['start'], c.words, 0.0); e = resolve_time(p['end'], c.words, c.info['duration'])
+    plan = _behind_plan(c, p, s, e)
+    if not plan:
+        raise SkillError('Nothing to place: pass text=... or keywords=...')
+    cols = as_list(p['colors'], ',') or ['#FFD23F', '#FFFFFF']
+    font = p['font'] or TF(c)
+    cards = []
+    for t0, t1, lines in plan:
+        imgs = []
+        for li, ln in enumerate(lines):
+            txt = ln.upper() if as_bool(p['upper']) else ln
+            im = gfx.extrude(txt, font, int(260 * u), face=cols[li % len(cols)], depth=int(float(p['depth']) * u), outline=int(4 * u))
+            sc = W * float(p['width']) / im.width
+            imgs.append(im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS))
+        total = sum(i.height * 0.86 for i in imgs)
+        if total > H * 0.55:
+            k = H * 0.55 / total
+            imgs = [i.resize((max(1, int(i.width * k)), max(1, int(i.height * k))), Image.LANCZOS) for i in imgs]
+            total *= k
+        cards.append((t0, t1, imgs, total))
+    seg = Segmenter(); cv = cv2()
+    k = int(3 + float(p['edge']) * 10) | 1
+    cy0 = H * float(p['y']) / 100
+    dim = float(p['dim'])
+
+    def fx(fr, t, tl, d):
+        live = [cd for cd in cards if cd[0] <= t < cd[1]]
+        if not live:
+            seg.mask(fr)   # keep the temporal smoothing warm
+            return fr
+        t0, t1, imgs, total = live[-1]
+        q = t - t0
+        pop = ease_out_back(clamp(q / 0.25)); a = clamp(q / 0.08) * clamp((t1 - t) / 0.12 + 0.0001)
+        layer = Image.fromarray(fr).convert('RGBA')
+        if dim > 0:
+            layer.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * dim * a))))
+        y = cy0 - total / 2
+        for im in imgs:
+            gfx.place(layer, im, W / 2, y + im.height * 0.43, scale=0.75 + 0.25 * pop, alpha=a)
+            y += im.height * 0.86
+        bg = np.asarray(layer.convert('RGB')).astype(np.float32)
+        m = cv.GaussianBlur(seg.mask(fr).astype(np.float32), (k, k), 0)[..., None]
+        return (fr * m + bg * (1 - m)).astype(np.uint8)
+    return process_window(c.video, s, e, fx, c.out, 'behind')

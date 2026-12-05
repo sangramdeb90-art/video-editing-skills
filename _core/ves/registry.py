@@ -54,7 +54,7 @@ def get(key):
         return BY_SLUG[k]
     if k[:3].isdigit() and k[:3] in REG:
         return REG[k[:3]]
-    raise SkillError(f'No skill "{key}". Use 001-172 or a slug (python ves.py list).')
+    raise SkillError(f'No skill "{key}". Use 001-174 or a slug (python ves.py list).')
 
 
 _loaded = False

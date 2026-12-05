@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ves: run any numbered video editing skill (001-172) or a recipe of them.
+"""ves: run any numbered video editing skill (001-174) or a recipe of them.
 
   python _core/ves.py list [shared|long-form|reel]
   python _core/ves.py info 091

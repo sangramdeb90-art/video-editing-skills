@@ -45,5 +45,5 @@ Output: `<video>_010.mp4` next to the input (reports/data go in `<video>_work/`)
 ## Check before delivering
 - Run with `--preview` on the busiest 5-8 s first and look at the `--still` frame: nothing covers a face, text is readable, nothing is cut off.
 - Watch/listen to the full output once; it drafts, the user approves.
-- Part of recipes: Hinglish Fitness Myth-Busting Reel, High-Retention Instagram Reel, My Hinglish Fitness Reel (clean, voice untouched), Car Review & Telemetry Reel, Long Video -> Shorts
+- Part of recipes: Hinglish Fitness Myth-Busting Reel, High-Retention Instagram Reel, My Hinglish Fitness Reel (clean, voice untouched), Car Review & Telemetry Reel, Format 1 · Mono Gold Depth (B&W + 3D text behind you), Long Video -> Shorts
 
