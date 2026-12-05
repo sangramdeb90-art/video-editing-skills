@@ -398,6 +398,9 @@ def ensure_module(mod, pip_name=None, quiet_msg=None):
         return importlib.import_module(mod)
     except ImportError:
         pass
+    except OSError as e:  # installed but a system library is missing (e.g. libEGL on headless Linux)
+        print(f'  {mod} is installed but cannot load: {e}', file=sys.stderr)
+        return None
     print(quiet_msg or f'Installing {pip_name or mod} (one time)...', file=sys.stderr)
     args = [sys.executable, '-m', 'pip', 'install', '-q', pip_name or mod]
     if sys.prefix == sys.base_prefix and not os.environ.get('VIRTUAL_ENV'):

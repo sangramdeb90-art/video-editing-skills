@@ -1,4 +1,4 @@
-# Video editing skills · 49 numbered skills
+# Video editing skills · 90 numbered skills
 
 Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, and 9:16 Hinglish reels). Every skill has a 3-digit number, so a whole edit is one line:
 
@@ -98,6 +98,49 @@ Requirements: `ffmpeg`/`ffprobe` (with libass), Python 3.10+, `numpy`, `Pillow`.
 | `047` | [broll-speed-ramp-optical-flow](02_long_form_youtube/047_broll-speed-ramp-optical-flow/SKILL.md) | long-form · B-roll | "Apply skill 047 with low=0.4" |
 | `048` | [broll-3-clip-rhythm-montage](02_long_form_youtube/048_broll-3-clip-rhythm-montage/SKILL.md) | long-form · B-roll | "Apply skill 048 with clips=" |
 | `049` | [broll-before-after-wipe-slider](02_long_form_youtube/049_broll-before-after-wipe-slider/SKILL.md) | long-form · B-roll | "Apply skill 049 with after=" |
+| `050` | [broll-gym-exercise-biomechanics-hud](02_long_form_youtube/050_broll-gym-exercise-biomechanics-hud/SKILL.md) | long-form · B-roll | "Apply skill 050 with joint=knee" |
+| `051` | [broll-automotive-telemetry-hud](02_long_form_youtube/051_broll-automotive-telemetry-hud/SKILL.md) | long-form · C-roll | "Apply skill 051 with stats=HP::320|Torque::420 Nm|0-100::4.8 s|Battery::77 kWh" |
+| `052` | [broll-travel-map-route-animator](02_long_form_youtube/052_broll-travel-map-route-animator/SKILL.md) | long-form · C-roll | "Apply skill 052 with from_city=HYDERABAD" |
+| `053` | [broll-camera-viewfinder-rec-overlay](02_long_form_youtube/053_broll-camera-viewfinder-rec-overlay/SKILL.md) | long-form · C-roll | "Apply skill 053 with start=0.0" |
+| `054` | [broll-ambient-foley-bed-mixer](02_long_form_youtube/054_broll-ambient-foley-bed-mixer/SKILL.md) | long-form · audio | "Apply skill 054 with kind=gym" |
+| `055` | [broll-timelapse-hyperlapse-stabilizer](02_long_form_youtube/055_broll-timelapse-hyperlapse-stabilizer/SKILL.md) | long-form · B-roll | "Apply skill 055 with speed=8.0" |
+| `056` | [broll-product-showcase-spotlight](02_long_form_youtube/056_broll-product-showcase-spotlight/SKILL.md) | long-form · B-roll | "Apply skill 056 with x=0.5" |
+| `057` | [broll-split-triptych-3-panel](02_long_form_youtube/057_broll-split-triptych-3-panel/SKILL.md) | long-form · B-roll | "Apply skill 057 with clips=" |
+| `058` | [broll-film-strip-horizontal-scroll](02_long_form_youtube/058_broll-film-strip-horizontal-scroll/SKILL.md) | long-form · B-roll | "Apply skill 058 with clips=" |
+| `059` | [broll-zoom-blur-transition](02_long_form_youtube/059_broll-zoom-blur-transition/SKILL.md) | long-form · B-roll | "Apply skill 059 with at=" |
+| `060` | [broll-whip-pan-directional-blur](02_long_form_youtube/060_broll-whip-pan-directional-blur/SKILL.md) | long-form · B-roll | "Apply skill 060 with at=" |
+| | **C-roll graphics, data & citations** | | |
+| `061` | [croll-lower-third-clean-editorial](02_long_form_youtube/061_croll-lower-third-clean-editorial/SKILL.md) | long-form · C-roll | "Apply skill 061 with name=Sangram Deb" |
+| `062` | [croll-lower-third-glassmorphism](02_long_form_youtube/062_croll-lower-third-glassmorphism/SKILL.md) | long-form · C-roll | "Apply skill 062 with name=Sangram Deb" |
+| `063` | [croll-pubmed-study-citation-card](02_long_form_youtube/063_croll-pubmed-study-citation-card/SKILL.md) | long-form · C-roll | "Apply skill 063 with journal=J Strength Cond Res" |
+| `064` | [croll-article-highlighter-zoom](02_long_form_youtube/064_croll-article-highlighter-zoom/SKILL.md) | long-form · C-roll | "Apply skill 064 with image=" |
+| `065` | [croll-animated-bar-chart-comparison](02_long_form_youtube/065_croll-animated-bar-chart-comparison/SKILL.md) | long-form · C-roll | "Apply skill 065 with data=Chicken::31g|Paneer::18g|Eggs::13g|Dal::9g" |
+| `066` | [croll-animated-line-growth-curve](02_long_form_youtube/066_croll-animated-line-growth-curve/SKILL.md) | long-form · C-roll | "Apply skill 066 with data=W1::82|W4::80|W8::77|W12::74 kg" |
+| `067` | [croll-donut-macro-pie-chart](02_long_form_youtube/067_croll-donut-macro-pie-chart/SKILL.md) | long-form · C-roll | "Apply skill 067 with protein=40.0" |
+| `068` | [croll-versus-spec-table](02_long_form_youtube/068_croll-versus-spec-table/SKILL.md) | long-form · C-roll | "Apply skill 068 with a=Whey" |
+| `069` | [croll-bullet-checklist-reveal](02_long_form_youtube/069_croll-bullet-checklist-reveal/SKILL.md) | long-form · C-roll | "Apply skill 069 with items=Eat 1.6 g/kg protein|Train each muscle 2x/week|Sleep 7+ hours" |
+| `070` | [croll-persistent-chapter-progress-bar](02_long_form_youtube/070_croll-persistent-chapter-progress-bar/SKILL.md) | long-form · C-roll | "Apply skill 070 with chapters=" |
+| `071` | [croll-key-takeaway-summary-box](02_long_form_youtube/071_croll-key-takeaway-summary-box/SKILL.md) | long-form · C-roll | "Apply skill 071 with items=Protein timing matters less than total|Aim for 1.6 g/kg/day|Spread over 3-5 meals" |
+| `072` | [croll-quote-callout-frame](02_long_form_youtube/072_croll-quote-callout-frame/SKILL.md) | long-form · C-roll | "Apply skill 072 with quote=Discipline is choosing between what you want now and what you want most." |
+| `073` | [croll-hand-drawn-circle-arrow](02_long_form_youtube/073_croll-hand-drawn-circle-arrow/SKILL.md) | long-form · C-roll | "Apply skill 073 with target=0.5,0.5,0.2,0.15" |
+| `074` | [croll-countdown-timer-overlay](02_long_form_youtube/074_croll-countdown-timer-overlay/SKILL.md) | long-form · C-roll | "Apply skill 074 with seconds=30" |
+| `075` | [croll-subscribe-bell-reminder-sleek](02_long_form_youtube/075_croll-subscribe-bell-reminder-sleek/SKILL.md) | long-form · C-roll | "Apply skill 075 with at=" |
+| `076` | [croll-social-handle-corner-bug](02_long_form_youtube/076_croll-social-handle-corner-bug/SKILL.md) | long-form · C-roll | "Apply skill 076 with handle=@yourhandle" |
+| `077` | [croll-timeline-era-scrubber](02_long_form_youtube/077_croll-timeline-era-scrubber/SKILL.md) | long-form · C-roll | "Apply skill 077 with from_year=1990" |
+| `078` | [croll-end-screen-outro-layout](02_long_form_youtube/078_croll-end-screen-outro-layout/SKILL.md) | long-form · C-roll | "Apply skill 078 with dur=20.0" |
+| | **Long-form captions, titles & typography** | | |
+| `079` | [caption-youtube-clean-srt-generator](02_long_form_youtube/079_caption-youtube-clean-srt-generator/SKILL.md) | long-form · graphics | "Apply skill 079 with max_chars=42" |
+| `080` | [caption-youtube-burned-translucent-box](02_long_form_youtube/080_caption-youtube-burned-translucent-box/SKILL.md) | long-form · graphics | "Apply skill 080 with font=" |
+| `081` | [caption-bilingual-hinglish-dual-stack](02_long_form_youtube/081_caption-bilingual-hinglish-dual-stack/SKILL.md) | long-form · graphics | "Apply skill 081 with font=" |
+| `082` | [caption-speaker-color-coded](02_long_form_youtube/082_caption-speaker-color-coded/SKILL.md) | long-form · graphics | "Apply skill 082 with font=" |
+| `083` | [caption-keyword-bold-accent](02_long_form_youtube/083_caption-keyword-bold-accent/SKILL.md) | long-form · graphics | "Apply skill 083 with font=" |
+| `084` | [title-cinematic-full-screen-opener](02_long_form_youtube/084_title-cinematic-full-screen-opener/SKILL.md) | long-form · graphics | "Apply skill 084 with title=THE PROTEIN MYTH" |
+| `085` | [title-kinetic-stomp-opener](02_long_form_youtube/085_title-kinetic-stomp-opener/SKILL.md) | long-form · graphics | "Apply skill 085 with text=NO MORE FAKE GAINS" |
+| `086` | [title-location-time-stamp](02_long_form_youtube/086_title-location-time-stamp/SKILL.md) | long-form · graphics | "Apply skill 086 with text=HYDERABAD • 06:00 AM" |
+| `087` | [title-chapter-corner-tag](02_long_form_youtube/087_title-chapter-corner-tag/SKILL.md) | long-form · graphics | "Apply skill 087 with chapters=" |
+| `088` | [font-system-modern-editorial](02_long_form_youtube/088_font-system-modern-editorial/SKILL.md) | long-form · graphics | "Apply skill 088 with accent=" |
+| `089` | [font-system-automotive-tech](02_long_form_youtube/089_font-system-automotive-tech/SKILL.md) | long-form · graphics | "Apply skill 089 with accent=" |
+| `090` | [font-system-luxury-serif-contrast](02_long_form_youtube/090_font-system-luxury-serif-contrast/SKILL.md) | long-form · graphics | "Apply skill 090 with accent=" |
 
 ## Notes and limits
 - Sound effects are generated in code (no sample packs); drop your own `whoosh.wav`, `pop.wav`, etc. into a folder and pass `sfx_dir=` to use them instead.

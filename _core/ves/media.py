@@ -180,7 +180,7 @@ def composite(video, layers, out, pre_vf=None, af=None, out_size=None):
         for j, (gx, gy, gw, gh, gr) in enumerate(glass or []):
             gx, gy, gw, gh = int(gx), int(gy), int(gw) // 2 * 2, int(gh) // 2 * 2
             mpath = rounded_mask(gw, gh, int(gr), tmp_path(video, f'L{i:02d}_mask{j}.png'))
-            inputs.append(('-loop', '1', '-i', mpath)); midx = len(inputs)
+            inputs.append(('-loop', '1', '-framerate', str(fps), '-t', f"{info['duration'] + 1:.3f}", '-i', mpath)); midx = len(inputs)
             fc.append(f'{cur}split[g{i}_{j}a][g{i}_{j}b]')
             fc.append(f'[g{i}_{j}b]crop={gw}:{gh}:{gx}:{gy},boxblur={L.blur}:2,eq=brightness=0.03:saturation=1.15,format=rgba[g{i}_{j}c]')
             fc.append(f'[{midx}:v]format=gray,setpts=PTS-STARTPTS[g{i}_{j}m]')
@@ -254,6 +254,17 @@ def render_keep(video, keep, out, fade=0.008, resume=True):
     print('', file=sys.stderr)
     run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out])
     import shutil; shutil.rmtree(pieces, ignore_errors=True)
+    return out
+
+
+def concat_copy(files, out):
+    """Join clips that share codec settings (same encoder, size, fps) with a stream copy."""
+    lst = out + '.list.txt'
+    with open(lst, 'w') as L:
+        for f in files:
+            L.write(f"file '{os.path.abspath(f)}'\n")
+    run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out])
+    os.remove(lst)
     return out
 
 

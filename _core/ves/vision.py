@@ -5,6 +5,8 @@ Person mask: MediaPipe selfie segmenter (installed on first use), falls back to 
 """
 import math, os, sys
 os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
+os.environ.setdefault("GLOG_minloglevel", "2")
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 import numpy as np
 from .common import ensure_module, download, SkillError, clamp
 
@@ -112,10 +114,20 @@ class Segmenter:
                 opts = mpv.ImageSegmenterOptions(base_options=BaseOptions(model_asset_path=download(SEG, 'selfie_segmenter.tflite')),
                                                  output_confidence_masks=True)
                 self.seg = mpv.ImageSegmenter.create_from_options(opts)
+                import atexit
+                atexit.register(self._close)
             except Exception as e:
                 print(f'  MediaPipe segmenter unavailable ({e}); using face ellipse masks', file=sys.stderr)
         self.faces = None
         self.prev = None
+
+    def _close(self):
+        if self.seg is not None:
+            try:
+                self.seg.close()
+            except Exception:
+                pass
+            self.seg = None
 
     def mask(self, rgb, smooth=0.5):
         h, w = rgb.shape[:2]
@@ -155,6 +167,16 @@ class Pose:
         from mediapipe.tasks.python import vision as mpv, BaseOptions
         self.lm = mpv.PoseLandmarker.create_from_options(mpv.PoseLandmarkerOptions(
             base_options=BaseOptions(model_asset_path=download(POSE, 'pose_landmarker_lite.task'))))
+        import atexit
+        atexit.register(self.close)
+
+    def close(self):
+        if getattr(self, 'lm', None) is not None:
+            try:
+                self.lm.close()
+            except Exception:
+                pass
+            self.lm = None
 
     def points(self, rgb):
         r = self.lm.detect(self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))

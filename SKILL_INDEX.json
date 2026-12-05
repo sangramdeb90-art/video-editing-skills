@@ -1912,6 +1912,1784 @@
     "slider reveal"
    ],
    "summary": "Animated before/after comparison: a vertical wipe line with a handle sweeps across, revealing the AFTER clip/photo over the BEFORE, with labels."
+  },
+  "050": {
+   "id": "050",
+   "slug": "broll-gym-exercise-biomechanics-hud",
+   "name": "Broll Gym Exercise Biomechanics Hud",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 72,
+   "path": "02_long_form_youtube/050_broll-gym-exercise-biomechanics-hud",
+   "skill_md": "02_long_form_youtube/050_broll-gym-exercise-biomechanics-hud/SKILL.md",
+   "run": "python3 02_long_form_youtube/050_broll-gym-exercise-biomechanics-hud/scripts/run.py <video>",
+   "parameters": {
+    "joint": {
+     "default": "knee",
+     "help": "knee, hip, elbow, shoulder (r_ prefix = right side)"
+    },
+    "muscle": {
+     "default": "quads",
+     "help": "muscle to highlight (lats, quads, glutes, chest, biceps...) or \"\""
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start (s/word)"
+    },
+    "end": {
+     "default": "",
+     "help": "end (default whole clip)"
+    },
+    "color": {
+     "default": "#00E5FF",
+     "help": "HUD colour"
+    },
+    "min_vis": {
+     "default": 0.5,
+     "help": "hide the angle when the joint is less visible than this (0-1)"
+    },
+    "muscle_color": {
+     "default": "#FF3B30",
+     "help": "muscle glow"
+    }
+   },
+   "dependencies": [
+    "mediapipe"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "joint angle",
+    "form analysis",
+    "biomechanics",
+    "muscle highlight"
+   ],
+   "summary": "Sports-science HUD on exercise footage: tracks the body (MediaPipe pose), draws joint lines and a live joint-angle arc with the degree value, and glows the target muscle."
+  },
+  "051": {
+   "id": "051",
+   "slug": "broll-automotive-telemetry-hud",
+   "name": "Broll Automotive Telemetry Hud",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/051_broll-automotive-telemetry-hud",
+   "skill_md": "02_long_form_youtube/051_broll-automotive-telemetry-hud/SKILL.md",
+   "run": "python3 02_long_form_youtube/051_broll-automotive-telemetry-hud/scripts/run.py <video>",
+   "parameters": {
+    "stats": {
+     "default": "HP::320|Torque::420 Nm|0-100::4.8 s|Battery::77 kWh",
+     "help": "label::value pairs joined with |"
+    },
+    "speed": {
+     "default": 180,
+     "help": "speedometer needle target (km/h)"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length (s)"
+    },
+    "accent": {
+     "default": "#00E5FF",
+     "help": "accent colour"
+    },
+    "corner": {
+     "default": "bottom-left",
+     "help": "bottom-left or bottom-right"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "car stats",
+    "telemetry",
+    "horsepower overlay",
+    "speedometer"
+   ],
+   "summary": "Car spec HUD: a speedometer-style arc and stat tiles (HP, torque, 0-100 km/h, battery kWh) that count up over driving B-roll."
+  },
+  "052": {
+   "id": "052",
+   "slug": "broll-travel-map-route-animator",
+   "name": "Broll Travel Map Route Animator",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/052_broll-travel-map-route-animator",
+   "skill_md": "02_long_form_youtube/052_broll-travel-map-route-animator/SKILL.md",
+   "run": "python3 02_long_form_youtube/052_broll-travel-map-route-animator/scripts/run.py <video>",
+   "parameters": {
+    "from_city": {
+     "default": "HYDERABAD",
+     "help": "start label"
+    },
+    "to_city": {
+     "default": "GOA",
+     "help": "end label"
+    },
+    "map": {
+     "default": "",
+     "help": "map image (optional)"
+    },
+    "from_xy": {
+     "default": "0.30,0.40",
+     "help": "start point on the map (0-1, 0-1)"
+    },
+    "to_xy": {
+     "default": "0.62,0.66",
+     "help": "end point"
+    },
+    "start": {
+     "default": 0.5,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length (s)"
+    },
+    "color": {
+     "default": "#FFB020",
+     "help": "route colour"
+    },
+    "distance": {
+     "default": "",
+     "help": "optional label e.g. \"650 km\""
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "map route",
+    "travel map",
+    "route animation"
+   ],
+   "summary": "Animated travel route: a glowing curved line draws from city A to city B with a moving dot and labels, over your own map image (screenshot) or a clean dark built-in backdrop."
+  },
+  "053": {
+   "id": "053",
+   "slug": "broll-camera-viewfinder-rec-overlay",
+   "name": "Broll Camera Viewfinder Rec Overlay",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 82,
+   "path": "02_long_form_youtube/053_broll-camera-viewfinder-rec-overlay",
+   "skill_md": "02_long_form_youtube/053_broll-camera-viewfinder-rec-overlay/SKILL.md",
+   "run": "python3 02_long_form_youtube/053_broll-camera-viewfinder-rec-overlay/scripts/run.py <video>",
+   "parameters": {
+    "start": {
+     "default": 0.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length (s)"
+    },
+    "focal": {
+     "default": "24mm",
+     "help": "focal length label"
+    },
+    "iso": {
+     "default": "ISO 800",
+     "help": "ISO label"
+    },
+    "shutter": {
+     "default": "1/50",
+     "help": "shutter label"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "help": "HUD colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "viewfinder",
+    "rec overlay",
+    "camera hud",
+    "camcorder"
+   ],
+   "summary": "Camera viewfinder look: blinking REC dot, running timecode, focal length, ISO, shutter, battery, corner brackets and a centre cross."
+  },
+  "054": {
+   "id": "054",
+   "slug": "broll-ambient-foley-bed-mixer",
+   "name": "Broll Ambient Foley Bed Mixer",
+   "category": "long-form",
+   "roll_type": "audio",
+   "stage": 88,
+   "path": "02_long_form_youtube/054_broll-ambient-foley-bed-mixer",
+   "skill_md": "02_long_form_youtube/054_broll-ambient-foley-bed-mixer/SKILL.md",
+   "run": "python3 02_long_form_youtube/054_broll-ambient-foley-bed-mixer/scripts/run.py <video>",
+   "parameters": {
+    "kind": {
+     "default": "gym",
+     "help": "gym, city, wind, nature, or a path to an audio file"
+    },
+    "level_db": {
+     "default": -28.0,
+     "help": "bed level"
+    },
+    "windows": {
+     "default": "",
+     "help": "start-end pairs like 12-20|45-60 (default whole video)"
+    },
+    "fade": {
+     "default": 0.8,
+     "help": "fade (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "ambience",
+    "foley",
+    "room tone",
+    "background sound"
+   ],
+   "summary": "Layers a quiet ambience bed under B-roll (gym clanks, city traffic, wind, nature) from your own file or generated in code, faded in/out per section."
+  },
+  "055": {
+   "id": "055",
+   "slug": "broll-timelapse-hyperlapse-stabilizer",
+   "name": "Broll Timelapse Hyperlapse Stabilizer",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 59,
+   "path": "02_long_form_youtube/055_broll-timelapse-hyperlapse-stabilizer",
+   "skill_md": "02_long_form_youtube/055_broll-timelapse-hyperlapse-stabilizer/SKILL.md",
+   "run": "python3 02_long_form_youtube/055_broll-timelapse-hyperlapse-stabilizer/scripts/run.py <video>",
+   "parameters": {
+    "speed": {
+     "default": 8.0,
+     "help": "speed-up factor"
+    },
+    "smooth": {
+     "default": 40,
+     "help": "stabiliser smoothing"
+    },
+    "deflicker": {
+     "default": true,
+     "help": "remove brightness flicker"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "hyperlapse",
+    "timelapse",
+    "speed up smooth"
+   ],
+   "summary": "Turns long walking/driving clips into smooth hyperlapses: speeds up (x4-x20), heavily stabilises and removes exposure flicker."
+  },
+  "056": {
+   "id": "056",
+   "slug": "broll-product-showcase-spotlight",
+   "name": "Broll Product Showcase Spotlight",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 56,
+   "path": "02_long_form_youtube/056_broll-product-showcase-spotlight",
+   "skill_md": "02_long_form_youtube/056_broll-product-showcase-spotlight/SKILL.md",
+   "run": "python3 02_long_form_youtube/056_broll-product-showcase-spotlight/scripts/run.py <video>",
+   "parameters": {
+    "x": {
+     "default": 0.5,
+     "help": "product centre x (0-1)"
+    },
+    "y": {
+     "default": 0.5,
+     "help": "product centre y (0-1)"
+    },
+    "darken": {
+     "default": 0.55,
+     "help": "edge darkening 0-1"
+    },
+    "push": {
+     "default": 1.06,
+     "help": "slow push-in scale (1 = none)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start (s/word)"
+    },
+    "end": {
+     "default": "",
+     "help": "end"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "product shot",
+    "spotlight product",
+    "hero product"
+   ],
+   "summary": "Product hero look: darkens the edges, sharpens and slightly brightens the centre product (supplement tub, gadget, car badge), with a gentle push-in."
+  },
+  "057": {
+   "id": "057",
+   "slug": "broll-split-triptych-3-panel",
+   "name": "Broll Split Triptych 3 Panel",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 70,
+   "path": "02_long_form_youtube/057_broll-split-triptych-3-panel",
+   "skill_md": "02_long_form_youtube/057_broll-split-triptych-3-panel/SKILL.md",
+   "run": "python3 02_long_form_youtube/057_broll-split-triptych-3-panel/scripts/run.py <video>",
+   "parameters": {
+    "clips": {
+     "default": "",
+     "help": "three clips with | (this video fills missing slots)"
+    },
+    "gap": {
+     "default": 12,
+     "help": "gap px"
+    },
+    "bg": {
+     "default": "#0E0E12",
+     "help": "background colour"
+    },
+    "stagger": {
+     "default": 0.25,
+     "help": "delay between panels (s)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "triptych",
+    "three panel",
+    "3 split"
+   ],
+   "summary": "Three vertical B-roll panels side by side inside the 16:9 frame, popping in one after another: shows three angles or three examples at once."
+  },
+  "058": {
+   "id": "058",
+   "slug": "broll-film-strip-horizontal-scroll",
+   "name": "Broll Film Strip Horizontal Scroll",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 70,
+   "path": "02_long_form_youtube/058_broll-film-strip-horizontal-scroll",
+   "skill_md": "02_long_form_youtube/058_broll-film-strip-horizontal-scroll/SKILL.md",
+   "run": "python3 02_long_form_youtube/058_broll-film-strip-horizontal-scroll/scripts/run.py <video>",
+   "parameters": {
+    "clips": {
+     "default": "",
+     "help": "clips/images with | (3-8)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 5.0,
+     "help": "length (s)"
+    },
+    "speed": {
+     "default": 0.18,
+     "help": "scroll speed (screens per second)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "film strip",
+    "film reel",
+    "scrolling clips"
+   ],
+   "summary": "Several B-roll clips play inside the frames of a film strip (sprocket holes and all) that scrolls smoothly sideways."
+  },
+  "059": {
+   "id": "059",
+   "slug": "broll-zoom-blur-transition",
+   "name": "Broll Zoom Blur Transition",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 68,
+   "path": "02_long_form_youtube/059_broll-zoom-blur-transition",
+   "skill_md": "02_long_form_youtube/059_broll-zoom-blur-transition/SKILL.md",
+   "run": "python3 02_long_form_youtube/059_broll-zoom-blur-transition/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "cut times joined with | (default: detected scene cuts)"
+    },
+    "dur": {
+     "default": 0.35,
+     "help": "transition length (s)"
+    },
+    "strength": {
+     "default": 0.35,
+     "help": "blur/zoom amount"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "zoom transition",
+    "zoom blur",
+    "punch transition"
+   ],
+   "summary": "Directional zoom-blur transition at a cut: the outgoing shot rushes into the centre with radial blur and the incoming shot lands out of it."
+  },
+  "060": {
+   "id": "060",
+   "slug": "broll-whip-pan-directional-blur",
+   "name": "Broll Whip Pan Directional Blur",
+   "category": "long-form",
+   "roll_type": "B-roll",
+   "stage": 68,
+   "path": "02_long_form_youtube/060_broll-whip-pan-directional-blur",
+   "skill_md": "02_long_form_youtube/060_broll-whip-pan-directional-blur/SKILL.md",
+   "run": "python3 02_long_form_youtube/060_broll-whip-pan-directional-blur/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "cut times joined with | (default: detected scene cuts)"
+    },
+    "dur": {
+     "default": 0.3,
+     "help": "transition length (s)"
+    },
+    "direction": {
+     "default": "left",
+     "help": "left or right"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "whip pan",
+    "swish transition",
+    "fast pan"
+   ],
+   "summary": "Whip-pan transition: both sides of the cut slide fast sideways with heavy horizontal motion blur, like a fast camera swing."
+  },
+  "061": {
+   "id": "061",
+   "slug": "croll-lower-third-clean-editorial",
+   "name": "Croll Lower Third Clean Editorial",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/061_croll-lower-third-clean-editorial",
+   "skill_md": "02_long_form_youtube/061_croll-lower-third-clean-editorial/SKILL.md",
+   "run": "python3 02_long_form_youtube/061_croll-lower-third-clean-editorial/scripts/run.py <video>",
+   "parameters": {
+    "name": {
+     "default": "Sangram Deb",
+     "help": "name line"
+    },
+    "title": {
+     "default": "Fitness Coach · 8 yrs",
+     "help": "credential line"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 5.0,
+     "help": "length (s)"
+    },
+    "accent": {
+     "default": "",
+     "help": "accent colour (default theme / yellow)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "lower third",
+    "name title",
+    "introduce guest"
+   ],
+   "summary": "Minimal editorial lower third: a thin accent bar, name in bold and credential underneath, sliding in and out cleanly."
+  },
+  "062": {
+   "id": "062",
+   "slug": "croll-lower-third-glassmorphism",
+   "name": "Croll Lower Third Glassmorphism",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/062_croll-lower-third-glassmorphism",
+   "skill_md": "02_long_form_youtube/062_croll-lower-third-glassmorphism/SKILL.md",
+   "run": "python3 02_long_form_youtube/062_croll-lower-third-glassmorphism/scripts/run.py <video>",
+   "parameters": {
+    "name": {
+     "default": "Sangram Deb",
+     "help": "name line"
+    },
+    "title": {
+     "default": "Fitness Coach · 8 yrs",
+     "help": "credential line"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 5.0,
+     "help": "length (s)"
+    },
+    "accent": {
+     "default": "",
+     "help": "accent colour (default theme / yellow)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "glass lower third",
+    "frosted name card"
+   ],
+   "summary": "Frosted-glass lower third: the video behind is blurred inside a translucent rounded card with an accent edge, name and credential."
+  },
+  "063": {
+   "id": "063",
+   "slug": "croll-pubmed-study-citation-card",
+   "name": "Croll Pubmed Study Citation Card",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/063_croll-pubmed-study-citation-card",
+   "skill_md": "02_long_form_youtube/063_croll-pubmed-study-citation-card/SKILL.md",
+   "run": "python3 02_long_form_youtube/063_croll-pubmed-study-citation-card/scripts/run.py <video>",
+   "parameters": {
+    "journal": {
+     "default": "J Strength Cond Res",
+     "help": "journal"
+    },
+    "year": {
+     "default": "2023",
+     "help": "year"
+    },
+    "authors": {
+     "default": "Smith et al.",
+     "help": "authors"
+    },
+    "title": {
+     "default": "Effects of protein timing on muscle hypertrophy",
+     "help": "paper title"
+    },
+    "finding": {
+     "default": "No significant difference when daily protein is matched",
+     "help": "key finding (highlighted)"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length (s)"
+    },
+    "side": {
+     "default": "right",
+     "help": "left or right"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "cite study",
+    "research card",
+    "pubmed",
+    "show the study"
+   ],
+   "summary": "Animated research citation: a paper card slides in with journal, year, authors, title, and the key finding highlighted with a marker sweep, so claims are visibly backed by science."
+  },
+  "064": {
+   "id": "064",
+   "slug": "croll-article-highlighter-zoom",
+   "name": "Croll Article Highlighter Zoom",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/064_croll-article-highlighter-zoom",
+   "skill_md": "02_long_form_youtube/064_croll-article-highlighter-zoom/SKILL.md",
+   "run": "python3 02_long_form_youtube/064_croll-article-highlighter-zoom/scripts/run.py <video>",
+   "parameters": {
+    "image": {
+     "default": "",
+     "help": "screenshot (required)"
+    },
+    "line": {
+     "default": "0.42,0.47",
+     "help": "the line to highlight: top,bottom as fractions of the image height"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 5.0,
+     "help": "length (s)"
+    },
+    "color": {
+     "default": "#FFE600",
+     "help": "marker colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "article zoom",
+    "highlight text",
+    "show the article"
+   ],
+   "summary": "Shows a screenshot of an article/PDF tilting in in 3D, then zooms toward the important line while a yellow marker sweeps across it."
+  },
+  "065": {
+   "id": "065",
+   "slug": "croll-animated-bar-chart-comparison",
+   "name": "Croll Animated Bar Chart Comparison",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/065_croll-animated-bar-chart-comparison",
+   "skill_md": "02_long_form_youtube/065_croll-animated-bar-chart-comparison/SKILL.md",
+   "run": "python3 02_long_form_youtube/065_croll-animated-bar-chart-comparison/scripts/run.py <video>",
+   "parameters": {
+    "data": {
+     "default": "Chicken::31g|Paneer::18g|Eggs::13g|Dal::9g",
+     "help": "label::value pairs joined with |"
+    },
+    "title": {
+     "default": "Protein per 100 g",
+     "help": "card title"
+    },
+    "unit": {
+     "default": "",
+     "help": "unit appended to values"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length (s)"
+    },
+    "side": {
+     "default": "right",
+     "help": "left, right or center"
+    },
+    "color": {
+     "default": "",
+     "help": "winner colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "bar chart",
+    "compare numbers",
+    "graph comparison"
+   ],
+   "summary": "Animated bar chart on a frosted card: bars spring up one by one, values count up, the winner glows in the accent colour."
+  },
+  "066": {
+   "id": "066",
+   "slug": "croll-animated-line-growth-curve",
+   "name": "Croll Animated Line Growth Curve",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/066_croll-animated-line-growth-curve",
+   "skill_md": "02_long_form_youtube/066_croll-animated-line-growth-curve/SKILL.md",
+   "run": "python3 02_long_form_youtube/066_croll-animated-line-growth-curve/scripts/run.py <video>",
+   "parameters": {
+    "data": {
+     "default": "W1::82|W4::80|W8::77|W12::74 kg",
+     "help": "label::value points joined with |"
+    },
+    "title": {
+     "default": "Bodyweight",
+     "help": "card title"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length"
+    },
+    "side": {
+     "default": "right",
+     "help": "left, right or center"
+    },
+    "color": {
+     "default": "",
+     "help": "line colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "line graph",
+    "growth curve",
+    "progress chart"
+   ],
+   "summary": "A glowing line graph draws itself across a frosted card with a filled area and a counting end value: progress over time."
+  },
+  "067": {
+   "id": "067",
+   "slug": "croll-donut-macro-pie-chart",
+   "name": "Croll Donut Macro Pie Chart",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/067_croll-donut-macro-pie-chart",
+   "skill_md": "02_long_form_youtube/067_croll-donut-macro-pie-chart/SKILL.md",
+   "run": "python3 02_long_form_youtube/067_croll-donut-macro-pie-chart/scripts/run.py <video>",
+   "parameters": {
+    "protein": {
+     "default": 40.0,
+     "help": "grams"
+    },
+    "carbs": {
+     "default": 55.0,
+     "help": "grams"
+    },
+    "fats": {
+     "default": 15.0,
+     "help": "grams"
+    },
+    "title": {
+     "default": "Post-workout meal",
+     "help": "title"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length"
+    },
+    "side": {
+     "default": "right",
+     "help": "left/right/center"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "macros",
+    "donut chart",
+    "pie chart",
+    "calories breakdown"
+   ],
+   "summary": "Animated macro donut: Protein / Carbs / Fats segments sweep in around a ring with grams and %, total kcal counting up in the middle."
+  },
+  "068": {
+   "id": "068",
+   "slug": "croll-versus-spec-table",
+   "name": "Croll Versus Spec Table",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/068_croll-versus-spec-table",
+   "skill_md": "02_long_form_youtube/068_croll-versus-spec-table/SKILL.md",
+   "run": "python3 02_long_form_youtube/068_croll-versus-spec-table/scripts/run.py <video>",
+   "parameters": {
+    "a": {
+     "default": "Whey",
+     "help": "column A name"
+    },
+    "b": {
+     "default": "Plant",
+     "help": "column B name"
+    },
+    "rows": {
+     "default": "Protein/scoop::24g::21g::a|Digestion::Okay::Great::b|Price/kg::₹2,400::₹2,900::a",
+     "help": "label::A::B::winner(a|b|-) joined with |"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 7.0,
+     "help": "length"
+    },
+    "title": {
+     "default": "",
+     "help": "optional title"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "versus",
+    "comparison table",
+    "spec sheet",
+    "vs"
+   ],
+   "summary": "Animated two-column comparison table: rows reveal one by one with values for A and B and a green tick on the winner of each row."
+  },
+  "069": {
+   "id": "069",
+   "slug": "croll-bullet-checklist-reveal",
+   "name": "Croll Bullet Checklist Reveal",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/069_croll-bullet-checklist-reveal",
+   "skill_md": "02_long_form_youtube/069_croll-bullet-checklist-reveal/SKILL.md",
+   "run": "python3 02_long_form_youtube/069_croll-bullet-checklist-reveal/scripts/run.py <video>",
+   "parameters": {
+    "items": {
+     "default": "Eat 1.6 g/kg protein|Train each muscle 2x/week|Sleep 7+ hours",
+     "help": "points joined with |"
+    },
+    "at": {
+     "default": "",
+     "help": "times or word:xyz per point (default: spread evenly)"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 8.0,
+     "help": "length"
+    },
+    "title": {
+     "default": "",
+     "help": "optional title"
+    },
+    "side": {
+     "default": "left",
+     "help": "left or right"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "checklist",
+    "bullet points",
+    "list on screen",
+    "numbered points"
+   ],
+   "summary": "Numbered points pop in one by one exactly when you say them (word-timed), with a tick when each is done."
+  },
+  "070": {
+   "id": "070",
+   "slug": "croll-persistent-chapter-progress-bar",
+   "name": "Croll Persistent Chapter Progress Bar",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 83,
+   "path": "02_long_form_youtube/070_croll-persistent-chapter-progress-bar",
+   "skill_md": "02_long_form_youtube/070_croll-persistent-chapter-progress-bar/SKILL.md",
+   "run": "python3 02_long_form_youtube/070_croll-persistent-chapter-progress-bar/scripts/run.py <video>",
+   "parameters": {
+    "chapters": {
+     "default": "",
+     "help": "chapters.json or \"0:Intro|74:Grip|...\" (default <work>/chapters.json)"
+    },
+    "position": {
+     "default": "top",
+     "help": "top or bottom"
+    },
+    "color": {
+     "default": "",
+     "help": "fill colour"
+    },
+    "label": {
+     "default": true,
+     "help": "show current chapter name"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "progress bar",
+    "chapter bar",
+    "timeline bar"
+   ],
+   "summary": "A sleek progress bar along the top or bottom for the whole video, split into chapter segments, filling as the video plays with the current chapter name shown."
+  },
+  "071": {
+   "id": "071",
+   "slug": "croll-key-takeaway-summary-box",
+   "name": "Croll Key Takeaway Summary Box",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/071_croll-key-takeaway-summary-box",
+   "skill_md": "02_long_form_youtube/071_croll-key-takeaway-summary-box/SKILL.md",
+   "run": "python3 02_long_form_youtube/071_croll-key-takeaway-summary-box/scripts/run.py <video>",
+   "parameters": {
+    "items": {
+     "default": "Protein timing matters less than total|Aim for 1.6 g/kg/day|Spread over 3-5 meals",
+     "help": "bullets with |"
+    },
+    "title": {
+     "default": "KEY TAKEAWAYS",
+     "help": "title"
+    },
+    "start": {
+     "default": "",
+     "help": "start (default: 8 s before the end)"
+    },
+    "dur": {
+     "default": 7.0,
+     "help": "length"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "summary card",
+    "key takeaways",
+    "recap box"
+   ],
+   "summary": "Frosted-glass \"Key takeaways\" card at the end of a chapter: title + 2-4 bullets fading in one after another."
+  },
+  "072": {
+   "id": "072",
+   "slug": "croll-quote-callout-frame",
+   "name": "Croll Quote Callout Frame",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/072_croll-quote-callout-frame",
+   "skill_md": "02_long_form_youtube/072_croll-quote-callout-frame/SKILL.md",
+   "run": "python3 02_long_form_youtube/072_croll-quote-callout-frame/scripts/run.py <video>",
+   "parameters": {
+    "quote": {
+     "default": "Discipline is choosing between what you want now and what you want most.",
+     "help": "the quote"
+    },
+    "by": {
+     "default": "— Abraham Lincoln (attributed)",
+     "help": "attribution"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 6.0,
+     "help": "length"
+    },
+    "accent": {
+     "default": "",
+     "help": "quote-mark colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "quote card",
+    "quote on screen",
+    "callout quote"
+   ],
+   "summary": "Stylised quote card: oversized quotation marks, the quote in an elegant serif typed in phrase by phrase, and the attribution."
+  },
+  "073": {
+   "id": "073",
+   "slug": "croll-hand-drawn-circle-arrow",
+   "name": "Croll Hand Drawn Circle Arrow",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 81,
+   "path": "02_long_form_youtube/073_croll-hand-drawn-circle-arrow",
+   "skill_md": "02_long_form_youtube/073_croll-hand-drawn-circle-arrow/SKILL.md",
+   "run": "python3 02_long_form_youtube/073_croll-hand-drawn-circle-arrow/scripts/run.py <video>",
+   "parameters": {
+    "target": {
+     "default": "0.5,0.5,0.2,0.15",
+     "help": "area to circle: x,y,w,h as fractions (x,y = centre)"
+    },
+    "mode": {
+     "default": "both",
+     "help": "circle, arrow or both"
+    },
+    "color": {
+     "default": "#FF3B30",
+     "help": "marker colour"
+    },
+    "label": {
+     "default": "",
+     "help": "small label near the arrow tail"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 3.5,
+     "help": "length"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "circle it",
+    "draw arrow",
+    "point at",
+    "hand drawn circle"
+   ],
+   "summary": "Marker doodle that draws itself: a rough circle around a detail and/or an arrow pointing at it, in red or yellow, with an optional label."
+  },
+  "074": {
+   "id": "074",
+   "slug": "croll-countdown-timer-overlay",
+   "name": "Croll Countdown Timer Overlay",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 82,
+   "path": "02_long_form_youtube/074_croll-countdown-timer-overlay",
+   "skill_md": "02_long_form_youtube/074_croll-countdown-timer-overlay/SKILL.md",
+   "run": "python3 02_long_form_youtube/074_croll-countdown-timer-overlay/scripts/run.py <video>",
+   "parameters": {
+    "seconds": {
+     "default": 30,
+     "help": "countdown length"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "corner": {
+     "default": "top-right",
+     "help": "top-right, top-left, center"
+    },
+    "label": {
+     "default": "REST",
+     "help": "label under the digits"
+    },
+    "chime": {
+     "default": true,
+     "help": "soft ding at zero"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "countdown",
+    "rest timer",
+    "timer overlay"
+   ],
+   "summary": "Clean digital countdown (e.g"
+  },
+  "075": {
+   "id": "075",
+   "slug": "croll-subscribe-bell-reminder-sleek",
+   "name": "Croll Subscribe Bell Reminder Sleek",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 82,
+   "path": "02_long_form_youtube/075_croll-subscribe-bell-reminder-sleek",
+   "skill_md": "02_long_form_youtube/075_croll-subscribe-bell-reminder-sleek/SKILL.md",
+   "run": "python3 02_long_form_youtube/075_croll-subscribe-bell-reminder-sleek/scripts/run.py <video>",
+   "parameters": {
+    "at": {
+     "default": "",
+     "help": "time or word (default: first time you say \"subscribe\")"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length"
+    },
+    "color": {
+     "default": "#FF0033",
+     "help": "button colour"
+    },
+    "corner": {
+     "default": "bottom-right",
+     "help": "bottom-right or bottom-left"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "video",
+   "trigger_keywords": [
+    "subscribe animation",
+    "subscribe button",
+    "bell icon"
+   ],
+   "summary": "Small corner pill with a ringing bell and a \"Subscribe\" button that flips to \"Subscribed\" exactly when you say \"subscribe\"."
+  },
+  "076": {
+   "id": "076",
+   "slug": "croll-social-handle-corner-bug",
+   "name": "Croll Social Handle Corner Bug",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 84,
+   "path": "02_long_form_youtube/076_croll-social-handle-corner-bug",
+   "skill_md": "02_long_form_youtube/076_croll-social-handle-corner-bug/SKILL.md",
+   "run": "python3 02_long_form_youtube/076_croll-social-handle-corner-bug/scripts/run.py <video>",
+   "parameters": {
+    "handle": {
+     "default": "@yourhandle",
+     "help": "your handle"
+    },
+    "corner": {
+     "default": "top-right",
+     "help": "top-right, top-left, bottom-right, bottom-left"
+    },
+    "opacity": {
+     "default": 0.6,
+     "help": "0-1"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "end": {
+     "default": "",
+     "help": "end (default: end of video)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "watermark",
+    "handle",
+    "corner bug",
+    "logo"
+   ],
+   "summary": "Subtle translucent @handle pill in a corner for the whole video (or a window), so clips stay credited when reshared."
+  },
+  "077": {
+   "id": "077",
+   "slug": "croll-timeline-era-scrubber",
+   "name": "Croll Timeline Era Scrubber",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 80,
+   "path": "02_long_form_youtube/077_croll-timeline-era-scrubber",
+   "skill_md": "02_long_form_youtube/077_croll-timeline-era-scrubber/SKILL.md",
+   "run": "python3 02_long_form_youtube/077_croll-timeline-era-scrubber/scripts/run.py <video>",
+   "parameters": {
+    "from_year": {
+     "default": 1990,
+     "help": "start year"
+    },
+    "to_year": {
+     "default": 2026,
+     "help": "end year"
+    },
+    "events": {
+     "default": "1990::Dial-up|2007::iPhone|2016::Jio|2026::Today",
+     "help": "year::label joined with |"
+    },
+    "start": {
+     "default": 1.0,
+     "help": "start"
+    },
+    "dur": {
+     "default": 7.0,
+     "help": "length"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "timeline",
+    "years slider",
+    "history timeline"
+   ],
+   "summary": "Horizontal timeline from one year to another (e.g"
+  },
+  "078": {
+   "id": "078",
+   "slug": "croll-end-screen-outro-layout",
+   "name": "Croll End Screen Outro Layout",
+   "category": "long-form",
+   "roll_type": "C-roll",
+   "stage": 84,
+   "path": "02_long_form_youtube/078_croll-end-screen-outro-layout",
+   "skill_md": "02_long_form_youtube/078_croll-end-screen-outro-layout/SKILL.md",
+   "run": "python3 02_long_form_youtube/078_croll-end-screen-outro-layout/scripts/run.py <video>",
+   "parameters": {
+    "dur": {
+     "default": 20.0,
+     "help": "length (YouTube max 20 s)"
+    },
+    "title": {
+     "default": "WATCH NEXT",
+     "help": "heading"
+    },
+    "next_img": {
+     "default": "",
+     "help": "thumbnail for the next video slot (optional)"
+    },
+    "playlist_img": {
+     "default": "",
+     "help": "thumbnail for the playlist slot (optional)"
+    },
+    "accent": {
+     "default": "",
+     "help": "accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "end screen",
+    "outro",
+    "watch next"
+   ],
+   "summary": "YouTube end-screen layout for the last 20 s: the video blurs behind a title, two video slots (Next Video, Playlist) and a subscribe circle, placed where YouTube's end-screen elements go, so you can drop the real elements on top in YouTube Studio."
+  },
+  "079": {
+   "id": "079",
+   "slug": "caption-youtube-clean-srt-generator",
+   "name": "Caption Youtube Clean Srt Generator",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 86,
+   "path": "02_long_form_youtube/079_caption-youtube-clean-srt-generator",
+   "skill_md": "02_long_form_youtube/079_caption-youtube-clean-srt-generator/SKILL.md",
+   "run": "python3 02_long_form_youtube/079_caption-youtube-clean-srt-generator/scripts/run.py <video>",
+   "parameters": {
+    "max_chars": {
+     "default": 42,
+     "help": "characters per line"
+    },
+    "lines": {
+     "default": 2,
+     "help": "lines per cue"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "file",
+   "trigger_keywords": [
+    "srt",
+    "subtitle file",
+    "closed captions",
+    "vtt"
+   ],
+   "summary": "Standard closed-caption files (.srt + .vtt): readable 2-line cues, max ~42 characters per line, never overlapping, timed to speech."
+  },
+  "080": {
+   "id": "080",
+   "slug": "caption-youtube-burned-translucent-box",
+   "name": "Caption Youtube Burned Translucent Box",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 85,
+   "path": "02_long_form_youtube/080_caption-youtube-burned-translucent-box",
+   "skill_md": "02_long_form_youtube/080_caption-youtube-burned-translucent-box/SKILL.md",
+   "run": "python3 02_long_form_youtube/080_caption-youtube-burned-translucent-box/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default: theme / Inter Bold; Poppins for Devanagari)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": 92.0,
+     "help": "caption baseline, % from the top"
+    },
+    "box_alpha": {
+     "default": 0.6,
+     "help": "box darkness 0-1"
+    },
+    "radius": {
+     "default": 14,
+     "help": "box corner radius px"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "burn captions",
+    "subtitles with box",
+    "captions with background"
+   ],
+   "summary": "Burned-in captions in clean white text inside a ~60% dark rounded box, bottom centre: readable on any background."
+  },
+  "081": {
+   "id": "081",
+   "slug": "caption-bilingual-hinglish-dual-stack",
+   "name": "Caption Bilingual Hinglish Dual Stack",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 85,
+   "path": "02_long_form_youtube/081_caption-bilingual-hinglish-dual-stack",
+   "skill_md": "02_long_form_youtube/081_caption-bilingual-hinglish-dual-stack/SKILL.md",
+   "run": "python3 02_long_form_youtube/081_caption-bilingual-hinglish-dual-stack/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default: theme / Inter Bold; Poppins for Devanagari)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": 92.0,
+     "help": "caption baseline, % from the top"
+    },
+    "cues": {
+     "default": "",
+     "help": "cues.json [{s,e,top,bottom}] with translations (optional)"
+    },
+    "color2": {
+     "default": "#FFE08A",
+     "help": "bottom line colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "bilingual captions",
+    "english and hindi subtitles",
+    "dual subtitles"
+   ],
+   "summary": "Two stacked caption lines: top line (English, or Roman Hinglish) and bottom line (Hindi Devanagari / Hinglish) in a second colour"
+  },
+  "082": {
+   "id": "082",
+   "slug": "caption-speaker-color-coded",
+   "name": "Caption Speaker Color Coded",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 85,
+   "path": "02_long_form_youtube/082_caption-speaker-color-coded",
+   "skill_md": "02_long_form_youtube/082_caption-speaker-color-coded/SKILL.md",
+   "run": "python3 02_long_form_youtube/082_caption-speaker-color-coded/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default: theme / Inter Bold; Poppins for Devanagari)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": 92.0,
+     "help": "caption baseline, % from the top"
+    },
+    "colors": {
+     "default": "#FFFFFF|#FFE08A|#9FD8FF|#B8F5C8",
+     "help": "colours per speaker with |"
+    },
+    "names": {
+     "default": "",
+     "help": "names per speaker with | (optional prefix)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "speaker colors",
+    "podcast captions",
+    "who is talking captions"
+   ],
+   "summary": "Each speaker's captions in their own subtle colour (and optional name prefix), from the speaker labels of skill 012."
+  },
+  "083": {
+   "id": "083",
+   "slug": "caption-keyword-bold-accent",
+   "name": "Caption Keyword Bold Accent",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 85,
+   "path": "02_long_form_youtube/083_caption-keyword-bold-accent",
+   "skill_md": "02_long_form_youtube/083_caption-keyword-bold-accent/SKILL.md",
+   "run": "python3 02_long_form_youtube/083_caption-keyword-bold-accent/scripts/run.py <video>",
+   "parameters": {
+    "font": {
+     "default": "",
+     "help": "font (default: theme / Inter Bold; Poppins for Devanagari)"
+    },
+    "size": {
+     "default": 1.0,
+     "help": "text size multiplier"
+    },
+    "y": {
+     "default": 92.0,
+     "help": "caption baseline, % from the top"
+    },
+    "hl": {
+     "default": "#FFD23F",
+     "help": "accent colour"
+    },
+    "keywords": {
+     "default": "",
+     "help": "extra keywords to always highlight, comma-separated"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "required",
+   "output": "video",
+   "trigger_keywords": [
+    "highlight keywords",
+    "accent captions",
+    "colour numbers in captions"
+   ],
+   "summary": "Clean captions where key numbers and nouns are coloured in your accent (auto-picked: numbers, your keywords, else the longest word)."
+  },
+  "084": {
+   "id": "084",
+   "slug": "title-cinematic-full-screen-opener",
+   "name": "Title Cinematic Full Screen Opener",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 84,
+   "path": "02_long_form_youtube/084_title-cinematic-full-screen-opener",
+   "skill_md": "02_long_form_youtube/084_title-cinematic-full-screen-opener/SKILL.md",
+   "run": "python3 02_long_form_youtube/084_title-cinematic-full-screen-opener/scripts/run.py <video>",
+   "parameters": {
+    "title": {
+     "default": "THE PROTEIN MYTH",
+     "help": "title"
+    },
+    "subtitle": {
+     "default": "What 20 studies actually say",
+     "help": "subtitle (\"\" = none)"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start (s/word)"
+    },
+    "dur": {
+     "default": 4.0,
+     "help": "length"
+    },
+    "font": {
+     "default": "",
+     "help": "title font (default theme / Montserrat)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "cinematic title",
+    "intro title",
+    "opening title"
+   ],
+   "summary": "Cinematic opener: the footage blurs and darkens while a wide-tracked uppercase title breathes in (letter spacing tightening), with a thin rule and a subtitle."
+  },
+  "085": {
+   "id": "085",
+   "slug": "title-kinetic-stomp-opener",
+   "name": "Title Kinetic Stomp Opener",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 84,
+   "path": "02_long_form_youtube/085_title-kinetic-stomp-opener",
+   "skill_md": "02_long_form_youtube/085_title-kinetic-stomp-opener/SKILL.md",
+   "run": "python3 02_long_form_youtube/085_title-kinetic-stomp-opener/scripts/run.py <video>",
+   "parameters": {
+    "text": {
+     "default": "NO MORE FAKE GAINS",
+     "help": "words of the title"
+    },
+    "start": {
+     "default": 0.0,
+     "help": "start"
+    },
+    "music": {
+     "default": "",
+     "help": "music to sync stomps to (optional)"
+    },
+    "interval": {
+     "default": 0.35,
+     "help": "seconds between words if no music"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "help": "text colour"
+    },
+    "accent": {
+     "default": "#FF3B30",
+     "help": "last word colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "stomp title",
+    "kinetic intro",
+    "beat synced title"
+   ],
+   "summary": "Bold word-by-word intro title: each word slams onto the screen on a beat (from the music, or every ~0.35 s) with a scale stomp and camera shake."
+  },
+  "086": {
+   "id": "086",
+   "slug": "title-location-time-stamp",
+   "name": "Title Location Time Stamp",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 82,
+   "path": "02_long_form_youtube/086_title-location-time-stamp",
+   "skill_md": "02_long_form_youtube/086_title-location-time-stamp/SKILL.md",
+   "run": "python3 02_long_form_youtube/086_title-location-time-stamp/scripts/run.py <video>",
+   "parameters": {
+    "text": {
+     "default": "HYDERABAD • 06:00 AM",
+     "help": "stamp text"
+    },
+    "start": {
+     "default": 0.5,
+     "help": "start"
+    },
+    "dur": {
+     "default": 3.5,
+     "help": "length"
+    },
+    "corner": {
+     "default": "bottom-left",
+     "help": "bottom-left or top-left"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "location stamp",
+    "time stamp",
+    "place name"
+   ],
+   "summary": "Minimal location/time stamp like \"HYDERABAD • 06:00 AM\": a thin line draws, then the text types in with wide tracking, bottom-left."
+  },
+  "087": {
+   "id": "087",
+   "slug": "title-chapter-corner-tag",
+   "name": "Title Chapter Corner Tag",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 84,
+   "path": "02_long_form_youtube/087_title-chapter-corner-tag",
+   "skill_md": "02_long_form_youtube/087_title-chapter-corner-tag/SKILL.md",
+   "run": "python3 02_long_form_youtube/087_title-chapter-corner-tag/scripts/run.py <video>",
+   "parameters": {
+    "chapters": {
+     "default": "",
+     "help": "chapters.json or \"0:Intro|74:Grip|...\""
+    },
+    "corner": {
+     "default": "top-left",
+     "help": "top-left or top-right"
+    },
+    "accent": {
+     "default": "",
+     "help": "number colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "video",
+   "trigger_keywords": [
+    "chapter tag",
+    "section label",
+    "corner chapter"
+   ],
+   "summary": "A small persistent pill in the top-left corner showing the current chapter name, sliding to the new name at each chapter start."
+  },
+  "088": {
+   "id": "088",
+   "slug": "font-system-modern-editorial",
+   "name": "Font System Modern Editorial",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 1,
+   "path": "02_long_form_youtube/088_font-system-modern-editorial",
+   "skill_md": "02_long_form_youtube/088_font-system-modern-editorial/SKILL.md",
+   "run": "python3 02_long_form_youtube/088_font-system-modern-editorial/scripts/run.py <video>",
+   "parameters": {
+    "accent": {
+     "default": "",
+     "help": "override the accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "modern fonts",
+    "editorial typography",
+    "montserrat inter"
+   ],
+   "summary": "Sets the typography for this video to Montserrat Bold titles + Inter body (clean, modern, editorial): writes theme.json that every graphics/caption skill then uses, and a specimen PNG."
+  },
+  "089": {
+   "id": "089",
+   "slug": "font-system-automotive-tech",
+   "name": "Font System Automotive Tech",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 1,
+   "path": "02_long_form_youtube/089_font-system-automotive-tech",
+   "skill_md": "02_long_form_youtube/089_font-system-automotive-tech/SKILL.md",
+   "run": "python3 02_long_form_youtube/089_font-system-automotive-tech/scripts/run.py <video>",
+   "parameters": {
+    "accent": {
+     "default": "",
+     "help": "override the accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "tech fonts",
+    "automotive typography",
+    "car fonts"
+   ],
+   "summary": "Sets the typography to Rajdhani Bold titles + JetBrains Mono numbers with a cyan accent (motorsport/tech HUD feel) via theme.json."
+  },
+  "090": {
+   "id": "090",
+   "slug": "font-system-luxury-serif-contrast",
+   "name": "Font System Luxury Serif Contrast",
+   "category": "long-form",
+   "roll_type": "graphics",
+   "stage": 1,
+   "path": "02_long_form_youtube/090_font-system-luxury-serif-contrast",
+   "skill_md": "02_long_form_youtube/090_font-system-luxury-serif-contrast/SKILL.md",
+   "run": "python3 02_long_form_youtube/090_font-system-luxury-serif-contrast/scripts/run.py <video>",
+   "parameters": {
+    "accent": {
+     "default": "",
+     "help": "override the accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "luxury fonts",
+    "serif typography",
+    "premium look"
+   ],
+   "summary": "Sets the typography to Playfair Display titles + Inter body (Helvetica Neue substitute) with a gold accent: premium, editorial contrast."
   }
  },
  "by_slug": {
@@ -1963,7 +3741,48 @@
   "broll-semantic-keyword-matcher": "046",
   "broll-speed-ramp-optical-flow": "047",
   "broll-3-clip-rhythm-montage": "048",
-  "broll-before-after-wipe-slider": "049"
+  "broll-before-after-wipe-slider": "049",
+  "broll-gym-exercise-biomechanics-hud": "050",
+  "broll-automotive-telemetry-hud": "051",
+  "broll-travel-map-route-animator": "052",
+  "broll-camera-viewfinder-rec-overlay": "053",
+  "broll-ambient-foley-bed-mixer": "054",
+  "broll-timelapse-hyperlapse-stabilizer": "055",
+  "broll-product-showcase-spotlight": "056",
+  "broll-split-triptych-3-panel": "057",
+  "broll-film-strip-horizontal-scroll": "058",
+  "broll-zoom-blur-transition": "059",
+  "broll-whip-pan-directional-blur": "060",
+  "croll-lower-third-clean-editorial": "061",
+  "croll-lower-third-glassmorphism": "062",
+  "croll-pubmed-study-citation-card": "063",
+  "croll-article-highlighter-zoom": "064",
+  "croll-animated-bar-chart-comparison": "065",
+  "croll-animated-line-growth-curve": "066",
+  "croll-donut-macro-pie-chart": "067",
+  "croll-versus-spec-table": "068",
+  "croll-bullet-checklist-reveal": "069",
+  "croll-persistent-chapter-progress-bar": "070",
+  "croll-key-takeaway-summary-box": "071",
+  "croll-quote-callout-frame": "072",
+  "croll-hand-drawn-circle-arrow": "073",
+  "croll-countdown-timer-overlay": "074",
+  "croll-subscribe-bell-reminder-sleek": "075",
+  "croll-social-handle-corner-bug": "076",
+  "croll-timeline-era-scrubber": "077",
+  "croll-end-screen-outro-layout": "078",
+  "caption-youtube-clean-srt-generator": "079",
+  "caption-youtube-burned-translucent-box": "080",
+  "caption-bilingual-hinglish-dual-stack": "081",
+  "caption-speaker-color-coded": "082",
+  "caption-keyword-bold-accent": "083",
+  "title-cinematic-full-screen-opener": "084",
+  "title-kinetic-stomp-opener": "085",
+  "title-location-time-stamp": "086",
+  "title-chapter-corner-tag": "087",
+  "font-system-modern-editorial": "088",
+  "font-system-automotive-tech": "089",
+  "font-system-luxury-serif-contrast": "090"
  },
  "recipes": {
   "Hinglish Fitness Myth-Busting Reel": [
