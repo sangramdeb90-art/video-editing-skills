@@ -1,6 +1,6 @@
 # Video editing skills · {{COUNT}} numbered skills
 
-Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, and 9:16 Hinglish reels). Every skill has a 3-digit number, so a whole edit is one line:
+Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, 9:16 Hinglish reels), plus Instagram carousels and photo editing. Every skill has a 3-digit number, so a whole edit is one line:
 
 > "Edit this raw reel using skills 004, 006, 010, 015, 091, 094, 105, 107, 108, 124, 125, 139, 150."
 
@@ -9,8 +9,10 @@ Claude runs the skills in pipeline order (cuts -> audio -> colour -> camera -> B
 ## How it works
 - `_core/` is one shared engine (Python + ffmpeg): compositor, captions (libass + animated PIL layers), face/person tracking (OpenCV YuNet, MediaPipe), audio analysis, generated SFX, maths-built LUTs, Hinglish transliteration.
 - Each skill folder `NNN_slug/` has a `SKILL.md` (what it does, when to use/skip, parameters) and `scripts/run.py`, which calls the engine with that skill's number.
-- `SKILL_INDEX.json` maps `"001"`-`"150"` and every slug to its path, parameters, dependencies and triggers.
+- `SKILL_INDEX.json` maps `"001"`-`"172"` and every slug to its path, parameters, dependencies and triggers.
 - Everything is non-destructive: outputs are written next to the input as `<video>_<id>.mp4`; analysis files go to `<video>_work/`.
+- Carousel & image skills (151-172) take a photo, a folder of photos, a script `.txt`, or a video, and write slides/images next to it (`<name>_<id>_slides/`, `<folder>_<id>/`).
+  Example: `python3 _core/ves.py run 151 tips.txt --set style=light` or `python3 _core/ves.py recipe 162,163,165,166,172 photo.jpg`.
 
 ## Run
 ```bash

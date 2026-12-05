@@ -1,6 +1,6 @@
-# Video editing skills · 150 numbered skills
+# Video editing skills · 172 numbered skills
 
-Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, and 9:16 Hinglish reels). Every skill has a 3-digit number, so a whole edit is one line:
+Personal Claude skills for editing videos **from local files** (long 20-minute YouTube videos too big to upload, 9:16 Hinglish reels), plus Instagram carousels and photo editing. Every skill has a 3-digit number, so a whole edit is one line:
 
 > "Edit this raw reel using skills 004, 006, 010, 015, 091, 094, 105, 107, 108, 124, 125, 139, 150."
 
@@ -9,8 +9,10 @@ Claude runs the skills in pipeline order (cuts -> audio -> colour -> camera -> B
 ## How it works
 - `_core/` is one shared engine (Python + ffmpeg): compositor, captions (libass + animated PIL layers), face/person tracking (OpenCV YuNet, MediaPipe), audio analysis, generated SFX, maths-built LUTs, Hinglish transliteration.
 - Each skill folder `NNN_slug/` has a `SKILL.md` (what it does, when to use/skip, parameters) and `scripts/run.py`, which calls the engine with that skill's number.
-- `SKILL_INDEX.json` maps `"001"`-`"150"` and every slug to its path, parameters, dependencies and triggers.
+- `SKILL_INDEX.json` maps `"001"`-`"172"` and every slug to its path, parameters, dependencies and triggers.
 - Everything is non-destructive: outputs are written next to the input as `<video>_<id>.mp4`; analysis files go to `<video>_work/`.
+- Carousel & image skills (151-172) take a photo, a folder of photos, a script `.txt`, or a video, and write slides/images next to it (`<name>_<id>_slides/`, `<folder>_<id>/`).
+  Example: `python3 _core/ves.py run 151 tips.txt --set style=light` or `python3 _core/ves.py recipe 162,163,165,166,172 photo.jpg`.
 
 ## Run
 ```bash
@@ -37,6 +39,10 @@ Requirements: `ffmpeg`/`ffprobe` (with libass), Python 3.10+, `numpy`, `Pillow`.
 - **Long-Form Science-Backed YouTube**: `004, 005, 006, 009, 016, 031, 032, 063, 065, 069, 070, 071, 079, 084, 015, 029`
 - **Long-Form Travel & Automotive Vlog**: `002, 008, 026, 022, 025, 028, 047, 052, 055, 086, 054, 017, 015, 029`
 - **Podcast / Interview (2 people)**: `003, 009, 012, 004, 034, 082, 061, 015, 029`
+- **Reel -> Instagram Carousel**: `152, 169, 161`
+- **Tips Carousel from a Script**: `151, 169, 161`
+- **Photo Post (enhance, grade, crop, export)**: `162, 163, 165, 166, 172`
+- **YouTube Thumbnail from a Frame**: `162, 163, 168`
 - **Long Video -> Shorts**: `004, 006, 010, 027, 099, 107, 105, 015, 030`
 
 ## All skills
@@ -205,6 +211,30 @@ Requirements: `ffmpeg`/`ffprobe` (with libass), Python 3.10+, `numpy`, `Pillow`.
 | `148` | [reel-font-clean-tech-modern](03_short_form_reels/148_reel-font-clean-tech-modern/SKILL.md) | reel · graphics | "Apply skill 148 with accent=" |
 | `149` | [reel-font-aesthetic-editorial](03_short_form_reels/149_reel-font-aesthetic-editorial/SKILL.md) | reel · graphics | "Apply skill 149 with accent=" |
 | `150` | [reel-best-frame-thumbnail-cover](03_short_form_reels/150_reel-best-frame-thumbnail-cover/SKILL.md) | reel · export | "Apply skill 150 with title=" |
+| | **Instagram carousels** | | |
+| `151` | [carousel-text-slides-from-script](04_carousels_images/151_carousel-text-slides-from-script/SKILL.md) | carousel · carousel | "Apply skill 151 with style=dark" |
+| `152` | [carousel-from-video-keyframes](04_carousels_images/152_carousel-from-video-keyframes/SKILL.md) | carousel · carousel | "Apply skill 152 with style=dark" |
+| `153` | [carousel-seamless-panorama-split](04_carousels_images/153_carousel-seamless-panorama-split/SKILL.md) | carousel · carousel | "Apply skill 153 with slides=3" |
+| `154` | [carousel-myth-vs-fact-slides](04_carousels_images/154_carousel-myth-vs-fact-slides/SKILL.md) | carousel · carousel | "Apply skill 154 with style=dark" |
+| `155` | [carousel-stat-chart-slide](04_carousels_images/155_carousel-stat-chart-slide/SKILL.md) | carousel · carousel | "Apply skill 155 with style=dark" |
+| `156` | [carousel-checklist-slide](04_carousels_images/156_carousel-checklist-slide/SKILL.md) | carousel · carousel | "Apply skill 156 with style=dark" |
+| `157` | [carousel-quote-slide](04_carousels_images/157_carousel-quote-slide/SKILL.md) | carousel · carousel | "Apply skill 157 with style=light" |
+| `158` | [carousel-before-after-slide](04_carousels_images/158_carousel-before-after-slide/SKILL.md) | carousel · carousel | "Apply skill 158 with style=dark" |
+| `159` | [carousel-cover-hook-slide](04_carousels_images/159_carousel-cover-hook-slide/SKILL.md) | carousel · carousel | "Apply skill 159 with title=5 PROTEIN MYTHS" |
+| `160` | [carousel-cta-save-share-slide](04_carousels_images/160_carousel-cta-save-share-slide/SKILL.md) | carousel · carousel | "Apply skill 160 with style=dark" |
+| `161` | [carousel-pdf-zip-export](04_carousels_images/161_carousel-pdf-zip-export/SKILL.md) | carousel · export | "Apply skill 161 with pdf=True" |
+| | **Photo & image editing** | | |
+| `162` | [image-auto-enhance](04_carousels_images/162_image-auto-enhance/SKILL.md) | carousel · image | "Apply skill 162 with wb=0.6" |
+| `163` | [image-portrait-skin-retouch](04_carousels_images/163_image-portrait-skin-retouch/SKILL.md) | carousel · image | "Apply skill 163 with strength=0.5" |
+| `164` | [image-background-remove](04_carousels_images/164_image-background-remove/SKILL.md) | carousel · image | "Apply skill 164 with bg=none" |
+| `165` | [image-color-grade-lut](04_carousels_images/165_image-color-grade-lut/SKILL.md) | carousel · image | "Apply skill 165 with look=teal_orange" |
+| `166` | [image-smart-crop-resize](04_carousels_images/166_image-smart-crop-resize/SKILL.md) | carousel · image | "Apply skill 166 with aspect=4:5" |
+| `167` | [image-text-overlay-poster](04_carousels_images/167_image-text-overlay-poster/SKILL.md) | carousel · image | "Apply skill 167 with headline=NO EXCUSES" |
+| `168` | [image-youtube-thumbnail](04_carousels_images/168_image-youtube-thumbnail/SKILL.md) | carousel · image | "Apply skill 168 with text=PROTEIN MYTH" |
+| `169` | [image-batch-watermark](04_carousels_images/169_image-batch-watermark/SKILL.md) | carousel · image | "Apply skill 169 with handle=@yourhandle" |
+| `170` | [image-collage-grid](04_carousels_images/170_image-collage-grid/SKILL.md) | carousel · image | "Apply skill 170 with layout=auto" |
+| `171` | [image-film-grain-halation](04_carousels_images/171_image-film-grain-halation/SKILL.md) | carousel · image | "Apply skill 171 with grain=14" |
+| `172` | [image-batch-export-web](04_carousels_images/172_image-batch-export-web/SKILL.md) | carousel · export | "Apply skill 172 with platform=instagram" |
 
 ## Notes and limits
 - Sound effects are generated in code (no sample packs); drop your own `whoosh.wav`, `pop.wav`, etc. into a folder and pass `sfx_dir=` to use them instead.

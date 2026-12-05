@@ -10,6 +10,10 @@ RECIPES = {
     'Long-Form Science-Backed YouTube': ['004', '005', '006', '009', '016', '031', '032', '063', '065', '069', '070', '071', '079', '084', '015', '029'],
     'Long-Form Travel & Automotive Vlog': ['002', '008', '026', '022', '025', '028', '047', '052', '055', '086', '054', '017', '015', '029'],
     'Podcast / Interview (2 people)': ['003', '009', '012', '004', '034', '082', '061', '015', '029'],
+    'Reel -> Instagram Carousel': ['152', '169', '161'],
+    'Tips Carousel from a Script': ['151', '169', '161'],
+    'Photo Post (enhance, grade, crop, export)': ['162', '163', '165', '166', '172'],
+    'YouTube Thumbnail from a Frame': ['162', '163', '168'],
     'Long Video -> Shorts': ['004', '006', '010', '027', '099', '107', '105', '015', '030'],
 }
 
@@ -20,4 +24,5 @@ GROUPS = {
     'Long-form captions, titles & typography': (79, 90),
     '3D & background-styled captions': (91, 106), '9:16 hooks & A-roll mechanics': (107, 120),
     'C-roll motion graphics & collages': (121, 138), 'Reel polish, SFX & fonts': (139, 150),
+    'Instagram carousels': (151, 161), 'Photo & image editing': (162, 172),
 }

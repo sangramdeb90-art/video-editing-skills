@@ -39,8 +39,8 @@ if __name__ == '__main__':
 '''
 
 ROLL_WORD = {'A-roll': 'A-roll (the speaker)', 'B-roll': 'B-roll (cutaways)', 'C-roll': 'C-roll (graphics/data)', 'audio': 'audio',
-             'graphics': 'graphics', 'color': 'colour'}
-CAT_WORD = {'shared': 'shared foundation', 'long-form': 'long-form YouTube (16:9)', 'reel': 'short-form reel (9:16)'}
+             'graphics': 'graphics', 'color': 'colour', 'carousel': 'carousel slides', 'image': 'photo editing'}
+CAT_WORD = {'shared': 'shared foundation', 'long-form': 'long-form YouTube (16:9)', 'reel': 'short-form reel (9:16)', 'carousel': 'carousel & image (photos/slides)'}
 
 
 def related(s):
@@ -119,7 +119,7 @@ Output: `<video>_{s.id}.mp4` next to the input (reports/data go in `<video>_work
 
 def main():
     reg = registry.load_all()
-    index = {'_how': 'Look up any skill by "001"-"150" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]',
+    index = {'_how': 'Look up any skill by "001"-"172" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]',
              'by_id': {}, 'by_slug': {}}
     for k in sorted(reg):
         s = reg[k]

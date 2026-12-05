@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ves: run any numbered video editing skill (001-150) or a recipe of them.
+"""ves: run any numbered video editing skill (001-172) or a recipe of them.
 
   python _core/ves.py list [shared|long-form|reel]
   python _core/ves.py info 091
@@ -115,7 +115,8 @@ def main():
                 tag += '_' + s.id
                 out = base + tag + '.mp4'
                 r = run_one(s.id, cur, own, out=out, words=a.words if cur == video else None)
-                if isinstance(r, str) and r.endswith(('.mp4', '.mov')) and os.path.exists(r) and s.output == 'video':
+                if isinstance(r, str) and os.path.exists(r) and ((r.endswith(('.mp4', '.mov')) and s.output == 'video') or
+                                                                   (r.lower().endswith(('.png', '.jpg', '.jpeg')) and s.output == 'image')):
                     if cur != video:
                         made.append(cur)
                     cur = r

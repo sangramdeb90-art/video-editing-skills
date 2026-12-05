@@ -1,6 +1,6 @@
 ---
 name: video-editing-skills
-description: Router for the 150 numbered video editing skills (001-150). Use when the user lists skill numbers ("edit this using skills 004, 006, 091"), names a recipe, or asks to edit a local video (long-form YouTube or 9:16 reel) without naming a skill.
+description: Router for the 172 numbered video editing skills (001-172). Use when the user lists skill numbers ("edit this using skills 004, 006, 091"), names a recipe, or asks to edit a local video (long-form YouTube or 9:16 reel) without naming a skill.
 ---
 
 # Numbered video editing skills: how to run them

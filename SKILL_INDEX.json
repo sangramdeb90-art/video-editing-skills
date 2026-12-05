@@ -1,5 +1,5 @@
 {
- "_how": "Look up any skill by \"001\"-\"150\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
+ "_how": "Look up any skill by \"001\"-\"172\" or by slug. Run: python3 _core/ves.py run <id> <video> [--set k=v]",
  "by_id": {
   "001": {
    "id": "001",
@@ -6431,6 +6431,886 @@
     "best frame"
    ],
    "summary": "Picks the best cover frame (sharp, face big and centred, eyes-height in the upper third, bright) and makes a 1080x1920 cover with a bold title inside the grid-safe centre (also exports the 4:5 profile-grid crop)."
+  },
+  "151": {
+   "id": "151",
+   "slug": "carousel-text-slides-from-script",
+   "name": "Carousel Text Slides From Script",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/151_carousel-text-slides-from-script",
+   "skill_md": "04_carousels_images/151_carousel-text-slides-from-script/SKILL.md",
+   "run": "python3 04_carousels_images/151_carousel-text-slides-from-script/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "text": {
+     "default": "",
+     "help": "script if no .txt input: \"Hook||Title|body||Title|body\" (blank line or --- between slides in a file)"
+    },
+    "cta": {
+     "default": "Save this for your next workout",
+     "help": "end slide line (\"\" = no end slide)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "carousel",
+    "instagram carousel",
+    "text slides",
+    "slides from script"
+   ],
+   "summary": "Turns a script into a finished Instagram carousel: a big hook slide, one idea per slide (title + body), page numbers, progress dots, swipe arrows and a save/follow end slide, as 1080x1350 PNGs in your theme fonts."
+  },
+  "152": {
+   "id": "152",
+   "slug": "carousel-from-video-keyframes",
+   "name": "Carousel From Video Keyframes",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/152_carousel-from-video-keyframes",
+   "skill_md": "04_carousels_images/152_carousel-from-video-keyframes/SKILL.md",
+   "run": "python3 04_carousels_images/152_carousel-from-video-keyframes/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "slides": {
+     "default": 6,
+     "help": "number of slides (excluding the cover)"
+    },
+    "title": {
+     "default": "",
+     "help": "cover title (default: first sentence)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": "optional",
+   "output": "file",
+   "trigger_keywords": [
+    "video to carousel",
+    "repurpose reel",
+    "carousel from video"
+   ],
+   "summary": "Repurposes a reel/YouTube video into a carousel: picks the sharpest frame of each key sentence, crops it 4:5 around the face, and writes the sentence on it (Hinglish works) with a hook cover."
+  },
+  "153": {
+   "id": "153",
+   "slug": "carousel-seamless-panorama-split",
+   "name": "Carousel Seamless Panorama Split",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/153_carousel-seamless-panorama-split",
+   "skill_md": "04_carousels_images/153_carousel-seamless-panorama-split/SKILL.md",
+   "run": "python3 04_carousels_images/153_carousel-seamless-panorama-split/scripts/run.py <video>",
+   "parameters": {
+    "slides": {
+     "default": 3,
+     "help": "number of slides"
+    },
+    "fit": {
+     "default": "cover",
+     "help": "cover (crop to fill) or contain (pad with blurred bg)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "panorama carousel",
+    "seamless carousel",
+    "split image"
+   ],
+   "summary": "Splits one wide photo (or a designed panorama) into N 1080x1350 slides that join seamlessly when swiped."
+  },
+  "154": {
+   "id": "154",
+   "slug": "carousel-myth-vs-fact-slides",
+   "name": "Carousel Myth Vs Fact Slides",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/154_carousel-myth-vs-fact-slides",
+   "skill_md": "04_carousels_images/154_carousel-myth-vs-fact-slides/SKILL.md",
+   "run": "python3 04_carousels_images/154_carousel-myth-vs-fact-slides/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "title": {
+     "default": "5 PROTEIN MYTHS",
+     "help": "hook title"
+    },
+    "pairs": {
+     "default": "Protein damages kidneys::Not in healthy people at 1.6-2.2 g/kg|You need protein right after training::Daily total matters far more",
+     "help": "myth::fact pairs joined with |"
+    },
+    "cta": {
+     "default": "Follow for more myth-busting",
+     "help": "end slide line"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "myth vs fact carousel",
+    "myth busting carousel"
+   ],
+   "summary": "Myth-busting carousel: hook slide, then a red MYTH slide followed by a green FACT slide for each pair, and an end slide."
+  },
+  "155": {
+   "id": "155",
+   "slug": "carousel-stat-chart-slide",
+   "name": "Carousel Stat Chart Slide",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/155_carousel-stat-chart-slide",
+   "skill_md": "04_carousels_images/155_carousel-stat-chart-slide/SKILL.md",
+   "run": "python3 04_carousels_images/155_carousel-stat-chart-slide/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "title": {
+     "default": "Protein per 100 g",
+     "help": "title"
+    },
+    "data": {
+     "default": "Chicken::31|Paneer::18|Eggs::13|Dal::9",
+     "help": "label::value joined with |"
+    },
+    "unit": {
+     "default": "g",
+     "help": "unit after values"
+    },
+    "source": {
+     "default": "",
+     "help": "source line (e.g. USDA FoodData Central)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "chart slide",
+    "bar chart carousel",
+    "stats slide"
+   ],
+   "summary": "A clean bar-chart slide (title, labelled bars, values, source line) in your theme."
+  },
+  "156": {
+   "id": "156",
+   "slug": "carousel-checklist-slide",
+   "name": "Carousel Checklist Slide",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/156_carousel-checklist-slide",
+   "skill_md": "04_carousels_images/156_carousel-checklist-slide/SKILL.md",
+   "run": "python3 04_carousels_images/156_carousel-checklist-slide/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "title": {
+     "default": "Daily non-negotiables",
+     "help": "title"
+    },
+    "items": {
+     "default": "1.6 g/kg protein|8k steps|7+ hours sleep|3L water",
+     "help": "items joined with |"
+    },
+    "mark": {
+     "default": "check",
+     "help": "check or cross"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "checklist slide",
+    "list slide",
+    "tick list"
+   ],
+   "summary": "A checklist slide: title and up to 7 items with green ticks (or red crosses for a \"don't\" list)."
+  },
+  "157": {
+   "id": "157",
+   "slug": "carousel-quote-slide",
+   "name": "Carousel Quote Slide",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/157_carousel-quote-slide",
+   "skill_md": "04_carousels_images/157_carousel-quote-slide/SKILL.md",
+   "run": "python3 04_carousels_images/157_carousel-quote-slide/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "light",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "quote": {
+     "default": "Discipline is choosing between what you want now and what you want most.",
+     "help": "quote"
+    },
+    "by": {
+     "default": "— attributed to Abraham Lincoln",
+     "help": "author line"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "quote slide",
+    "quote post",
+    "quote card"
+   ],
+   "summary": "An elegant quote slide: big serif quotation mark, the quote in Instrument Serif/Playfair, author line."
+  },
+  "158": {
+   "id": "158",
+   "slug": "carousel-before-after-slide",
+   "name": "Carousel Before After Slide",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/158_carousel-before-after-slide",
+   "skill_md": "04_carousels_images/158_carousel-before-after-slide/SKILL.md",
+   "run": "python3 04_carousels_images/158_carousel-before-after-slide/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "after": {
+     "default": "",
+     "help": "after photo (required; the input is BEFORE)"
+    },
+    "layout": {
+     "default": "side",
+     "help": "side or stack"
+    },
+    "caption": {
+     "default": "",
+     "help": "caption line"
+    },
+    "labels": {
+     "default": "BEFORE|AFTER",
+     "help": "labels"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "before after slide",
+    "transformation post"
+   ],
+   "summary": "A before/after transformation slide: two photos stacked or side by side with BEFORE/AFTER labels and an optional caption (e.g"
+  },
+  "159": {
+   "id": "159",
+   "slug": "carousel-cover-hook-slide",
+   "name": "Carousel Cover Hook Slide",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/159_carousel-cover-hook-slide",
+   "skill_md": "04_carousels_images/159_carousel-cover-hook-slide/SKILL.md",
+   "run": "python3 04_carousels_images/159_carousel-cover-hook-slide/scripts/run.py <video>",
+   "parameters": {
+    "title": {
+     "default": "5 PROTEIN MYTHS",
+     "help": "hook title"
+    },
+    "sub": {
+     "default": "",
+     "help": "small line above the title"
+    },
+    "color": {
+     "default": "",
+     "help": "accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "carousel cover",
+    "hook slide",
+    "first slide"
+   ],
+   "summary": "The first slide that stops the scroll: your photo (face-aware 4:5 crop), dark gradient and a huge 3D hook title in the safe area."
+  },
+  "160": {
+   "id": "160",
+   "slug": "carousel-cta-save-share-slide",
+   "name": "Carousel Cta Save Share Slide",
+   "category": "carousel",
+   "roll_type": "carousel",
+   "stage": 10,
+   "path": "04_carousels_images/160_carousel-cta-save-share-slide",
+   "skill_md": "04_carousels_images/160_carousel-cta-save-share-slide/SKILL.md",
+   "run": "python3 04_carousels_images/160_carousel-cta-save-share-slide/scripts/run.py <video>",
+   "parameters": {
+    "style": {
+     "default": "dark",
+     "help": "dark, light or accent"
+    },
+    "handle": {
+     "default": "@yourhandle",
+     "help": "handle shown on every slide (\"\" = none)"
+    },
+    "line": {
+     "default": "Save this for your next gym day",
+     "help": "CTA line"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "cta slide",
+    "end slide",
+    "save share follow"
+   ],
+   "summary": "The last slide: your call to action with Save / Share / Follow icons and your handle."
+  },
+  "161": {
+   "id": "161",
+   "slug": "carousel-pdf-zip-export",
+   "name": "Carousel Pdf Zip Export",
+   "category": "carousel",
+   "roll_type": "export",
+   "stage": 99,
+   "path": "04_carousels_images/161_carousel-pdf-zip-export",
+   "skill_md": "04_carousels_images/161_carousel-pdf-zip-export/SKILL.md",
+   "run": "python3 04_carousels_images/161_carousel-pdf-zip-export/scripts/run.py <video>",
+   "parameters": {
+    "pdf": {
+     "default": true,
+     "help": "make a PDF"
+    },
+    "zip": {
+     "default": true,
+     "help": "make a ZIP"
+    },
+    "size": {
+     "default": "1080x1350",
+     "help": "slide size WxH"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "file",
+   "trigger_keywords": [
+    "carousel pdf",
+    "linkedin carousel",
+    "export slides"
+   ],
+   "summary": "Exports a folder of slides as a LinkedIn-ready PDF carousel and a ZIP for Instagram, sorted by name, all resized to 1080x1350."
+  },
+  "162": {
+   "id": "162",
+   "slug": "image-auto-enhance",
+   "name": "Image Auto Enhance",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 20,
+   "path": "04_carousels_images/162_image-auto-enhance",
+   "skill_md": "04_carousels_images/162_image-auto-enhance/SKILL.md",
+   "run": "python3 04_carousels_images/162_image-auto-enhance/scripts/run.py <video>",
+   "parameters": {
+    "wb": {
+     "default": 0.6,
+     "help": "white balance correction 0-1"
+    },
+    "clarity": {
+     "default": 0.5,
+     "help": "local contrast 0-1"
+    },
+    "vibrance": {
+     "default": 0.12,
+     "help": "colour boost"
+    },
+    "sharpen": {
+     "default": 0.6,
+     "help": "sharpening 0-1.5"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "enhance photo",
+    "fix photo",
+    "auto enhance",
+    "improve image"
+   ],
+   "summary": "One-click photo fix: neutral white balance, auto levels (clips 0.3% ends), gentle local contrast (\"clarity\"), a little vibrance and sharpening"
+  },
+  "163": {
+   "id": "163",
+   "slug": "image-portrait-skin-retouch",
+   "name": "Image Portrait Skin Retouch",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 22,
+   "path": "04_carousels_images/163_image-portrait-skin-retouch",
+   "skill_md": "04_carousels_images/163_image-portrait-skin-retouch/SKILL.md",
+   "run": "python3 04_carousels_images/163_image-portrait-skin-retouch/scripts/run.py <video>",
+   "parameters": {
+    "strength": {
+     "default": 0.5,
+     "help": "smoothing 0-1"
+    },
+    "even": {
+     "default": 0.3,
+     "help": "tone evening 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "skin retouch",
+    "smooth skin",
+    "retouch face",
+    "beauty"
+   ],
+   "summary": "Natural skin retouch: finds faces, builds a skin mask, smooths skin with an edge-preserving filter (keeps pores and edges), evens tone slightly and brightens the eyes area"
+  },
+  "164": {
+   "id": "164",
+   "slug": "image-background-remove",
+   "name": "Image Background Remove",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 24,
+   "path": "04_carousels_images/164_image-background-remove",
+   "skill_md": "04_carousels_images/164_image-background-remove/SKILL.md",
+   "run": "python3 04_carousels_images/164_image-background-remove/scripts/run.py <video>",
+   "parameters": {
+    "bg": {
+     "default": "none",
+     "help": "none (transparent), #colour, image path, blur or gradient"
+    },
+    "outline": {
+     "default": 0,
+     "help": "white sticker outline px (0 = none)"
+    },
+    "feather": {
+     "default": 2,
+     "help": "edge softness px"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "remove background",
+    "cutout",
+    "transparent png",
+    "sticker"
+   ],
+   "summary": "Removes the background around people (AI segmentation) -> transparent PNG, or puts them on a new background (colour, image, blur, gradient) with an optional white sticker outline."
+  },
+  "165": {
+   "id": "165",
+   "slug": "image-color-grade-lut",
+   "name": "Image Color Grade Lut",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 26,
+   "path": "04_carousels_images/165_image-color-grade-lut",
+   "skill_md": "04_carousels_images/165_image-color-grade-lut/SKILL.md",
+   "run": "python3 04_carousels_images/165_image-color-grade-lut/scripts/run.py <video>",
+   "parameters": {
+    "look": {
+     "default": "teal_orange",
+     "help": "teal_orange, moody_gym, crush, warm_film, bw (or lut=)"
+    },
+    "lut": {
+     "default": "",
+     "help": "your .cube file"
+    },
+    "amount": {
+     "default": 1.0,
+     "help": "strength 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "photo grade",
+    "photo lut",
+    "photo filter",
+    "preset"
+   ],
+   "summary": "Grades photos with the same looks as the videos (teal-orange, moody gym, crushed contrast, warm film, B&W) or your own .cube LUT, so carousels and reels match."
+  },
+  "166": {
+   "id": "166",
+   "slug": "image-smart-crop-resize",
+   "name": "Image Smart Crop Resize",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 28,
+   "path": "04_carousels_images/166_image-smart-crop-resize",
+   "skill_md": "04_carousels_images/166_image-smart-crop-resize/SKILL.md",
+   "run": "python3 04_carousels_images/166_image-smart-crop-resize/scripts/run.py <video>",
+   "parameters": {
+    "aspect": {
+     "default": "4:5",
+     "help": "4:5, 1:1, 9:16, 16:9, 3:4, 1.91:1"
+    },
+    "width": {
+     "default": 1080,
+     "help": "output width"
+    },
+    "mode": {
+     "default": "cover",
+     "help": "cover (crop) or contain (blur pad)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "crop photo",
+    "resize for instagram",
+    "4:5 crop",
+    "smart crop"
+   ],
+   "summary": "Crops photos to any platform ratio (4:5 feed, 1:1, 9:16 story, 16:9 thumbnail) keeping faces in frame (eyes near the upper third), then resizes to the platform width."
+  },
+  "167": {
+   "id": "167",
+   "slug": "image-text-overlay-poster",
+   "name": "Image Text Overlay Poster",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 30,
+   "path": "04_carousels_images/167_image-text-overlay-poster",
+   "skill_md": "04_carousels_images/167_image-text-overlay-poster/SKILL.md",
+   "run": "python3 04_carousels_images/167_image-text-overlay-poster/scripts/run.py <video>",
+   "parameters": {
+    "headline": {
+     "default": "NO EXCUSES",
+     "help": "headline"
+    },
+    "sub": {
+     "default": "",
+     "help": "sub line"
+    },
+    "tag": {
+     "default": "",
+     "help": "small pill text e.g. NEW VIDEO"
+    },
+    "position": {
+     "default": "auto",
+     "help": "auto, top or bottom"
+    },
+    "color": {
+     "default": "",
+     "help": "accent colour"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "poster",
+    "text on photo",
+    "image post",
+    "headline on image"
+   ],
+   "summary": "Turns a photo into a poster/post: gradient for legibility, big headline (theme font), optional sub line and a tag pill, placed top or bottom away from the face."
+  },
+  "168": {
+   "id": "168",
+   "slug": "image-youtube-thumbnail",
+   "name": "Image Youtube Thumbnail",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 30,
+   "path": "04_carousels_images/168_image-youtube-thumbnail",
+   "skill_md": "04_carousels_images/168_image-youtube-thumbnail/SKILL.md",
+   "run": "python3 04_carousels_images/168_image-youtube-thumbnail/scripts/run.py <video>",
+   "parameters": {
+    "text": {
+     "default": "PROTEIN MYTH",
+     "help": "2-4 words"
+    },
+    "color": {
+     "default": "",
+     "help": "accent / glow colour"
+    },
+    "bg": {
+     "default": "glow",
+     "help": "glow, blur or an image path"
+    },
+    "side": {
+     "default": "right",
+     "help": "where you stand: right or left"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "youtube thumbnail",
+    "thumbnail",
+    "yt thumbnail"
+   ],
+   "summary": "Builds a 1280x720 YouTube thumbnail from a photo/frame: you cut out with a white outline on the right, a glowing coloured background, and 2-4 huge words on the left (3D, high contrast), readable at phone size."
+  },
+  "169": {
+   "id": "169",
+   "slug": "image-batch-watermark",
+   "name": "Image Batch Watermark",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 40,
+   "path": "04_carousels_images/169_image-batch-watermark",
+   "skill_md": "04_carousels_images/169_image-batch-watermark/SKILL.md",
+   "run": "python3 04_carousels_images/169_image-batch-watermark/scripts/run.py <video>",
+   "parameters": {
+    "handle": {
+     "default": "@yourhandle",
+     "help": "text watermark"
+    },
+    "logo": {
+     "default": "",
+     "help": "logo PNG instead of text"
+    },
+    "corner": {
+     "default": "bottom-right",
+     "help": "corner or center"
+    },
+    "opacity": {
+     "default": 0.6,
+     "help": "opacity 0-1"
+    },
+    "size": {
+     "default": 0.035,
+     "help": "text height as a fraction of the image height"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "watermark",
+    "add handle",
+    "logo on photos"
+   ],
+   "summary": "Adds your handle (or logo PNG) to every image in a folder: corner, size and opacity you choose, scaled to each image."
+  },
+  "170": {
+   "id": "170",
+   "slug": "image-collage-grid",
+   "name": "Image Collage Grid",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 30,
+   "path": "04_carousels_images/170_image-collage-grid",
+   "skill_md": "04_carousels_images/170_image-collage-grid/SKILL.md",
+   "run": "python3 04_carousels_images/170_image-collage-grid/scripts/run.py <video>",
+   "parameters": {
+    "layout": {
+     "default": "auto",
+     "help": "auto, grid or mosaic"
+    },
+    "gap": {
+     "default": 14,
+     "help": "gap px"
+    },
+    "radius": {
+     "default": 22,
+     "help": "tile corner radius"
+    },
+    "bg": {
+     "default": "#0E0E12",
+     "help": "background"
+    },
+    "size": {
+     "default": "1080x1350",
+     "help": "output WxH"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "collage",
+    "photo grid",
+    "photo dump",
+    "mosaic"
+   ],
+   "summary": "Makes a clean photo collage from a folder: auto grid (2x2, 2x3, 3x3) or a big-left mosaic, rounded tiles, even gaps, 1080x1350."
+  },
+  "171": {
+   "id": "171",
+   "slug": "image-film-grain-halation",
+   "name": "Image Film Grain Halation",
+   "category": "carousel",
+   "roll_type": "image",
+   "stage": 27,
+   "path": "04_carousels_images/171_image-film-grain-halation",
+   "skill_md": "04_carousels_images/171_image-film-grain-halation/SKILL.md",
+   "run": "python3 04_carousels_images/171_image-film-grain-halation/scripts/run.py <video>",
+   "parameters": {
+    "grain": {
+     "default": 14,
+     "help": "grain amount"
+    },
+    "halation": {
+     "default": 0.4,
+     "help": "halation 0-1"
+    },
+    "vignette": {
+     "default": 0.25,
+     "help": "vignette 0-1"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "film look photo",
+    "grain",
+    "halation photo",
+    "analog"
+   ],
+   "summary": "Film look for photos: red-orange halation around highlights, soft bloom, fine grain and a faint vignette."
+  },
+  "172": {
+   "id": "172",
+   "slug": "image-batch-export-web",
+   "name": "Image Batch Export Web",
+   "category": "carousel",
+   "roll_type": "export",
+   "stage": 99,
+   "path": "04_carousels_images/172_image-batch-export-web",
+   "skill_md": "04_carousels_images/172_image-batch-export-web/SKILL.md",
+   "run": "python3 04_carousels_images/172_image-batch-export-web/scripts/run.py <video>",
+   "parameters": {
+    "platform": {
+     "default": "instagram",
+     "help": "instagram, story, linkedin, twitter, youtube or web"
+    },
+    "quality": {
+     "default": 88,
+     "help": "JPEG quality"
+    },
+    "max_kb": {
+     "default": 1500,
+     "help": "try to stay under this file size (KB)"
+    },
+    "fit": {
+     "default": "cover",
+     "help": "cover (crop) or contain (pad)"
+    }
+   },
+   "dependencies": [
+    "ffmpeg"
+   ],
+   "needs_words": null,
+   "output": "image",
+   "trigger_keywords": [
+    "export for instagram",
+    "resize photos",
+    "compress images",
+    "strip exif"
+   ],
+   "summary": "Exports photos at the right size for each platform (Instagram 1080x1350, story, LinkedIn, X, YouTube, web), sRGB JPEG with EXIF/location stripped, under a size limit."
   }
  },
  "by_slug": {
@@ -6583,7 +7463,29 @@
   "reel-font-bold-viral-impact": "147",
   "reel-font-clean-tech-modern": "148",
   "reel-font-aesthetic-editorial": "149",
-  "reel-best-frame-thumbnail-cover": "150"
+  "reel-best-frame-thumbnail-cover": "150",
+  "carousel-text-slides-from-script": "151",
+  "carousel-from-video-keyframes": "152",
+  "carousel-seamless-panorama-split": "153",
+  "carousel-myth-vs-fact-slides": "154",
+  "carousel-stat-chart-slide": "155",
+  "carousel-checklist-slide": "156",
+  "carousel-quote-slide": "157",
+  "carousel-before-after-slide": "158",
+  "carousel-cover-hook-slide": "159",
+  "carousel-cta-save-share-slide": "160",
+  "carousel-pdf-zip-export": "161",
+  "image-auto-enhance": "162",
+  "image-portrait-skin-retouch": "163",
+  "image-background-remove": "164",
+  "image-color-grade-lut": "165",
+  "image-smart-crop-resize": "166",
+  "image-text-overlay-poster": "167",
+  "image-youtube-thumbnail": "168",
+  "image-batch-watermark": "169",
+  "image-collage-grid": "170",
+  "image-film-grain-halation": "171",
+  "image-batch-export-web": "172"
  },
  "recipes": {
   "Hinglish Fitness Myth-Busting Reel": [
@@ -6709,6 +7611,28 @@
    "061",
    "015",
    "029"
+  ],
+  "Reel -> Instagram Carousel": [
+   "152",
+   "169",
+   "161"
+  ],
+  "Tips Carousel from a Script": [
+   "151",
+   "169",
+   "161"
+  ],
+  "Photo Post (enhance, grade, crop, export)": [
+   "162",
+   "163",
+   "165",
+   "166",
+   "172"
+  ],
+  "YouTube Thumbnail from a Frame": [
+   "162",
+   "163",
+   "168"
   ],
   "Long Video -> Shorts": [
    "004",

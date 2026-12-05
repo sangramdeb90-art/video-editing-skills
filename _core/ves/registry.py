@@ -5,7 +5,8 @@ from .common import probe, work_dir, load_words, find_words, out_path, SkillErro
 REG = {}       # "004" -> Skill
 BY_SLUG = {}   # "breath-and-silence-trimmer" -> Skill
 
-FOLDERS = {'shared': '01_shared_foundations', 'long-form': '02_long_form_youtube', 'reel': '03_short_form_reels'}
+FOLDERS = {'shared': '01_shared_foundations', 'long-form': '02_long_form_youtube', 'reel': '03_short_form_reels',
+           'carousel': '04_carousels_images'}
 
 
 class Skill:
@@ -53,7 +54,7 @@ def get(key):
         return BY_SLUG[k]
     if k[:3].isdigit() and k[:3] in REG:
         return REG[k[:3]]
-    raise SkillError(f'No skill "{key}". Use 001-150 or a slug (python ves.py list).')
+    raise SkillError(f'No skill "{key}". Use 001-172 or a slug (python ves.py list).')
 
 
 _loaded = False
@@ -62,16 +63,23 @@ _loaded = False
 def load_all():
     global _loaded
     if not _loaded:
-        from . import ops_shared, ops_long, ops_reel  # noqa: F401 (registration side effects)
+        from . import ops_shared, ops_long, ops_reel, ops_images  # noqa: F401 (registration side effects)
         _loaded = True
     return REG
+
+
+def _safe_probe(path):
+    try:
+        return probe(path)
+    except Exception:
+        return {}
 
 
 class Ctx:
     def __init__(self, s, video, params, out=None, words=None):
         self.skill, self.video = s, os.path.abspath(video) if video else None
         self.p = params
-        self.info = probe(self.video) if self.video and os.path.exists(self.video) else {}
+        self.info = _safe_probe(self.video) if self.video and os.path.isfile(self.video) else {}
         self.work = work_dir(self.video) if self.video else os.getcwd()
         self.words_path = find_words(self.video, words) if self.video else None
         self.words = load_words(self.video, words, required=(s.words == 'required')) if self.video and s.words else []
